@@ -119,6 +119,17 @@ h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted
 #lanes.focus .block.linked{opacity:1}
 #lanes.focus .block.active{opacity:1;box-shadow:0 0 0 2px var(--fg)}
 .block.flash{box-shadow:0 0 0 3px var(--c)}
+/* updates */
+.updates{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 16px;max-width:760px}
+.updates summary{cursor:pointer;font:600 13px var(--body);display:flex;gap:8px;align-items:center;list-style:none;min-height:28px}
+.updates summary::-webkit-details-marker{display:none}
+.updates summary::after{content:"+";margin-left:auto;color:var(--muted);font-size:16px}
+.updates[open] summary::after{content:"−"}
+.updates .new{font-size:11px;font-weight:600;color:var(--surface);background:var(--c-character);border-radius:999px;padding:1px 8px}
+.updates ol{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-direction:column;gap:10px}
+.updates time{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.updates ul{margin:4px 0 0;padding-left:18px}
+.updates li li{margin-bottom:2px}
 /* willow-down drifting behind everything */
 #down{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #down i{position:absolute;top:-20px;width:5px;height:11px;border-radius:50%;background:var(--down);opacity:.55;animation:fall linear infinite}
@@ -141,6 +152,11 @@ h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted
     </div>
   </div>
 </header>
+
+<details class="updates" id="updates" open>
+  <summary>Updates <span class="new" id="updNew"></span></summary>
+  <ol id="updList"></ol>
+</details>
 
 <main id="blocksview">
   <p class="sub" style="margin:0 0 14px">Every block lists what it connects to. Tap a block to light up its connections; tap a connection to jump to it.</p>
@@ -468,6 +484,22 @@ lanesEl.addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("block")) { e.preventDefault(); focusBlock(e.target.dataset.id, false); }
   if (e.key === "Escape") focusBlock(null);
 });
+
+// ---------- Updates (newest first; add a new entry at the top for every push) ----------
+const UPDATES = [
+  {date:"2026-12-06", items:[
+    "Thaumis can now loop time: a loop gives you more time, never the future. You age inside it, the world doesn't, and looping causes side effects and mutations (what they look like is still undecided).",
+    "New open problems: loop side effects, what happens to Olivia after the blast, and what else Willow reveals in the speech.",
+    "Names locked: Thaumis (the puzzle box), Talos (Mimi's dad), Marianne (Mimi's real name), Miriam (the smuggler), Rosie (one of Willow's old friends).",
+    "The map got a bit livelier, and it's now online for friends."
+  ]}
+];
+(() => {
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
+  document.getElementById("updNew").textContent = fmt(UPDATES[0].date);
+  document.getElementById("updList").innerHTML = UPDATES.map(u =>
+    `<li><time datetime="${u.date}">${fmt(u.date)}</time><ul>${u.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
+})();
 
 // ---------- View switch ----------
 const vB = document.getElementById("vBlocks"), vW = document.getElementById("vWeb");
