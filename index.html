@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beneath the Willow Tree Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a working map. Graph on the left (timeline strip along its bottom), a reading panel on the right that stacks under it on phones. */
+:root{
+  --bg:#EEF1EC; --surface:#F8FAF6; --fg:#1E2420; --muted:#5A645D; --line:#C9D1C8; --edge:#AEB8AF; --down:#B9C4A8;
+  --c-character:#2F7A64; --c-piece:#7656AE; --c-force:#A8552C; --c-place:#3D6F9E; --c-event:#5F666E; --c-theme:#8A7420; --c-problem:#BF3530;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#161A17; --surface:#1E2420; --fg:#E7ECE6; --muted:#A3AEA6; --line:#33403A; --edge:#4B5A52; --down:#E9E4C6;
+  --c-character:#6CC3A6; --c-piece:#B49BE6; --c-force:#E39467; --c-place:#83B2E0; --c-event:#A9B0B8; --c-theme:#D9C063; --c-problem:#F2716B;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#161A17; --surface:#1E2420; --fg:#E7ECE6; --muted:#A3AEA6; --line:#33403A; --edge:#4B5A52; --down:#E9E4C6;
+  --c-character:#6CC3A6; --c-piece:#B49BE6; --c-force:#E39467; --c-place:#83B2E0; --c-event:#A9B0B8; --c-theme:#D9C063; --c-problem:#F2716B;
+  color-scheme:dark }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:16px}
+[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
+h1{font-family:var(--display);font-weight:600;font-size:28px;margin:0;line-height:1.1;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);
+  border-radius:999px;padding:5px 11px;font:500 12px var(--body);cursor:pointer;min-height:32px;transition:opacity .2s,transform .15s}
+.chip:active{transform:scale(.96)}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--c-place);outline-offset:2px}
+#search{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 10px;font:16px var(--body);min-height:34px;width:180px;max-width:100%}
+.wrap{display:flex;flex-wrap:wrap;gap:16px}
+.graph{flex:999 1 560px;min-width:0;height:min(78vh,860px);min-height:440px;background:var(--surface);border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden}
+.graph svg{width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--muted);pointer-events:none}
+.panel{flex:1 1 300px;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kind{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--c)}
+.card h2{font-family:var(--display);font-weight:600;font-size:22px;margin:4px 0 8px;line-height:1.2;text-wrap:balance}
+.desc p{margin:0 0 8px}
+.desc ul{margin:0 0 8px;padding-left:18px}
+.desc li{margin-bottom:4px}
+h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px;font-weight:600}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.links button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:4px 6px;border-radius:6px;width:100%;box-sizing:border-box;transition:background .15s,transform .15s}
+.links button:hover{background:var(--bg);transform:translateX(3px)}
+.links .rel{color:var(--muted);font-size:12px;min-width:0}
+.links .nm{font-weight:500}
+.links .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;align-self:center}
+#detail.swap{animation:swap .35s ease-out}
+@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* svg */
+.edge{stroke:var(--edge);stroke-width:1.2;fill:none;transition:opacity .25s}
+.edge.tl{stroke-dasharray:4 4;animation:flow 2.4s linear infinite}
+.edge.hl{stroke:var(--fg);stroke-width:1.8;stroke-dasharray:6 5;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.elabel{font:500 10.5px var(--body);fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;display:none}
+.elabel.hl{display:block}
+.node{transition:opacity .25s}
+.node circle.dotc{stroke:var(--surface);stroke-width:2.5;cursor:pointer;transition:transform .2s}
+.node:hover circle.dotc{transform:scale(1.25)}
+.node text{font:500 12px var(--body);fill:var(--fg);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.node.problem text{font-weight:600}
+.node.sel circle.dotc{stroke:var(--fg);stroke-width:3}
+.selring{fill:none;stroke:var(--fg);stroke-width:1.5;pointer-events:none;animation:selpulse 1.8s ease-out infinite}
+@keyframes selpulse{0%{r:14;opacity:.6}100%{r:32;opacity:0}}
+.dim{opacity:.14}
+.ring{fill:none;stroke:var(--c-problem);stroke-width:1.5;opacity:.6}
+@media (prefers-reduced-motion:no-preference){ .ring.top{animation:pulse 2.4s ease-out infinite} }
+@keyframes pulse{0%{r:16;opacity:.7}100%{r:30;opacity:0}}
+/* view switch */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{all:unset;cursor:pointer;padding:7px 16px;font:600 13px var(--body);color:var(--muted);min-height:20px;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--c-place);outline-offset:-2px}
+/* blocks view */
+.lane{margin-bottom:26px}
+.lane-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.lane-h h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0}
+.lane-h .count{color:var(--muted);font-size:12px}
+.lane-h .dot{width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:opacity .2s, box-shadow .2s, transform .2s, border-color .2s;min-width:0;scroll-margin:90px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.block:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.block:focus-visible{outline:2px solid var(--c-place);outline-offset:2px}
+.block .top{display:flex;align-items:center;gap:8px}
+.block .top .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.block.prob .top .dot{animation:blink 2.2s ease-in-out infinite}
+@keyframes blink{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 25%,transparent)}}
+.block .top .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--c)}
+.block .top .n{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.block h3{margin:0;font:600 15px/1.3 var(--body);color:var(--fg);letter-spacing:0;text-transform:none}
+.block .sum{margin:0;color:var(--muted);font-size:13px}
+.block .full{display:none;font-size:13px}
+.block .full p{margin:0 0 6px}
+.block .full ul{margin:0 0 6px;padding-left:18px}
+.block.active .full{display:block;animation:swap .3s ease-out}
+.block.active .sum{display:none}
+.conn-h{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:2px}
+.conns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.conns button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:6px;font-size:12.5px;line-height:1.35;padding:2px 4px;margin:0 -4px;border-radius:5px;min-width:0;transition:background .15s,transform .15s}
+.conns button:hover{background:var(--bg);transform:translateX(3px)}
+.conns button:focus-visible{outline:2px solid var(--c-place)}
+.conns .dot{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none;align-self:center}
+.conns .rel{color:var(--muted)}
+.conns .tg{font-weight:600;color:var(--fg)}
+#lanes.focus .block{opacity:.3}
+#lanes.focus .block.linked{opacity:1}
+#lanes.focus .block.active{opacity:1;box-shadow:0 0 0 2px var(--fg)}
+.block.flash{box-shadow:0 0 0 3px var(--c)}
+/* willow-down drifting behind everything */
+#down{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#down i{position:absolute;top:-20px;width:5px;height:11px;border-radius:50%;background:var(--down);opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-60px,110vh) rotate(260deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#down{display:none}}
+</style>
+</head>
+<body>
+<div id="down" aria-hidden="true"></div>
+
+<header>
+  <div>
+    <h1>Beneath the Willow Tree</h1>
+    <p class="sub">Tap anything to see what it touches. Red dots are holes we still have to fill. Updated 6 Dec 2026.</p>
+  </div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" id="vBlocks" aria-pressed="true">Blocks</button>
+      <button type="button" id="vWeb" aria-pressed="false">Web</button>
+    </div>
+  </div>
+</header>
+
+<main id="blocksview">
+  <p class="sub" style="margin:0 0 14px">Every block lists what it connects to. Tap a block to light up its connections; tap a connection to jump to it.</p>
+  <div id="lanes"></div>
+</main>
+
+<section id="webview" hidden>
+<div class="tools" id="tools" style="margin-bottom:12px">
+  <input id="search" type="search" placeholder="Find…" aria-label="Find a node">
+</div>
+<div class="wrap">
+  <div class="graph" id="graph">
+    <svg id="svg" role="img" aria-label="Map of how the story's characters, places, events and open problems connect"></svg>
+    <div class="hint">Drag to move · scroll or pinch to zoom · bottom row is the timeline</div>
+  </div>
+  <aside class="panel">
+    <div class="card" id="detail" aria-live="polite"></div>
+    <div class="card">
+      <h3 style="margin-top:0">Open problems</h3>
+      <ul class="links" id="problems"></ul>
+    </div>
+  </aside>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GROUPS = {
+  character:{name:"Characters"}, piece:{name:"Willow's pieces"}, force:{name:"Forces"},
+  place:{name:"Places & things"}, event:{name:"Timeline"}, theme:{name:"Themes"}, problem:{name:"Open problems"}
+};
+
+const N = [
+ // characters
+ {id:"willow",g:"character",l:"Willow",d:["A human made \"divine\" by the Order hundreds of years ago. Practical immortality: no sickness, but she can be killed. Physically stronger too (the Order's gift, so Olivia doesn't have it).","Her faith was never in the Order, only in the deal: serve them and the people she loves stay safe. The Order left her lover and friends to die, and that broke the deal. Jane and Rosie were two of those friends.","Spent centuries deceiving humanity for the Order, turned against it, couldn't stop it head-on, so she split herself in three.","She is a builder by blood and doesn't know it. The Order knows her bloodline, but can't see what it lets her do."]},
+ {id:"hope",g:"character",l:"Hope (Willow's mom)",d:["Died giving birth to Willow and Sylvia."]},
+ {id:"connor",g:"character",l:"Connor (Willow's dad)",d:["Raised the twins alone. Knew about the builder blood but never told his kids.","Thaumis came to Willow through him; he never said what it was.","Murdered by the Order, together with Sylvia."]},
+ {id:"sylvia",g:"character",l:"Sylvia (Willow's twin)",d:["Willow's twin sister. Murdered by the Order together with Connor.","Belphegor saved Willow, and only Willow. The Order thinks Willow doesn't know they killed her family, and can't tell her wrath apart from anger at the killers.","Proposed: a last talk between Willow and her mom, dad and sister before the blast."]},
+ {id:"body",g:"character",l:"Olivia (the body)",d:["Willow's human piece. Found as a baby in the ash after the war and raised by the old man. Readers think she's Willow.","Hears the tree like people talking in another room. Becomes the maiden of the tree. Every maiden is named Willow by tradition, so her rarely used second name is Willow.","The only one who calls Belphegor \"he\"; everyone else calls the Order \"it\".","Willow's past leaks into her as nightmares from the divine piece. She thinks she's going crazy.","Has the left half of the builders' symbol on her palm. She holds the where (the seal); as maiden she protects the thing she needs to destroy.","Never knowingly plots: she just checks, because she thinks she's going crazy. The Order reads a scared girl. Her one real choice is trusting Jake at the seal.","Proposed: she could use Thaumis's time loops too."]},
+ {id:"hunter",g:"character",l:"Jake (the hunter)",d:["A wasteland hunter, taken in as a little kid by hunters who raised him. At about 6 he shot the general, so the spirit jumped into him and has lived in him ever since. About 26 at the end.","Sneaks into the dome, hates the tree and the maiden. He's partly right, he just blames the wrong people. Never brainwashed, so he sees the cage clearly.","Right half of the symbol on his palm (thinks it's a scar; keeps his hands wrapped). Willow's soul, helped by Belphegor, protects him at the end. He survives and has a family."]},
+ {id:"general",g:"character",l:"Carlos (the general)",d:["Started the war with the officials and the hunters, then betrayed the hunters.","Went outside and was caught by the hunters; six-year-old Jake fired the killing shot. Told only through what the spirit saw and felt.","The spirit's first host; it lived through every horror he did."]},
+ {id:"oldman",g:"character",l:"Simon (the old man)",d:["Lost his sons and nephews in the war (four beds still made up). Found the baby in the ash and raised her.","Tells her the fairytale. Told her: when something sounds nice and makes you feel safe, that's when you go and check it, even if it's me.","Dies when she's 14."]},
+ {id:"shygirl",g:"character",l:"Mimi (the shy girl)",d:["Real name Marianne; Mimi is the nickname her brother gave her. Daughter of a protector. Thinks her words killed her brother (it was really his own stupidity), so she went silent. Has one of the most beautiful voices anyone has heard.","Speaks for the first time when the protectors plan to cut the maiden off from the tree, siding with the maiden against her father's side.","Gets better over the story, then is killed by paranoid people who think she's against them. The death readers feel most."]},
+ {id:"descendant",g:"character",l:"Hunter's descendant",d:["The child in the epilogue, the hunter's great-great-great-grandson.","Earlier, in a throwaway moment, a soul at the tree says his name. Nobody gets it."]},
+ {id:"officials",g:"character",l:"Inner officials",d:["The protectors hold the power and change every so many years. Looks like a democracy, isn't. They're called protectors because the Order protects them; people don't know that.","They confiscate and burn written records, which memory editing can't touch.","High officials who, after millennia of paranoia, plot to get out of the sphere with help from outside.","They think the sphere hides a free world. They plan to cut the maiden off from the tree, thinking she and the tree are the heart of the cage. Their last plot during the chaos backfires."]},
+ {id:"smuggler",g:"character",l:"Miriam (the smuggler)",d:["Moves between inside and outside; the channel between officials and hunters. Gets Jake into the dome. POV."]},
+ {id:"companion",g:"character",l:"Jake's companion",d:["One of the hunters who took Jake in as a little kid and raised him (not blood family). Keeps him human. Losing or leaving them could send Jake into the dome."]},
+ {id:"keeper",g:"character",l:"The relic keeper",d:["Old archivist who secretly collects smuggled builder relics. Helps Olivia read her nightmares and her palm. Written records survive memory editing, so the protectors burn them; the keeper hides what's left. That's how the fairytale survived."]},
+ {id:"father",g:"character",l:"Talos (Mimi's father)",d:["A protector who leads the plan to cut the maiden off from the tree. He doesn't know the Order wants her; the Order lets his plot happen because disorder feeds it. POV: the politics inside, and the paranoia that kills his own daughter."]},
+ {id:"eldest",g:"force",l:"Azazel (the Eldest)",d:["Pride. Council member. Speaks for the council. Oldest and proudest; being chained under a tree is the greatest insult of their existence."]},
+ {id:"watcher",g:"force",l:"Leviathan (the Watcher)",d:["Envy (of human freedom). Council member. Reads belief and watches the maiden. The presence Olivia feels most in her mind. Patient, quiet, the scariest."]},
+ {id:"harvester",g:"force",l:"Beelzebub (the Harvester)",d:["Gluttony. Council member. Runs the feeding: souls, belief, the settling of the war dead. Cold, practical, the most openly cruel."]},
+ {id:"gardener",g:"force",l:"Naamah (the Gardener)",d:["Lust and lushness; the name means \"pleasant.\" Council member. Keeps the inside in endless spring with stolen life force. Vain; loves the sphere like a pretty cage."]},
+ {id:"doubter",g:"force",l:"Belphegor (the Doubter)",d:["Acedia, weariness of the soul. Council member. The youngest, or the one who remembers the stars best. Curious about humans. The one Olivia almost reaches. Called \"it\" like the rest of the Order; only Olivia calls him \"he\".","Willow was the first to help it with its plans; others only used it for personal gain. Olivia is the first to listen since Willow. Talks with her about the stars, senses something odd about her and keeps quiet. At the end it understands and stays silent instead of warning the others, and dies with them by choice.","It lends its power to Willow's soul to shield Jake, since Olivia has no powers. Jake's descendants reaching space is its longing for the stars coming true.","Long ago it saved Willow, and only Willow, when the Order killed her family. It never talked to her, and the other four don't know it went against them."]},
+ // pieces
+ {id:"divine",g:"piece",l:"Divine piece",d:["The part of Willow merged into the tree. Doesn't know why she split.","Gets her memories back when the body and spirit reunite at the tree."]},
+ {id:"spirit",g:"piece",l:"The spirit",d:["Possesses hosts without them knowing. Jumps to whoever killed its host.","General first, then the hunter. Safest outside the sphere, out of the Order's reach.","Part of the hunter's anger may be Willow's old doubt leaking through. Protecting him is its last act."]},
+ // forces
+ {id:"order",g:"force",l:"The Order",d:["A council of five tall folk, each with their own face, chained beneath the tree with their hands bound into the roots. Speaks to the maiden as a presence in her mind. Only the maiden and the protectors know it exists.","Knows Willow is from the builders' bloodline and picked her for it, but can't see what that bloodline lets her do.","Outsiders. Authors who rewrote the world in cycles, then prisoners of their own law, then harvesters of belief and souls.","Reads belief but can't be lied to directly, and can't see what nobody believes.","Its power runs on belief: practically a god inside the sphere, where millions believe, and powerless outside, where nobody does.","The cataclysm is their jailbreak: rewriting the laws would erase the law that anchors them."]},
+ {id:"builders",g:"force",l:"The builders",d:["An ancient human civilization that tricked the Order into being permanently anchored.","Built the sphere to fence the Order in; it's part of their lock. Brainwashed humanity by going into the tree's shared memory through the spiritlines and deleting the memory of the free outside, leaving only an instinctive fear of the edge.","Their ruins and relics lie out in the wasteland. The name stays: the builders.","Proposed: Thaumis's time loops are how they worked out how to lock the Order to the tree."]},
+ {id:"hunters",g:"force",l:"Hunters & dwellers",d:["Descendants of the people shut outside when the sphere went up.","People of the wasteland. Live off dead taproots, old amber and water, builder relics, and a black market with the officials."]},
+ // places & things
+ {id:"tree",g:"place",l:"The tree",d:["Planet-wide willow; the city sits around it. A soul graveyard the Order uses as power.","The Order is anchored to it. The full builders' symbol sits on its trunk.","The souls in it can see outside of time and hint at the in-between."]},
+ {id:"sphere",g:"place",l:"The sphere",d:["Built by the builders around the tree to fence the Order in. It can only feed on what's inside, slowly, which bought the builders time. They never finished a solution; Willow ends up being it.","The Order turned the cage into a farm. About France + Spain + Portugal in size, on a big planet.","Holds the souls in too. Top: nothing gets through (no space). Edge: crossable but taboo, policed, with curse stories.","Part of the builders' lock: it takes 50,000+ people leaving or dying to even start destabilizing it.","Kept the inside in permanent spring with stolen life force."]},
+ {id:"wasteland",g:"place",l:"The wasteland",d:["Everything outside the sphere. Was normal until the Order drained its life force to survive, before the sphere went up.","Souls of people who die out here dissolve and crystallize into the amber in the dead roots. The hunters survive on their own dead.","Healed at the end by the catkins."]},
+ {id:"symbol",g:"place",l:"Builders' symbol",d:["\"Bound Sphere\": circle, ground line, willow above, roots below, two bands tied across the trunk.","Full on the tree (always there, the builders' seal). Half on the body's palm, half on the host's.","The reunion is both of them pressing their palms to it together."]},
+ {id:"thaumis",g:"place",l:"Thaumis (the puzzle box)",d:["A tool close to a tesseract. Shows branches of this world only; never the future, never what to do.","It can do time stuff too (the 4th dimension is time): time loops. A loop never shows the future, it just gives you more time. Whoever loops ages inside it; the world doesn't.","Looping has side effects and mutations, because human bodies aren't made to keep looping. What the effects are is undecided.","Proposed: the builders used the loops to work out the lock; Willow used them too; Olivia could too.","Made by the Order as an authoring tool to look at a world's drafts. The builders stole it and made it work with their blood too, but couldn't remove the Order's access. The Order thinks it was destroyed and forgot it ever existed.","Came to Willow through Connor. Watching other Willows fail, she found the missing one: a Willow who fooled herself. That's where the plan came from.","At the very edge of a fold there's sometimes something else, and the box won't turn that way.","Proposed: it ends up with the relic keeper, and moves slightly when Olivia touches it."]},
+ {id:"catkins",g:"place",l:"Catkins",d:["Freed souls that become guiding angels, like Genshin's seelies. Old name: \"seeds of life.\"","The souls are used up, not drained: they can't answer to who they were anymore, but they still inspire life. A catkin can carry the power to bring life, called essence (replaces \"world book\").","Bring the wasteland back to life. They aren't the people coming back: someone sees one drift past and can't tell whose it is."]},
+ {id:"fairytale",g:"place",l:"The fairytale",d:["Tall folk tied to the roots by the clever folk; stay in the willow's shade; willow-down like warm snow; \"and so we are safe.\"","A distorted memory of the builders. The willow-down remembers something that hasn't happened yet.","Told to the body in Chapter 1 and again, centuries later, in the epilogue."]},
+ // themes
+ {id:"t_self",g:"theme",l:"Self-deception",d:["To devise the plan she had to deceive herself. Only a sincere lie gets past the Order."]},
+ {id:"t_belief",g:"theme",l:"Belief",d:["What the Order eats and how it sees. The faithful who won't leave the tree die because of it."]},
+ {id:"t_inbetween",g:"theme",l:"The in-between",d:["The seam linking all your stories. Felt, never explained. The souls hint at it."]},
+ // events (timeline order)
+ {id:"e1",g:"event",t:0,l:"Builders anchor the Order",d:["The builders trick the Order into a permanent anchor. The rewrite cycles stop. The Order starts draining the planet; the builders put the sphere up to fence it in, and the Order turns the inside into its farm."]},
+ {id:"e2",g:"event",t:1,l:"Brainwashing → paranoia",d:["The builders make people stay without knowing why. Over millennia it turns into paranoia, and the Order feeds it."]},
+ {id:"e3",g:"event",t:2,l:"Willow chosen",d:["Hundreds of years ago. Practical immortality. She deceives humanity for centuries."]},
+ {id:"e4",g:"event",t:3,l:"The war",d:["Officials plot with hunters to get out. The general betrays the hunters.","The Order wants the war for the deaths: 50,000+ dead or gone weakens the lock."]},
+ {id:"e5",g:"event",t:4,l:"The split",d:["Willow \"dies\" in the war and splits unnoticed among the flood of souls. The Order thinks she's dead and rushes."]},
+ {id:"e6",g:"event",t:5,l:"General killed",d:["The hunters catch him outside and let six-year-old Jake shoot him, to show the kid hunter life. The spirit jumps into Jake."]},
+ {id:"e7",g:"event",t:6,l:"Baby found in ash",d:["The old man finds the body at the edge of a burned field."]},
+ {id:"e8",g:"event",t:7,l:"Chapter 1",d:["The fairytale night: Simon tells Olivia (about six) the tale; she says \"it's not real.\" Being rewritten; the first draft (beetle in the jar, etc.) isn't canon."]},
+ {id:"e9",g:"event",t:8,l:"Old man dies",d:["When she is 14."]},
+ {id:"e10",g:"event",t:9,l:"Made maiden",d:["At 14, right after the old man dies. The souls talk to her, so the Order quietly picks her as its next shepherd and waits for her to come of age."]},
+ {id:"e11",g:"event",t:10,l:"Hunter sneaks in",d:["Pulled toward the city as the tree grows unstable."]},
+ {id:"e12",g:"event",t:11,l:"Reunion at the tree",d:["Both palms on the seal. The divine piece remembers. Sacrifice and trap close at once."]},
+ {id:"e13",g:"event",t:12,l:"Sphere shrinks",d:["Both palms on the seal give Willow the builders' full control of the sphere. She rewrites it from \"keep the Order in\" to \"contain the blast\" and squeezes it around the tree and the Order.","Squeezed that small it can't hold the souls, so they burst free as catkins; the land inside goes from spring to autumn. She holds it shut so the Order can't abort."]},
+ {id:"e14",g:"event",t:13,l:"The blast",d:["The Order fuels it with stolen life force plus its own power. Black hole inside, sphere burns, the Order dies. People die: the faithful, hunters, officials, innocents."]},
+ {id:"e15",g:"event",t:14,l:"Epilogue",d:["Centuries later the tale is told to the hunter's descendant, with real catkins drifting past."]},
+ // problems
+ {id:"p20",g:"place",l:"The 20-year clock",d:["Why the climax waits until the body is about 20. Three things stack up:","• The war's flood of souls takes about 20 years to settle into usable power.","• Willow's divine piece clogs the tree from inside without knowing it, slowing the surge further. The Order blames the war souls.","• The Order's law needs a new human shepherd, an adult. When the girl is made maiden at 14 and the souls talk to her, the Order picks her and waits for her to come of age.","The Order has no idea who she is. It's waiting for Willow's own body without knowing it, and the clocks line up at 20."]},
+ {id:"p_meet",g:"problem",top:true,l:"The love story",d:["Pinned. The body and the hunter fall for each other. Since both are pieces of Willow, it's practically self love. When it starts is undecided.","Age gap mostly solved: he was about 6 when he killed the general, so about 26 when she is 20."]},
+ {id:"p_fate",g:"problem",l:"Olivia after the blast",d:["Willow pays with her whole existence and the body is one of her pieces, so there needs to be a reason Olivia is spared.","• A: her body is given back to Jake with her memories erased.","• B: she's gone completely and Jake carries her memory alone.","• C: she only loses Willow's leaked memories and keeps her own life, Jake included.","Meli's input: settle the bond first. If it's romantic, restarting her as a kid is out."]},
+ {id:"p_loops",g:"problem",l:"Thaumis loop side effects",d:["Looping has side effects and mutations, but what they look like is undecided.","Does Willow's immortality stop them? (Mutations aren't sickness.) Do they carry into Olivia's body, which was born new? And who uses Thaumis later on?"]},
+ {id:"p_face",g:"problem",l:"Willow's face",d:["Olivia is Willow's body, so by 20 she'd look like the woman who was the public divine for centuries.","Why doesn't anyone notice: the people, the protectors, or Leviathan, who watches the maiden every day? Burned records don't cover statues or the Order's own eyes.","Proposed fixes: Willow was always veiled; the body grows into someone new; only Belphegor notices; centuries of loop mutations changed Willow's body."]},
+ {id:"p_speech",g:"problem",l:"What else the speech reveals",d:["Besides the lie being sincere, what else does Willow reveal to the Order before they die?"]},
+ {id:"p_builders",g:"problem",l:"What happened to the builders?",d:["What became of the builders themselves after they anchored the Order?"]},
+ {id:"p_power",g:"problem",l:"The Order's own power in the blast",d:["What exactly is the Order's own power that goes into the blast, on top of the stolen life force?"]},
+ {id:"p_sick",g:"problem",l:"Does Olivia never get sick?",d:["Does Olivia have Willow's practical immortality?"]},
+ {id:"p_firstmeet",g:"problem",l:"First meeting vs reunion",d:["How is Olivia and Jake's first meeting different from the reunion at the tree?"]},
+ {id:"p_treesurvive",g:"problem",l:"Does the tree survive?",d:["Is the tree destroyed in the blast, or does it survive?"]},
+ {id:"p_cast",g:"problem",l:"Side cast to build",d:["Miriam (the smuggler), the relic keeper, Jake's companion (details), and Mimi's open details: what she said to her brother, when she's killed."]},
+ {id:"p_unnamed",g:"problem",l:"Unnamed characters",d:["Mimi's brother, Willow's lover, the hunter's descendant, Jake's companion, the relic keeper."]},
+ {id:"p_names",g:"problem",l:"Names",d:["A replacement for \"divine\" (Willow's divine piece) and for \"cataclysm.\" The builders stay \"the builders.\""]},
+];
+
+const E = [
+ ["smuggler","officials","works for"],["smuggler","hunters","trades with"],["smuggler","hunter","smuggles in"],["companion","hunter","keeps human"],["keeper","body","helps"],["keeper","builders","collects relics of"],["keeper","fairytale","kept alive"],["father","shygirl","father of"],["father","officials","leads"],["father","body","plots against"],["eldest","order","speaks for"],["watcher","order","part of"],["harvester","order","part of"],["gardener","order","part of"],["doubter","order","part of"],["watcher","body","watches"],["doubter","body","almost reached by"],["doubter","hunter","helps shield"],["harvester","tree","feeds from"],["gardener","sphere","keeps in spring"],["willow","divine","splits into"],["willow","spirit","splits into"],["willow","body","splits into"],
+ ["willow","builders","secretly one of"],["willow","order","served for centuries"],
+ ["hope","willow","mother of"],["connor","willow","father of"],["sylvia","willow","twin of"],["order","connor","murdered"],["order","sylvia","murdered"],["doubter","willow","saved as a child"],
+ ["connor","thaumis","passed down"],["thaumis","willow","showed branches to"],["order","thaumis","made, then forgot"],["builders","thaumis","stole"],["thaumis","t_inbetween","won't turn toward"],
+ ["builders","thaumis","looped to find the lock (proposed)"],["body","thaumis","could loop too (proposed)"],
+ ["order","tree","anchored to"],["builders","order","trapped"],["order","sphere","farms"],["builders","sphere","built"],
+ ["order","wasteland","drained"],["hunters","wasteland","live in"],["officials","hunters","plot with"],
+ ["general","officials","one of"],["general","hunters","betrays"],["hunter","general","kills"],["hunter","hunters","one of"],
+ ["spirit","general","1st host"],["spirit","hunter","2nd host"],["body","oldman","raised by"],["oldman","fairytale","tells"],
+ ["fairytale","builders","distorted memory of"],["fairytale","catkins","willow-down foreshadows"],["body","tree","maiden of"],
+ ["body","symbol","left half on palm"],["hunter","symbol","right half on palm"],["tree","symbol","full seal on trunk"],["builders","symbol","their seal"],
+ ["divine","tree","merged into"],["tree","catkins","souls freed as"],["catkins","wasteland","heal"],
+ ["shygirl","body","close to"],["hunter","descendant","ancestor of"],["descendant","fairytale","hears it"],["hunter","tree","hates"],
+ ["order","t_belief","reads / feeds on"],["willow","t_self","deceives herself"],["tree","t_inbetween","souls hint at"],["builders","hunters","relics found by"],
+ // timeline links
+ ["e1","e2","then"],["e2","e3","then"],["e3","e4","then"],["e4","e5","then"],["e5","e6","then"],["e6","e7","then"],["e7","e8","then"],["e8","e9","then"],["e9","e10","then"],["e10","e11","then"],["e11","e12","then"],["e12","e13","then"],["e13","e14","then"],["e14","e15","then"],
+ ["e1","builders","done by"],["e2","builders","done by"],["e3","willow","happens to"],["e4","officials","started by"],["e4","general","led by"],["e5","willow","happens to"],["e6","general","happens to"],["e6","hunter","done by"],["e7","oldman","done by"],["e8","fairytale","tells"],["e9","oldman","happens to"],["e10","body","happens to"],["e11","hunter","done by"],["e12","symbol","uses"],["e13","catkins","frees"],["e13","sphere","shrinks"],["e14","order","destroys"],["shygirl","officials","defies"],["e15","descendant","features"],
+ // problems
+ ["p20","e5","starts at"],["p20","e10","picks her here"],["order","p20","waits on"],["p20","divine","slowed by"],
+
+ ["p_meet","body","about"],["p_meet","hunter","about"],["p_fate","body","about"],["p_fate","hunter","about"],["p_fate","e14","about"],["p_loops","thaumis","about"],["p_loops","willow","about"],["p_loops","body","about"],["p_speech","willow","about"],["p_speech","order","about"],["p_face","body","about"],["p_face","willow","about"],["p_face","watcher","about"],["p_face","thaumis","about"],["p_names","builders","about"],["p_builders","builders","about"],["p_power","order","about"],["p_power","e14","about"],["p_sick","body","about"],["p_firstmeet","body","about"],["p_firstmeet","hunter","about"],["p_treesurvive","tree","about"],["p_treesurvive","e14","about"],["p_cast","smuggler","about"],["p_cast","keeper","about"],["p_cast","companion","about"],["p_cast","shygirl","about"],["p_unnamed","companion","about"],["p_unnamed","keeper","about"],["p_unnamed","descendant","about"],
+];
+
+// willow-down drifting in the background
+(() => {
+  if (RM) return;
+  const box = document.getElementById("down");
+  box.innerHTML = Array.from({length:16}, () =>
+    `<i style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(14+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*24).toFixed(1)}s"></i>`).join("");
+})();
+
+const W = 1400, H = 940;
+const nodes = N.map(n => ({...n}));
+const byId = new Map(nodes.map(n => [n.id, n]));
+const links = E.map(([s,t,l]) => ({source:s, target:t, label:l, tl: byId.get(s).g==="event" && byId.get(t).g==="event"}));
+const nEvents = nodes.filter(n => n.g === "event").length;
+const R = n => n.g==="problem" ? 10 : n.g==="character" ? 12 : n.g==="event" ? 7 : n.g==="piece" ? 11 : 9;
+const tx = n => 80 + n.t * ((W - 160) / (nEvents - 1));
+const ty = n => n.g==="event" ? H - 90 + (n.t % 2 ? 34 : 0) : n.g==="problem" ? 110 : n.g==="theme" ? 300 : 420;
+
+const sim = d3.forceSimulation(nodes)
+  .force("link", d3.forceLink(links).id(d => d.id).distance(l => l.tl ? 70 : 95).strength(l => l.tl ? 0.2 : 0.35))
+  .force("charge", d3.forceManyBody().strength(-330))
+  .force("collide", d3.forceCollide(d => R(d) + 26))
+  .force("x", d3.forceX(d => d.g==="event" ? tx(d) : W/2).strength(d => d.g==="event" ? 1 : 0.035))
+  .force("y", d3.forceY(d => ty(d)).strength(d => d.g==="event" ? 1 : d.g==="problem" ? 0.12 : 0.05))
+  .stop();
+for (let i = 0; i < 400; i++) sim.tick();
+const keepIn = () => nodes.forEach(n => { n.x = Math.max(40, Math.min(W-40, n.x)); n.y = Math.max(40, Math.min(H-30, n.y)); });
+keepIn();
+
+const svg = d3.select("#svg");
+const root = svg.append("g");
+const gEdges = root.append("g"), gLabels = root.append("g"), gNodes = root.append("g");
+
+const edge = gEdges.selectAll("path").data(links).join("path").attr("class", d => "edge" + (d.tl ? " tl" : ""));
+const elabel = gLabels.selectAll("text").data(links).join("text").attr("class","elabel").attr("text-anchor","middle").text(d => d.label);
+
+const node = gNodes.selectAll("g").data(nodes).join("g").attr("class", d => "node " + d.g)
+  .attr("tabindex", 0).attr("role","button").attr("aria-label", d => d.l);
+node.filter(d => d.top).append("circle").attr("class","ring top").attr("r", 16);
+node.append("circle").attr("class","dotc").attr("r", R).style("fill", d => `var(--c-${d.g})`);
+node.append("text").attr("dy", d => R(d) + 14).attr("text-anchor","middle").text(d => d.l);
+
+function draw(){
+  edge.attr("d", d => `M${d.source.x},${d.source.y}L${d.target.x},${d.target.y}`);
+  elabel.attr("x", d => (d.source.x + d.target.x)/2).attr("y", d => (d.source.y + d.target.y)/2 - 3);
+  node.attr("transform", d => `translate(${d.x},${d.y})`);
+}
+draw();
+// live physics: the web settles in when you open it, and neighbours follow when you drag
+sim.on("tick", () => { keepIn(); draw(); });
+
+const zoom = d3.zoom().scaleExtent([0.3, 3]).on("zoom", e => root.attr("transform", e.transform));
+svg.call(zoom);
+function fit(){
+  const box = document.getElementById("graph").getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const k = Math.min(box.width / (W + 40), box.height / (H + 40));
+  svg.call(zoom.transform, d3.zoomIdentity.translate((box.width - W*k)/2, (box.height - H*k)/2).scale(k));
+}
+fit(); addEventListener("resize", fit);
+
+node.call(d3.drag()
+  .on("start", (e,d) => { if (!RM) sim.alphaTarget(0.15).restart(); d.fx = d.x; d.fy = d.y; })
+  .on("drag", (e,d) => { d.x = d.fx = e.x; d.y = d.fy = e.y; draw(); })
+  .on("end", (e,d) => { sim.alphaTarget(0); d.fx = d.fy = null; }));
+
+const hidden = new Set();
+let selected = null;
+
+function neighbors(id){
+  return links.filter(l => l.source.id === id || l.target.id === id)
+    .map(l => ({other: l.source.id === id ? l.target : l.source, label: l.label, out: l.source.id === id}));
+}
+
+function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function select(id){
+  selected = id;
+  const n = byId.get(id);
+  const nb = neighbors(id);
+  const set = new Set([id, ...nb.map(x => x.other.id)]);
+  node.classed("dim", d => !set.has(d.id)).classed("sel", d => d.id === id);
+  node.selectAll(".selring").remove();
+  if (!RM) node.filter(d => d.id === id).insert("circle", ":first-child").attr("class","selring").attr("r", 14);
+  edge.classed("hl", l => l.source.id === id || l.target.id === id)
+      .classed("dim", l => !(l.source.id === id || l.target.id === id));
+  elabel.classed("hl", l => l.source.id === id || l.target.id === id);
+  const paras = n.d.map(t => t.startsWith("•") ? `<li>${esc(t.slice(1).trim())}</li>` : `<p>${esc(t)}</p>`).join("")
+    .replace(/(<li>.*?<\/li>)+/s, m => `<ul>${m}</ul>`);
+  const order = ["character","piece","force","place","theme","event","problem"];
+  nb.sort((a,b) => order.indexOf(a.other.g) - order.indexOf(b.other.g) || (a.other.t ?? 0) - (b.other.t ?? 0));
+  const det = document.getElementById("detail");
+  det.innerHTML = `
+    <div class="kind" style="--c:var(--c-${n.g})">${GROUPS[n.g].name}</div>
+    <h2>${esc(n.l)}</h2>
+    <div class="desc">${paras}</div>
+    <h3>Connected to</h3>
+    <ul class="links">${nb.map(x => `<li><button type="button" data-id="${x.other.id}" style="--c:var(--c-${x.other.g})"><span class="dot"></span><span class="nm">${esc(x.other.l)}</span><span class="rel">${x.out ? "" : "← "}${esc(x.label)}</span></button></li>`).join("")}</ul>`;
+  det.classList.remove("swap"); void det.offsetWidth; det.classList.add("swap");
+}
+document.getElementById("detail").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) select(b.dataset.id); });
+node.on("click", (e,d) => select(d.id)).on("keydown", (e,d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(d.id); } });
+
+// problems list
+document.getElementById("problems").innerHTML = nodes.filter(n => n.g === "problem")
+  .map(n => `<li><button type="button" data-id="${n.id}" style="--c:var(--c-problem)"><span class="dot"></span><span class="nm">${esc(n.l)}</span>${n.top ? '<span class="rel">top priority</span>' : ""}</button></li>`).join("");
+document.getElementById("problems").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) select(b.dataset.id); });
+
+// filter chips
+const tools = document.getElementById("tools");
+Object.entries(GROUPS).forEach(([g, info]) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed","true"); b.style.setProperty("--c", `var(--c-${g})`);
+  b.innerHTML = `<span class="dot"></span>${info.name}`;
+  b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") === "true";
+    b.setAttribute("aria-pressed", on ? "false" : "true");
+    on ? hidden.add(g) : hidden.delete(g);
+    node.style("display", d => hidden.has(d.g) ? "none" : null);
+    edge.style("display", l => hidden.has(l.source.g) || hidden.has(l.target.g) ? "none" : null);
+    elabel.style("display", l => hidden.has(l.source.g) || hidden.has(l.target.g) ? "none" : null);
+  });
+  tools.appendChild(b);
+});
+
+// search
+const search = document.getElementById("search");
+search.addEventListener("input", () => {
+  const q = search.value.trim().toLowerCase();
+  if (!q) { if (selected) select(selected); else node.classed("dim", false); return; }
+  node.classed("dim", d => !(d.l.toLowerCase().includes(q) || d.d.join(" ").toLowerCase().includes(q)));
+});
+search.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const q = search.value.trim().toLowerCase();
+  const hit = nodes.find(d => d.l.toLowerCase().includes(q)) || nodes.find(d => d.d.join(" ").toLowerCase().includes(q));
+  if (hit) { search.value = ""; select(hit.id); }
+});
+
+select("p20");
+
+// ---------- Blocks view ----------
+const LANES = ["problem","character","piece","force","place","theme","event"];
+const lanesEl = document.getElementById("lanes");
+const firstSentence = s => { const m = s.match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : s; };
+const descHtml = n => n.d.map(t => t.startsWith("•") ? `<li>${esc(t.slice(1).trim())}</li>` : `<p>${esc(t)}</p>`).join("")
+  .replace(/(<li>.*?<\/li>)+/s, m => `<ul>${m}</ul>`);
+const laneOrder = ["character","piece","force","place","theme","event","problem"];
+
+lanesEl.innerHTML = LANES.map(g => {
+  const items = nodes.filter(n => n.g === g).sort((a,b) => (a.t ?? 0) - (b.t ?? 0) || (b.top ? 1 : 0) - (a.top ? 1 : 0));
+  const title = g === "event" ? "Timeline (in order)" : GROUPS[g].name;
+  return `<section class="lane" aria-labelledby="lane-${g}">
+    <div class="lane-h" style="--c:var(--c-${g})"><span class="dot"></span><h2 id="lane-${g}">${title}</h2><span class="count">${items.length}</span></div>
+    <div class="grid">${items.map((n, i) => {
+      const nb = neighbors(n.id).sort((a,b) => laneOrder.indexOf(a.other.g) - laneOrder.indexOf(b.other.g) || (a.other.t ?? 0) - (b.other.t ?? 0));
+      return `<article class="block${g === "problem" ? " prob" : ""}" id="b-${n.id}" data-id="${n.id}" tabindex="0" style="--c:var(--c-${n.g});--i:${Math.min(i, 12)}">
+        <div class="top"><span class="dot"></span><span class="k">${g === "event" ? "Step " + (n.t + 1) : GROUPS[g].name.replace(/s$/,"")}</span>${n.top ? '<span class="n">top priority</span>' : `<span class="n">${nb.length} links</span>`}</div>
+        <h3>${esc(n.l)}</h3>
+        <p class="sum">${esc(firstSentence(n.d[0]))}</p>
+        <div class="full">${descHtml(n)}</div>
+        <div class="conn-h">Connects to</div>
+        <ul class="conns">${nb.map(x => `<li><button type="button" data-go="${x.other.id}" style="--c:var(--c-${x.other.g})"><span class="dot"></span><span>${x.out
+            ? `<span class="rel">${esc(x.label)} →</span> <span class="tg">${esc(x.other.l)}</span>`
+            : `<span class="tg">${esc(x.other.l)}</span> <span class="rel">→ ${esc(x.label)} this</span>`}</span></button></li>`).join("")}</ul>
+      </article>`;
+    }).join("")}</div>
+  </section>`;
+}).join("");
+
+let activeBlock = null;
+function focusBlock(id, scroll){
+  const blocks = lanesEl.querySelectorAll(".block");
+  if (!id || id === activeBlock && !scroll) {
+    activeBlock = null; lanesEl.classList.remove("focus");
+    blocks.forEach(b => b.classList.remove("active","linked")); return;
+  }
+  activeBlock = id;
+  const set = new Set(neighbors(id).map(x => x.other.id));
+  lanesEl.classList.add("focus");
+  blocks.forEach(b => { b.classList.toggle("active", b.dataset.id === id); b.classList.toggle("linked", set.has(b.dataset.id)); });
+  if (scroll) {
+    const el = document.getElementById("b-" + id);
+    el.scrollIntoView({behavior: RM ? "auto" : "smooth", block: "center"});
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 900);
+  }
+}
+lanesEl.addEventListener("click", e => {
+  const go = e.target.closest("button[data-go]");
+  if (go) { e.stopPropagation(); focusBlock(go.dataset.go, true); return; }
+  const b = e.target.closest(".block");
+  if (b) focusBlock(b.dataset.id, false);
+});
+lanesEl.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("block")) { e.preventDefault(); focusBlock(e.target.dataset.id, false); }
+  if (e.key === "Escape") focusBlock(null);
+});
+
+// ---------- View switch ----------
+const vB = document.getElementById("vBlocks"), vW = document.getElementById("vWeb");
+let webShown = false;
+function show(view){
+  const web = view === "web";
+  document.getElementById("blocksview").hidden = web;
+  document.getElementById("webview").hidden = !web;
+  vB.setAttribute("aria-pressed", String(!web)); vW.setAttribute("aria-pressed", String(web));
+  if (web) {
+    requestAnimationFrame(fit);
+    // the first time the web opens, nudge it so it visibly settles into place
+    if (!webShown && !RM) { webShown = true; nodes.forEach(n => { if (n.g !== "event") { n.x += (Math.random()-.5)*120; n.y += (Math.random()-.5)*120; } }); sim.alpha(0.5).restart(); }
+  }
+}
+vB.addEventListener("click", () => { location.hash = "blocks"; });
+vW.addEventListener("click", () => { location.hash = "web"; });
+addEventListener("hashchange", () => show(location.hash === "#web" ? "web" : "blocks"));
+show(location.hash === "#web" ? "web" : "blocks");
+</script>
+
+</body>
+</html>
