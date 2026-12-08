@@ -193,7 +193,7 @@ const GROUPS = {
 const N = [
  // characters
  {id:"willow",g:"character",l:"Willow",d:["A human made \"divine\" by the Order hundreds of years ago. Practical immortality: no sickness, but she can be killed. Physically stronger too (the Order's gift, so Olivia doesn't have it).","Her faith was never in the Order, only in the deal: serve them and the people she loves stay safe. The Order left her lover and friends to die, and that broke the deal. Jane and Rosie were two of those friends.","Spent centuries deceiving humanity for the Order, turned against it, couldn't stop it head-on, so she split herself in three.","She is a builder by blood and doesn't know it. The Order knows her bloodline, but can't see what it lets her do."]},
- {id:"hope",g:"character",l:"Hope (Willow's mom)",d:["Died giving birth to Willow and Sylvia."]},
+ {id:"nyx",g:"character",l:"Nyx (Willow's mom)",d:["Died giving birth to Willow and Sylvia.","Powerless, just a normal person."]},
  {id:"connor",g:"character",l:"Connor (Willow's dad)",d:["Raised the twins alone. Knew about the builder blood but never told his kids.","Thaumis came to Willow through him; he never said what it was.","Murdered by the Order, together with Sylvia."]},
  {id:"sylvia",g:"character",l:"Sylvia (Willow's twin)",d:["Willow's twin sister. Murdered by the Order together with Connor.","Belphegor saved Willow, and only Willow. The Order thinks Willow doesn't know they killed her family, and can't tell her wrath apart from anger at the killers.","Proposed: a last talk between Willow and her mom, dad and sister before the blast."]},
  {id:"body",g:"character",l:"Olivia (the body)",d:["Willow's human piece. Found as a baby in the ash after the war and raised by the old man. Readers think she's Willow.","Hears the tree like people talking in another room. Becomes the maiden of the tree. Every maiden is named Willow by tradition, so her rarely used second name is Willow.","The only one who calls Belphegor \"he\"; everyone else calls the Order \"it\".","Willow's past leaks into her as nightmares from the divine piece. She thinks she's going crazy.","Has the left half of the builders' symbol on her palm. She holds the where (the seal); as maiden she protects the thing she needs to destroy.","Never knowingly plots: she just checks, because she thinks she's going crazy. The Order reads a scared girl. Her one real choice is trusting Jake at the seal.","Proposed: she could use Thaumis's time loops too."]},
@@ -267,7 +267,7 @@ const N = [
 const E = [
  ["smuggler","officials","works for"],["smuggler","hunters","trades with"],["smuggler","hunter","smuggles in"],["companion","hunter","keeps human"],["keeper","body","helps"],["keeper","builders","collects relics of"],["keeper","fairytale","kept alive"],["father","shygirl","father of"],["father","officials","leads"],["father","body","plots against"],["eldest","order","speaks for"],["watcher","order","part of"],["harvester","order","part of"],["gardener","order","part of"],["doubter","order","part of"],["watcher","body","watches"],["doubter","body","almost reached by"],["doubter","hunter","helps shield"],["harvester","tree","feeds from"],["gardener","sphere","keeps in spring"],["willow","divine","splits into"],["willow","spirit","splits into"],["willow","body","splits into"],
  ["willow","builders","secretly one of"],["willow","order","served for centuries"],
- ["hope","willow","mother of"],["connor","willow","father of"],["sylvia","willow","twin of"],["order","connor","murdered"],["order","sylvia","murdered"],["doubter","willow","saved as a child"],
+ ["nyx","willow","mother of"],["connor","willow","father of"],["sylvia","willow","twin of"],["order","connor","murdered"],["order","sylvia","murdered"],["doubter","willow","saved as a child"],
  ["connor","thaumis","passed down"],["thaumis","willow","showed branches to"],["order","thaumis","made, then forgot"],["builders","thaumis","stole"],["thaumis","t_inbetween","won't turn toward"],
  ["builders","thaumis","looped to find the lock (proposed)"],["body","thaumis","could loop too (proposed)"],
  ["order","tree","anchored to"],["builders","order","trapped"],["order","sphere","farms"],["builders","sphere","built"],
@@ -487,6 +487,9 @@ lanesEl.addEventListener("keydown", e => {
 
 // ---------- Updates (newest first; add a new entry at the top for every push) ----------
 const UPDATES = [
+  {date:"2026-12-08", items:[
+    "Locked: Willow's mom is named Nyx (was Hope). She's powerless, just a normal person."
+  ]},
   {date:"2026-12-07", items:[
     "Locked: Olivia after the blast. Her memories of Jake go into Jake, the rest become catkins. The ones Jake can't keep leak out as catkins, and some end up growing where she lives. Replaces the old A/B/C options.",
     "Locked: why the body is spared. Willow tells her she's her gift and lets her go, and Jake carrying (and slowly losing) her memories pays the cost."
