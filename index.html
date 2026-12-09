@@ -4,186 +4,265 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Beneath the Willow Tree Map</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A story map for an original novel, Beneath the Willow Tree. Read it chapter by chapter, browse the characters, places and open problems as cards, or explore them as a connected web. Soft willow greens with drifting willow-down, tabs at the bottom on phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: a working map. Graph on the left (timeline strip along its bottom), a reading panel on the right that stacks under it on phones. */
+/* VOICE everyday: a writer's working map, calm and leafy
+   IDEA a bound story notebook: a chapter spine down the page, index cards for the world
+   PICTURE the chapter spine itself, with her age marked down the rail
+   COLOUR sage ground, deep ink, green = locked, violet = proposed, red = open
+   TYPE Newsreader for titles, IBM Plex Sans for text
+   LAYOUT tabs in the header on wide screens, a bottom tab bar on phones; one column of cards under 700px */
 :root{
-  --bg:#EEF1EC; --surface:#F8FAF6; --fg:#1E2420; --muted:#5A645D; --line:#C9D1C8; --edge:#AEB8AF; --down:#B9C4A8;
+  --bg:#EEF1EC; --surface:#F8FAF6; --fg:#1E2420; --muted:#56605A; --line:#C9D1C8; --edge:#AEB8AF; --down:#B9C4A8; --rail:#B5C2B3;
   --c-character:#2F7A64; --c-piece:#7656AE; --c-force:#A8552C; --c-place:#3D6F9E; --c-event:#5F666E; --c-theme:#8A7420; --c-problem:#BF3530;
+  --sL:#2F7A64; --sP:#7656AE; --sO:#BF3530;
   --display:"Newsreader", Georgia, "Times New Roman", serif;
   --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gut:max(16px, env(safe-area-inset-left, 0px));
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#161A17; --surface:#1E2420; --fg:#E7ECE6; --muted:#A3AEA6; --line:#33403A; --edge:#4B5A52; --down:#E9E4C6;
+  --bg:#141815; --surface:#1D231F; --fg:#E7ECE6; --muted:#A3AEA6; --line:#313D37; --edge:#4B5A52; --down:#E9E4C6; --rail:#3A4842;
   --c-character:#6CC3A6; --c-piece:#B49BE6; --c-force:#E39467; --c-place:#83B2E0; --c-event:#A9B0B8; --c-theme:#D9C063; --c-problem:#F2716B;
-  color-scheme:dark } }
+  --sL:#6CC3A6; --sP:#B49BE6; --sO:#F2716B; color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#161A17; --surface:#1E2420; --fg:#E7ECE6; --muted:#A3AEA6; --line:#33403A; --edge:#4B5A52; --down:#E9E4C6;
+  --bg:#141815; --surface:#1D231F; --fg:#E7ECE6; --muted:#A3AEA6; --line:#313D37; --edge:#4B5A52; --down:#E9E4C6; --rail:#3A4842;
   --c-character:#6CC3A6; --c-piece:#B49BE6; --c-force:#E39467; --c-place:#83B2E0; --c-event:#A9B0B8; --c-theme:#D9C063; --c-problem:#F2716B;
-  color-scheme:dark }
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:14px;line-height:1.5;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:16px}
+  --sL:#6CC3A6; --sP:#B49BE6; --sO:#F2716B; color-scheme:dark }
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;overflow-x:clip}
 [hidden]{display:none!important}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
-h1{font-family:var(--display);font-weight:600;font-size:28px;margin:0;line-height:1.1;text-wrap:balance}
-.sub{color:var(--muted);margin:2px 0 0;font-size:13px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);
-  border-radius:999px;padding:5px 11px;font:500 12px var(--body);cursor:pointer;min-height:32px;transition:opacity .2s,transform .15s}
-.chip:active{transform:scale(.96)}
-.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--c-place);outline-offset:2px}
+/* header + tabs */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut) 10px}
+.top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(22px,4vw,30px);margin:0;line-height:1.1;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tab{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;font:600 14px var(--body);color:var(--muted);min-height:28px;position:relative;transition:background .2s,color .2s}
+.tab svg{width:18px;height:18px;flex:none}
+.tab[aria-current="page"]{background:var(--fg);color:var(--bg)}
+.tab:focus-visible{outline:2px solid var(--c-place);outline-offset:1px}
+.tab .pip{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--c-problem)}
+main{max-width:1240px;margin:0 auto;padding:16px var(--gut) 40px}
+.lead{color:var(--muted);margin:0 0 14px;max-width:66ch}
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 12px}
+.search{flex:1 1 200px;max-width:340px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:9px 12px;font:16px var(--body);min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;font:500 13px var(--body);cursor:pointer;min-height:36px;transition:opacity .2s,background .2s}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 .chip[aria-pressed="false"]{opacity:.45}
-.chip:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--c-place);outline-offset:2px}
-#search{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 10px;font:16px var(--body);min-height:34px;width:180px;max-width:100%}
-.wrap{display:flex;flex-wrap:wrap;gap:16px}
-.graph{flex:999 1 560px;min-width:0;height:min(78vh,860px);min-height:440px;background:var(--surface);border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden}
-.graph svg{width:100%;height:100%;display:block;touch-action:none}
-.hint{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--muted);pointer-events:none}
-.panel{flex:1 1 300px;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.kind{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--c)}
-.card h2{font-family:var(--display);font-weight:600;font-size:22px;margin:4px 0 8px;line-height:1.2;text-wrap:balance}
-.desc p{margin:0 0 8px}
-.desc ul{margin:0 0 8px;padding-left:18px}
-.desc li{margin-bottom:4px}
-h3{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px;font-weight:600}
-.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.links button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:4px 6px;border-radius:6px;width:100%;box-sizing:border-box;transition:background .15s,transform .15s}
-.links button:hover{background:var(--bg);transform:translateX(3px)}
-.links .rel{color:var(--muted);font-size:12px;min-width:0}
-.links .nm{font-weight:500}
-.links .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;align-self:center}
-#detail.swap{animation:swap .35s ease-out}
-@keyframes swap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* svg */
-.edge{stroke:var(--edge);stroke-width:1.2;fill:none;transition:opacity .25s}
-.edge.tl{stroke-dasharray:4 4;animation:flow 2.4s linear infinite}
-.edge.hl{stroke:var(--fg);stroke-width:1.8;stroke-dasharray:6 5;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-22}}
-.elabel{font:500 10.5px var(--body);fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;display:none}
-.elabel.hl{display:block}
-.node{transition:opacity .25s}
-.node circle.dotc{stroke:var(--surface);stroke-width:2.5;cursor:pointer;transition:transform .2s}
-.node:hover circle.dotc{transform:scale(1.25)}
-.node text{font:500 12px var(--body);fill:var(--fg);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.node.problem text{font-weight:600}
-.node.sel circle.dotc{stroke:var(--fg);stroke-width:3}
-.selring{fill:none;stroke:var(--fg);stroke-width:1.5;pointer-events:none;animation:selpulse 1.8s ease-out infinite}
-@keyframes selpulse{0%{r:14;opacity:.6}100%{r:32;opacity:0}}
-.dim{opacity:.14}
-.ring{fill:none;stroke:var(--c-problem);stroke-width:1.5;opacity:.6}
-@media (prefers-reduced-motion:no-preference){ .ring.top{animation:pulse 2.4s ease-out infinite} }
-@keyframes pulse{0%{r:16;opacity:.7}100%{r:30;opacity:0}}
-/* view switch */
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
-.seg button{all:unset;cursor:pointer;padding:7px 16px;font:600 13px var(--body);color:var(--muted);min-height:20px;transition:background .2s,color .2s}
-.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.seg button:focus-visible{outline:2px solid var(--c-place);outline-offset:-2px}
+.jump{position:sticky;top:var(--toph,60px);z-index:10;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px var(--gut);margin:0 calc(-1 * var(--gut)) 6px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font:500 13px var(--body);min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.jump a .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--rail))}
+.jump a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+/* status pills */
+.st{display:inline-flex;align-items:center;flex:none;font:600 11px/1 var(--body);border-radius:999px;padding:4px 7px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}
+.st.L{--c:var(--sL)}.st.P{--c:var(--sP)}.st.O{--c:var(--sO)}
+.tally{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px;margin:0 0 10px}
+.tally b{color:var(--fg);font-variant-numeric:tabular-nums}
+/* chapter spine */
+.sec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;scroll-margin-top:130px}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--rail)}
+.sec:first-of-type .rail::before{top:18px}
+.sec.last .rail::before{bottom:auto;height:18px}
+.knot{position:relative;margin-top:6px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--rail);display:grid;place-items:center}
+.knot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--c-character)}
+.sec.gapsec .knot::after{background:none;border:2px dashed var(--muted);width:8px;height:8px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:4px 0 10px}
+.sec-h h2{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.15;margin:0;letter-spacing:-.01em}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:28px;align-items:start}
+.cc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.cc.gap{border-style:dashed;border-width:1.5px;background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.cc.wide{grid-column:1/-1}
+.cc .num{font:600 12px var(--body);color:var(--muted)}
+.cc h3{margin:0;font-family:var(--display);font-weight:600;font-size:21px;line-height:1.2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:12.5px;border-radius:7px;padding:3px 8px;background:var(--bg);color:var(--muted)}
+.meta span b{color:var(--fg);font-weight:600}
+.beats{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.beats li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:start;font-size:14.5px}
+.beats li .st{margin-top:2px;min-width:66px;justify-content:center}
+.beats.plain{padding-left:18px;list-style:disc}
+.beats.plain li{display:list-item}
+.sub-h{font:600 12.5px var(--body);color:var(--muted);margin:6px 0 0}
+.touch{display:flex;flex-wrap:wrap;gap:6px}
+.touch button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;min-height:28px;background:var(--surface)}
+.touch button:hover{border-color:var(--c)}
+.touch button:focus-visible{outline:2px solid var(--c-place)}
+.touch .dot{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.empty{color:var(--muted);padding:30px 0}
 /* blocks view */
-.lane{margin-bottom:26px}
+.lane{margin-bottom:26px;scroll-margin-top:130px}
 .lane-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
-.lane-h h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0}
-.lane-h .count{color:var(--muted);font-size:12px}
+.lane-h h2{font-family:var(--display);font-weight:600;font-size:22px;margin:0}
+.lane-h .count{color:var(--muted);font-size:13px}
 .lane-h .dot{width:10px;height:10px;border-radius:50%;background:var(--c);align-self:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.block{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:opacity .2s, box-shadow .2s, transform .2s, border-color .2s;min-width:0;scroll-margin:90px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.block:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.block:focus-visible{outline:2px solid var(--c-place);outline-offset:2px}
-.block .top{display:flex;align-items:center;gap:8px}
-.block .top .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
-.block.prob .top .dot{animation:blink 2.2s ease-in-out infinite}
-@keyframes blink{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 25%,transparent)}}
-.block .top .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--c)}
-.block .top .n{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.block h3{margin:0;font:600 15px/1.3 var(--body);color:var(--fg);letter-spacing:0;text-transform:none}
-.block .sum{margin:0;color:var(--muted);font-size:13px}
-.block .full{display:none;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;align-items:start}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:opacity .2s,box-shadow .2s,border-color .2s;scroll-margin:140px}
+.block:hover{border-color:var(--c)}
+.block .tp{display:flex;align-items:center;gap:8px}
+.block .tp .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.block .tp .k{font-size:12px;font-weight:600;color:var(--c)}
+.block .tp .n{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.block h3{margin:0;font:600 16px/1.3 var(--body)}
+.block .sum{margin:0;color:var(--muted);font-size:14px}
+.block .full{display:none;font-size:14px}
 .block .full p{margin:0 0 6px}
 .block .full ul{margin:0 0 6px;padding-left:18px}
-.block.active .full{display:block;animation:swap .3s ease-out}
+.block.active .full{display:block}
 .block.active .sum{display:none}
-.conn-h{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:2px}
-.conns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
-.conns button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:6px;font-size:12.5px;line-height:1.35;padding:2px 4px;margin:0 -4px;border-radius:5px;min-width:0;transition:background .15s,transform .15s}
-.conns button:hover{background:var(--bg);transform:translateX(3px)}
+.block .more{font-size:12.5px;color:var(--muted)}
+.block.active .more{display:none}
+.conn-h{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px;display:none}
+.conns{list-style:none;margin:0;padding:0;display:none;flex-direction:column;gap:2px}
+.block.active .conn-h{display:block}
+.block.active .conns{display:flex}
+.conns button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:6px;font-size:13.5px;line-height:1.35;padding:6px 6px;margin:0 -6px;border-radius:6px}
+.conns button:hover{background:var(--bg)}
 .conns button:focus-visible{outline:2px solid var(--c-place)}
 .conns .dot{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none;align-self:center}
 .conns .rel{color:var(--muted)}
-.conns .tg{font-weight:600;color:var(--fg)}
-#lanes.focus .block{opacity:.3}
+.conns .tg{font-weight:600}
+#lanes.focus .block{opacity:.35}
 #lanes.focus .block.linked{opacity:1}
 #lanes.focus .block.active{opacity:1;box-shadow:0 0 0 2px var(--fg)}
-.block.flash{box-shadow:0 0 0 3px var(--c)}
+.block.flash{box-shadow:0 0 0 3px var(--c)!important}
+/* web view */
+.wrap{display:flex;flex-wrap:wrap;gap:16px}
+.graph{flex:999 1 560px;height:min(76vh,860px);min-height:420px;background:var(--surface);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+.graph svg{width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);pointer-events:none}
+.fitb{all:unset;position:absolute;right:10px;top:10px;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:600 13px var(--body)}
+.panel{flex:1 1 300px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kind{font-size:12px;font-weight:600;color:var(--c)}
+.card h2{font-family:var(--display);font-weight:600;font-size:22px;margin:4px 0 8px;line-height:1.2}
+.desc p{margin:0 0 8px}.desc ul{margin:0 0 8px;padding-left:18px}.desc li{margin-bottom:4px}
+.card h3{font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.links button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;padding:6px;border-radius:6px;width:100%;box-sizing:border-box}
+.links button:hover{background:var(--bg)}
+.links .rel{color:var(--muted);font-size:12.5px}
+.links .nm{font-weight:500}
+.links .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;align-self:center}
+.edge{stroke:var(--edge);stroke-width:1.2;fill:none;transition:opacity .25s}
+.edge.tl{stroke-dasharray:4 4}
+.edge.hl{stroke:var(--fg);stroke-width:1.8;stroke-dasharray:6 5}
+.elabel{font:500 10.5px var(--body);fill:var(--muted);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;display:none}
+.elabel.hl{display:block}
+.node{transition:opacity .25s}
+.node circle.dotc{stroke:var(--surface);stroke-width:2.5;cursor:pointer}
+.node text{font:500 12px var(--body);fill:var(--fg);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.node.problem text{font-weight:600}
+.node.sel circle.dotc{stroke:var(--fg);stroke-width:3}
+.selring{fill:none;stroke:var(--fg);stroke-width:1.5;pointer-events:none}
+.dim{opacity:.14}
+.ring{fill:none;stroke:var(--c-problem);stroke-width:1.5;opacity:.6}
 /* updates */
-.updates{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 16px;max-width:760px}
-.updates summary{cursor:pointer;font:600 13px var(--body);display:flex;gap:8px;align-items:center;list-style:none;min-height:28px}
-.updates summary::-webkit-details-marker{display:none}
-.updates summary::after{content:"+";margin-left:auto;color:var(--muted);font-size:16px}
-.updates[open] summary::after{content:"−"}
-.updates .new{font-size:11px;font-weight:600;color:var(--surface);background:var(--c-character);border-radius:999px;padding:1px 8px}
-.updates ol{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-direction:column;gap:10px}
-.updates time{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.updates ul{margin:4px 0 0;padding-left:18px}
-.updates li li{margin-bottom:2px}
-/* willow-down drifting behind everything */
+.upd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.upd>li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.upd time{font:600 13px var(--body);color:var(--muted)}
+.upd ul{margin:6px 0 0;padding-left:18px}
+.upd li li{margin-bottom:4px}
+/* willow-down */
 #down{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-#down i{position:absolute;top:-20px;width:5px;height:11px;border-radius:50%;background:var(--down);opacity:.55;animation:fall linear infinite}
+#down i{position:absolute;top:-20px;width:5px;height:11px;border-radius:50%;background:var(--down);opacity:.5;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(-60px,110vh) rotate(260deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#down{display:none}}
+/* phones: tabs move to the bottom */
+@media (max-width:700px){
+  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;border:0;border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;z-index:30;background:var(--surface)}
+  .tab{flex:1;flex-direction:column;gap:3px;padding:6px 4px;font-size:12px;justify-content:center;text-align:center;min-height:44px}
+  .tab[aria-current="page"]{background:color-mix(in srgb,var(--fg) 10%,transparent);color:var(--fg)}
+  .tab .pip{right:calc(50% - 16px);top:4px}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  .sec{grid-template-columns:24px minmax(0,1fr);gap:0 10px}
+  .knot{width:20px;height:20px}.knot::after{width:8px;height:8px}
+  .sec-h h2{font-size:21px}
+  .cc h3{font-size:19px}
+  .beats li .st{min-width:0}
+  .graph{height:62svh;min-height:360px}
+  .search{max-width:none}
+  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+  #tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut)}
+  #tools::-webkit-scrollbar{display:none}
+  #tools .search{flex:0 0 170px}
+  #tools .chip{flex:none}
+}
 </style>
 </head>
 <body>
 <div id="down" aria-hidden="true"></div>
 
-<header>
-  <div>
+<header class="top" id="top">
+  <div class="top-in">
     <h1>Beneath the Willow Tree</h1>
-    <p class="sub">Tap anything to see what it touches. Red dots are holes we still have to fill. Updated 6 Dec 2026.</p>
-  </div>
-  <div class="tools">
-    <div class="seg" role="group" aria-label="View">
-      <button type="button" id="vBlocks" aria-pressed="true">Blocks</button>
-      <button type="button" id="vWeb" aria-pressed="false">Web</button>
-    </div>
+    <nav class="tabs" aria-label="Views">
+      <button type="button" class="tab" data-v="chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h6"/></svg>Chapters</button>
+      <button type="button" class="tab" data-v="blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Story bits</button>
+      <button type="button" class="tab" data-v="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7.6l7.4-1.2M7.2 9.2l3.8 6.6M16.9 8.3l-3.8 7.5"/></svg>Web</button>
+      <button type="button" class="tab" data-v="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Updates<span class="pip" id="pip" hidden></span></button>
+    </nav>
   </div>
 </header>
 
-<details class="updates" id="updates" open>
-  <summary>Updates <span class="new" id="updNew"></span></summary>
-  <ol id="updList"></ol>
-</details>
-
-<main id="blocksview">
-  <p class="sub" style="margin:0 0 14px">Every block lists what it connects to. Tap a block to light up its connections; tap a connection to jump to it.</p>
-  <div id="lanes"></div>
-</main>
-
-<section id="webview" hidden>
-<div class="tools" id="tools" style="margin-bottom:12px">
-  <input id="search" type="search" placeholder="Find…" aria-label="Find a node">
-</div>
-<div class="wrap">
-  <div class="graph" id="graph">
-    <svg id="svg" role="img" aria-label="Map of how the story's characters, places, events and open problems connect"></svg>
-    <div class="hint">Drag to move · scroll or pinch to zoom · bottom row is the timeline</div>
+<main>
+<section id="v-chapters" aria-label="Chapters">
+  <p class="lead" id="chLead">The story from Chapter 1 to the epilogue. Each card says what's decided in that chapter. Dashed cards are stretches we still fill in together.</p>
+  <div class="bar">
+    <input class="search" id="chSearch" type="search" placeholder="Search chapters" aria-label="Search chapters">
+    <span id="stChips"></span>
   </div>
-  <aside class="panel">
-    <div class="card" id="detail" aria-live="polite"></div>
-    <div class="card">
-      <h3 style="margin-top:0">Open problems</h3>
-      <ul class="links" id="problems"></ul>
-    </div>
-  </aside>
-</div>
+  <div class="tally" id="tally"></div>
+  <nav class="jump" id="chJump" aria-label="Jump to part"></nav>
+  <div id="spine"></div>
 </section>
+
+<section id="v-blocks" aria-label="Story bits" hidden>
+  <p class="lead">Every character, place and open problem as a card. Tap one to read it all and see what it connects to; tap a connection to jump there.</p>
+  <div class="bar"><input class="search" id="bSearch" type="search" placeholder="Search story bits" aria-label="Search story bits"></div>
+  <nav class="jump" id="bJump" aria-label="Jump to group"></nav>
+  <div id="lanes"></div>
+</section>
+
+<section id="v-web" aria-label="Web" hidden>
+  <div class="bar" id="tools">
+    <input class="search" id="search" type="search" placeholder="Find in the web" aria-label="Find a node">
+  </div>
+  <div class="wrap">
+    <div class="graph" id="graph">
+      <svg id="svg" role="img" aria-label="Map of how the story's characters, places, events and open problems connect"></svg>
+      <button type="button" class="fitb" id="fitb">Fit</button>
+      <div class="hint">Drag to move. Pinch or scroll to zoom. The bottom row is the timeline.</div>
+    </div>
+    <aside class="panel">
+      <div class="card" id="detail" aria-live="polite"></div>
+      <div class="card">
+        <h3 style="margin-top:0">Open problems</h3>
+        <ul class="links" id="problems"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="v-updates" aria-label="Updates" hidden>
+  <p class="lead">What changed, newest first.</p>
+  <ol class="upd" id="updList"></ol>
+</section>
+</main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
+{
+const LOCKED_ONLY = true;
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const GROUPS = {
   character:{name:"Characters"}, piece:{name:"Willow's pieces"}, force:{name:"Forces"},
@@ -205,7 +284,7 @@ const N = [
  {id:"officials",g:"character",l:"Inner officials",d:["The protectors hold the power and change every so many years. Looks like a democracy, isn't. They're called protectors because the Order protects them; people don't know that.","They confiscate and burn written records, which memory editing can't touch.","High officials who, after millennia of paranoia, plot to get out of the sphere with help from outside.","They think the sphere hides a free world. They plan to cut the maiden off from the tree, thinking she and the tree are the heart of the cage. Their last plot during the chaos backfires."]},
  {id:"smuggler",g:"character",l:"Miriam (the smuggler)",d:["Moves between inside and outside; the channel between officials and hunters. Gets Jake into the dome. POV."]},
  {id:"companion",g:"character",l:"Jake's companion",d:["One of the hunters who took Jake in as a little kid and raised him (not blood family). Keeps him human. Losing or leaving them could send Jake into the dome."]},
- {id:"keeper",g:"character",l:"The relic keeper",d:["Old archivist who secretly collects smuggled builder relics. Helps Olivia read her nightmares and her palm. Written records survive memory editing, so the protectors burn them; the keeper hides what's left. That's how the fairytale survived."]},
+ {id:"keeper",g:"character",l:"The archiver (relic keeper)",d:["Old archivist, a good friend of Simon's, who secretly collects smuggled builder relics. Helps Olivia read her nightmares and her palm. She first tells him about the nightmares when she's 6. He has a little girl, Olivia's friend, who dies before Olivia turns 14. Written records survive memory editing, so the protectors burn them; the keeper hides what's left. That's how the fairytale survived."]},
  {id:"father",g:"character",l:"Talos (Mimi's father)",d:["A protector who leads the plan to cut the maiden off from the tree. He doesn't know the Order wants her; the Order lets his plot happen because disorder feeds it. POV: the politics inside, and the paranoia that kills his own daughter."]},
  {id:"eldest",g:"force",l:"Azazel (the Eldest)",d:["Pride. Council member. Speaks for the council. Oldest and proudest; being chained under a tree is the greatest insult of their existence."]},
  {id:"watcher",g:"force",l:"Leviathan (the Watcher)",d:["Envy (of human freedom). Council member. Reads belief and watches the maiden. The presence Olivia feels most in her mind. Patient, quiet, the scariest."]},
@@ -259,8 +338,8 @@ const N = [
  {id:"p_sick",g:"problem",l:"Does Olivia never get sick?",d:["Does Olivia have Willow's practical immortality?"]},
  {id:"p_firstmeet",g:"problem",l:"First meeting vs reunion",d:["How is Olivia and Jake's first meeting different from the reunion at the tree?"]},
  {id:"p_treesurvive",g:"problem",l:"Does the tree survive?",d:["Is the tree destroyed in the blast, or does it survive?"]},
- {id:"p_cast",g:"problem",l:"Side cast to build",d:["Miriam (the smuggler), the relic keeper, Jake's companion (details), and Mimi's open details: what she said to her brother, when she's killed."]},
- {id:"p_unnamed",g:"problem",l:"Unnamed characters",d:["Mimi's brother, Willow's lover, the hunter's descendant, Jake's companion, the relic keeper."]},
+ {id:"p_cast",g:"problem",l:"Side cast to build",d:["Miriam (the smuggler), the archiver, Jake's companion (details), and Mimi's open details: what she said to her brother, when she's killed."]},
+ {id:"p_unnamed",g:"problem",l:"Unnamed characters",d:["Mimi's brother, Willow's lover, the hunter's descendant, Jake's companion, the archiver's daughter."]},
  {id:"p_names",g:"problem",l:"Names",d:["A replacement for \"divine\" (Willow's divine piece) and for \"cataclysm.\" The builders stay \"the builders.\""]},
 ];
 
@@ -288,13 +367,171 @@ const E = [
  ["p_meet","body","about"],["p_meet","hunter","about"],["p_fate","body","about"],["p_fate","hunter","about"],["p_fate","e14","about"],["p_fate","catkins","about"],["p_loops","thaumis","about"],["p_loops","willow","about"],["p_loops","body","about"],["p_speech","willow","about"],["p_speech","order","about"],["p_face","body","about"],["p_face","willow","about"],["p_face","watcher","about"],["p_face","thaumis","about"],["p_names","builders","about"],["p_builders","builders","about"],["p_power","order","about"],["p_power","e14","about"],["p_sick","body","about"],["p_firstmeet","body","about"],["p_firstmeet","hunter","about"],["p_treesurvive","tree","about"],["p_treesurvive","e14","about"],["p_cast","smuggler","about"],["p_cast","keeper","about"],["p_cast","companion","about"],["p_cast","shygirl","about"],["p_unnamed","companion","about"],["p_unnamed","keeper","about"],["p_unnamed","descendant","about"],
 ];
 
-// willow-down drifting in the background
+// ---------- Chapters (the scaffold) ----------
+// s: "L" locked, "P" proposed, "O" open. kind: "ch" chapter, "gap" stretch we still fill together.
+const SECTIONS = [
+  {id:"age6", l:"Age 6", note:"The fairytale night and the archiver's visit."},
+  {id:"gap1", l:"Age 6 to 14", note:"No skips. Filled together, chapter by chapter."},
+  {id:"age14", l:"Age 14", note:"Simon dies, Nightmare I finishes, she's made maiden."},
+  {id:"jake", l:"Jake's thread", note:"Runs alongside hers. Where it starts is still open."},
+  {id:"gap2", l:"Age 14 to 20", note:"The long middle. Filled together, chapter by chapter."},
+  {id:"end", l:"The end, about 20", note:"From the seal to the moment Willow is gone."},
+  {id:"epi", l:"Epilogue", note:"Centuries later."}
+];
+const CH = [
+ {sec:"age6", kind:"ch", num:"Chapter 1", t:"And So the Weeping Begins", pov:"Olivia", povS:"P", age:"6",
+  beats:[
+   ["L","Opens on the fairytale, told by Simon to a small child. The tale has real roots and never names Willow."],
+   ["L","When it ends the child asks something, then says it's just a fairytale and it's fake."],
+   ["L","Readers should think the girl is Willow. She's Olivia, and the night is set in the future with no hint of that."],
+   ["L","She falls asleep, which leads straight into Nightmare I."],
+   ["L","Being redone. The first draft isn't canon for tone or wording."],
+  ],
+  clues:[
+   ["L","Willow-down drifting \"like warm snow\" in the tale is the catkins of the ending."],
+   ["L","The tall folk kneeling with their hands in the roots is the Order, exactly where it is now."],
+   ["L","Simon names her Olivia, another tree name, without knowing what she is."]
+  ],
+  links:["fairytale","oldman","body","tree","catkins"]},
+ {sec:"age6", kind:"ch", num:"Nightmare I, part 1", t:"Nightmare I", tS:"P", pov:"Olivia (dreaming)", age:"6",
+  beats:[
+   ["L","Gets its own chapter, right after she falls asleep."],
+   ["L","Cut short: Simon wakes her up to comfort her."],
+   ["L","Every nightmare is one of Willow's memories leaking from the divine piece. She thinks she's going crazy, and readers slowly work out they're memories."],
+   ["L","Every nightmare gets its own chapter, numbered."],
+  ],
+  clues:[["L","Presented as a child's bad dream, so nothing in it reads as a memory yet."]],
+  links:["divine","willow","oldman","body"]},
+ {sec:"age6", kind:"ch", num:"Chapter 2", t:"Title to come", pov:"Olivia", povS:"P", age:"6",
+  beats:[
+   ["L","Still 6. The archiver, a good friend of Simon's, visits and talks with them."],
+   ["L","She tells him about the nightmares."],
+   ["L","He has a little girl, and she's Olivia's good friend."],
+  ],
+  clues:[],
+  links:["keeper","body","oldman"]},
+ {sec:"gap1", kind:"gap", num:"Gap", t:"Growing up with Simon",
+  beats:[
+   ["L","The archiver's little girl dies somewhere in this stretch."],
+   ["L","Simon's line has to land at some point: when something sounds nice and makes you feel safe, that's exactly when you go and check it. Even if it's me. (Draft wording.)"],
+   ["L","She hears the tree like lots of people talking in another room, and souls start talking to her."],
+   ["L","More nightmares, each its own chapter."],
+  ],
+  clues:[],
+  links:["oldman","keeper","shygirl","tree","body"]},
+ {sec:"age14", kind:"ch", num:"Chapter", t:"Simon dies", tS:"O", pov:"Olivia", povS:"P", age:"14",
+  beats:[
+   ["L","Simon dies when she's 14."],
+  ],
+  clues:[],
+  links:["oldman","body","e9"]},
+ {sec:"age14", kind:"ch", num:"Nightmare I, part 2", t:"Nightmare I", tS:"P", pov:"Olivia (dreaming)", age:"14",
+  beats:[
+   ["L","After Simon dies she takes a nap alone, and the second half of Nightmare I finally comes."],
+   ["L","The first time he woke her and comforted her. This time nobody does."],
+   ["L","It's the day before she's made maiden, so she walks into the title already shaken and nobody knows why."]
+  ],
+  clues:[["L","The same dream picking up eight years later, exactly where it stopped. Dreams don't do that, memories do."]],
+  links:["divine","willow","body"]},
+ {sec:"age14", kind:"ch", num:"Chapter", t:"Made maiden", tS:"O", pov:"Olivia", povS:"P", age:"14",
+  beats:[
+   ["L","The next day she's made maiden. Every maiden is named Willow, so that becomes her barely-used second name."],
+   ["L","The souls talk to her, so the Order sees her and decides to wait for her to grow up. It has no idea who she is."],
+   ["L","The Order speaks to her as presences in her mind, each with its own face. Leviathan is the one she feels most."],
+   ["L","Only the maiden and the protectors know the Order exists."],
+  ],
+  clues:[],
+  links:["body","order","watcher","tree","p20","e10"]},
+ {sec:"jake", kind:"gap", num:"Thread", t:"Jake, from the general to the dome",
+  beats:[
+   ["L","Taken in as a little kid by hunters (not family). At about 6 they let him shoot Carlos to show him hunter life."],
+   ["L","That scene isn't written. We only say Carlos got absolutely fucked, from the spirit's eyes and what it felt."],
+   ["L","The spirit goes into Jake. His half of the symbol appears, and he thinks it's a scar from that day."],
+   ["L","Willow's old doubt leaks into him his whole life. He hates the tree and the maiden, and he's kinda right, he just blames the wrong people."],
+   ["L","He keeps his hands wrapped because of the wasteland. He might have seen the full symbol on relics and never connected it."],
+   ["L","As the arrival gets close he gets pulled toward the city. Miriam gets him into the dome."],
+  ],
+  clues:[["L","The \"scar\" on his palm."]],
+  links:["hunter","general","spirit","companion","smuggler","symbol","e6","e11"]},
+ {sec:"gap2", kind:"gap", num:"Gap", t:"The maiden years",
+  beats:[
+   ["L","Leviathan watches her every day. She never knowingly plots, she just checks stuff, because of Simon's line."],
+   ["L","She digs into the nightmares and her palm with the archiver, sure she's going crazy. The Order reads a scared girl, not a threat."],
+   ["L","Star talks with Belphegor. She's the first human to really listen since Willow, so he senses something odd and keeps quiet."],
+   ["L","Talos leads the plan to cut the maiden off from the tree. The Order knows and lets it happen."],
+   ["L","Mimi sides with the maiden against them, and that's when she speaks. She gets better, then she's killed by paranoid people."],
+   ["L","The tree gets unstable and the souls get louder as the arrival nears."],
+   ["L","At one unimportant moment Jake asks the maiden or the tree something, and a soul says the name of one of his descendants."],
+   ["L","The officials' last plot backfires."],
+   ["L","Point-of-view chapters for Talos (the politics inside) and Miriam (the edge, the curse stories, the taboo)."],
+  ],
+  clues:[
+   ["L","The soul saying a name nobody knows yet. It pays off in the epilogue."],
+   ["L","Belphegor noticing something odd and saying nothing."]
+  ],
+  links:["watcher","doubter","keeper","shygirl","father","officials","smuggler","hunter","thaumis","descendant","p_meet","p_firstmeet","p_face"]},
+ {sec:"end", kind:"ch", num:"Chapter", t:"She's her gift", tS:"O", pov:"Olivia", povS:"P", age:"about 20",
+  beats:[
+   ["L","Before uniting, Willow tells the body she's her gift."],
+   ["L","Willow only ever needed the body to open the sigil. It's still a piece of her, so the blast would take it by default. She chooses to let Olivia go."],
+  ],
+  clues:[],
+  links:["willow","body","p_fate"]},
+ {sec:"end", kind:"ch", num:"Chapter", t:"Palms on the seal", tS:"O", pov:"Olivia", povS:"P", age:"about 20",
+  beats:[
+   ["L","Her only real choice in the whole plan is trusting Jake at the seal. By then it's too late for Leviathan."],
+   ["L","Both palms on the tree's seal. The divine piece understands and gets her memories back."],
+   ["L","Willow gets the builders' full control of the sphere and changes its rule from \"keep the Order in\" to \"contain the blast\"."],
+   ["L","The Order has pulled itself into one spot, the heart of the trunk behind the seal, to go boom. That's the moment she shrinks the sphere."],
+   ["L","The sphere is too small to hold the souls, so they go free."]
+  ],
+  clues:[],
+  links:["body","hunter","symbol","divine","sphere","order","e12","e13"]},
+ {sec:"end", kind:"ch", num:"Several chapters", t:"The grand speech", pov:"Olivia, Willow's voice in her mouth", povS:"P", age:"about 20",
+  beats:[
+   ["L","Cut into pieces across the last chapters. After each part we cut outside to a side character helping people, then back."],
+   ["L","Opening to all of them: her reason (they left her lover and friends to die), the condemnation, and the three ideas (belief can't be taken, safety made of fear isn't safety, they were authors and became jailers)."],
+   ["L","\"Safety, when it's sworn to you by the one who holds the leash, is not safety at all.\""],
+   ["L","A line to each of them, then the cold line to the whole council: \"Kneel a little longer...\""],
+   ["L","Belphegor stays silent until the end. Last line, to him only: \"Don't be afraid. I'll hold your hand all the way down.\""],
+   ["L","Everyone in the Order dies."],
+  ],
+  clues:[],
+  links:["willow","order","eldest","watcher","harvester","gardener","doubter","p_speech","nyx","connor","sylvia"]},
+ {sec:"end", kind:"ch", num:"Chapter", t:"The blast", tS:"O", pov:"Open", povS:"O", age:"about 20",
+  beats:[
+   ["L","Willow holds the sphere shut so the Order can't abort, and pays with her whole existence. This is where the story ends."],
+   ["L","The souls are used up and become catkins. They can't answer to who they were anymore."],
+   ["L","Jake survives. Willow's soul saves him, and Belphegor helps."],
+   ["L","Olivia's body is spared. Her memories of Jake go into Jake, the rest become catkins. Carrying them and slowly losing them is his cost."],
+   ["L","The black hole forms inside the sphere, the sphere burns, and humans can finally reach space."],
+  ],
+  clues:[],
+  links:["e14","catkins","hunter","body","doubter","sphere","p_fate","p_treesurvive","p_power"]},
+ {sec:"epi", kind:"ch", num:"Epilogue", t:"And So We Are Safe", pov:"Open", povS:"O", age:"centuries later",
+  beats:[
+   ["L","Someone tells the same fairytale, changed a bit, to a kid. Real catkins drift past the window. Nobody remembers whose they are."],
+   ["L","The kid is Jake's grand grand grand son, and his name is the one the soul said."],
+  ],
+  clues:[["L","\"And so we are safe\" lands for real this time."]],
+  links:["descendant","fairytale","catkins","e15"]}
+];
+
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SNAME = {L:"Locked", P:"Proposed", O:"Open"};
+
+// willow-down
 (() => {
   if (RM) return;
-  const box = document.getElementById("down");
-  box.innerHTML = Array.from({length:16}, () =>
+  document.getElementById("down").innerHTML = Array.from({length:14}, () =>
     `<i style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(14+Math.random()*12).toFixed(1)}s;animation-delay:-${(Math.random()*24).toFixed(1)}s"></i>`).join("");
 })();
+
+// sticky offsets
+const topEl = document.getElementById("top");
+const setTop = () => document.documentElement.style.setProperty("--toph", topEl.offsetHeight + "px");
+setTop(); addEventListener("resize", setTop);
 
 const W = 1400, H = 940;
 const nodes = N.map(n => ({...n}));
@@ -305,7 +542,13 @@ const R = n => n.g==="problem" ? 10 : n.g==="character" ? 12 : n.g==="event" ? 7
 const tx = n => 80 + n.t * ((W - 160) / (nEvents - 1));
 const ty = n => n.g==="event" ? H - 90 + (n.t % 2 ? 34 : 0) : n.g==="problem" ? 110 : n.g==="theme" ? 300 : 420;
 
-const sim = d3.forceSimulation(nodes)
+function neighbors(id){
+  return links.filter(l => l.source.id === id || l.target.id === id)
+    .map(l => ({other: l.source.id === id ? l.target : l.source, label: l.label, out: l.source.id === id}));
+}
+let sim = null, fit = () => {};
+if (window.d3) {
+sim = d3.forceSimulation(nodes)
   .force("link", d3.forceLink(links).id(d => d.id).distance(l => l.tl ? 70 : 95).strength(l => l.tl ? 0.2 : 0.35))
   .force("charge", d3.forceManyBody().strength(-330))
   .force("collide", d3.forceCollide(d => R(d) + 26))
@@ -340,10 +583,11 @@ sim.on("tick", () => { keepIn(); draw(); });
 
 const zoom = d3.zoom().scaleExtent([0.3, 3]).on("zoom", e => root.attr("transform", e.transform));
 svg.call(zoom);
-function fit(){
+fit = function(){
   const box = document.getElementById("graph").getBoundingClientRect();
   if (!box.width || !box.height) return;
-  const k = Math.min(box.width / (W + 40), box.height / (H + 40));
+  let k = Math.min(box.width / (W + 40), box.height / (H + 40));
+  if (box.width < 600) k = Math.max(k, 0.5);
   svg.call(zoom.transform, d3.zoomIdentity.translate((box.width - W*k)/2, (box.height - H*k)/2).scale(k));
 }
 fit(); addEventListener("resize", fit);
@@ -356,12 +600,7 @@ node.call(d3.drag()
 const hidden = new Set();
 let selected = null;
 
-function neighbors(id){
-  return links.filter(l => l.source.id === id || l.target.id === id)
-    .map(l => ({other: l.source.id === id ? l.target : l.source, label: l.label, out: l.source.id === id}));
-}
 
-function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
 function select(id){
   selected = id;
@@ -427,40 +666,43 @@ search.addEventListener("keydown", e => {
 });
 
 select("p20");
+} else { document.getElementById("graph").insertAdjacentHTML("beforeend", '<p class="hint" style="top:12px">The web could not load. Check your connection and reload.</p>'); }
 
-// ---------- Blocks view ----------
+
+// ---------- Story bits (blocks) ----------
 const LANES = ["problem","character","piece","force","place","theme","event"];
+const laneOrder = ["character","piece","force","place","theme","event","problem"];
 const lanesEl = document.getElementById("lanes");
 const firstSentence = s => { const m = s.match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : s; };
 const descHtml = n => n.d.map(t => t.startsWith("•") ? `<li>${esc(t.slice(1).trim())}</li>` : `<p>${esc(t)}</p>`).join("")
   .replace(/(<li>.*?<\/li>)+/s, m => `<ul>${m}</ul>`);
-const laneOrder = ["character","piece","force","place","theme","event","problem"];
-
+const laneTitle = g => g === "event" ? "Timeline" : GROUPS[g].name;
 lanesEl.innerHTML = LANES.map(g => {
   const items = nodes.filter(n => n.g === g).sort((a,b) => (a.t ?? 0) - (b.t ?? 0) || (b.top ? 1 : 0) - (a.top ? 1 : 0));
-  const title = g === "event" ? "Timeline (in order)" : GROUPS[g].name;
-  return `<section class="lane" aria-labelledby="lane-${g}">
-    <div class="lane-h" style="--c:var(--c-${g})"><span class="dot"></span><h2 id="lane-${g}">${title}</h2><span class="count">${items.length}</span></div>
-    <div class="grid">${items.map((n, i) => {
+  return `<section class="lane" id="lane-${g}" aria-labelledby="lh-${g}">
+    <div class="lane-h" style="--c:var(--c-${g})"><span class="dot"></span><h2 id="lh-${g}">${laneTitle(g)}</h2><span class="count">${items.length}</span></div>
+    <div class="grid">${items.map(n => {
       const nb = neighbors(n.id).sort((a,b) => laneOrder.indexOf(a.other.g) - laneOrder.indexOf(b.other.g) || (a.other.t ?? 0) - (b.other.t ?? 0));
-      return `<article class="block${g === "problem" ? " prob" : ""}" id="b-${n.id}" data-id="${n.id}" tabindex="0" style="--c:var(--c-${n.g});--i:${Math.min(i, 12)}">
-        <div class="top"><span class="dot"></span><span class="k">${g === "event" ? "Step " + (n.t + 1) : GROUPS[g].name.replace(/s$/,"")}</span>${n.top ? '<span class="n">top priority</span>' : `<span class="n">${nb.length} links</span>`}</div>
+      return `<article class="block" id="b-${n.id}" data-id="${n.id}" tabindex="0" style="--c:var(--c-${n.g})">
+        <div class="tp"><span class="dot"></span><span class="k">${g === "event" ? "Step " + (n.t + 1) : GROUPS[g].name.replace(/s$/,"")}</span><span class="n">${n.top ? "top priority" : nb.length + " links"}</span></div>
         <h3>${esc(n.l)}</h3>
         <p class="sum">${esc(firstSentence(n.d[0]))}</p>
         <div class="full">${descHtml(n)}</div>
+        <div class="more">Tap to read more</div>
         <div class="conn-h">Connects to</div>
         <ul class="conns">${nb.map(x => `<li><button type="button" data-go="${x.other.id}" style="--c:var(--c-${x.other.g})"><span class="dot"></span><span>${x.out
-            ? `<span class="rel">${esc(x.label)} →</span> <span class="tg">${esc(x.other.l)}</span>`
-            : `<span class="tg">${esc(x.other.l)}</span> <span class="rel">→ ${esc(x.label)} this</span>`}</span></button></li>`).join("")}</ul>
+            ? `<span class="rel">${esc(x.label)}</span> <span class="tg">${esc(x.other.l)}</span>`
+            : `<span class="tg">${esc(x.other.l)}</span> <span class="rel">${esc(x.label)} this</span>`}</span></button></li>`).join("")}</ul>
       </article>`;
     }).join("")}</div>
   </section>`;
 }).join("");
+document.getElementById("bJump").innerHTML = LANES.map(g => `<a href="#lane-${g}" data-lane="${g}" style="--c:var(--c-${g})"><span class="dot"></span>${laneTitle(g)}</a>`).join("");
 
 let activeBlock = null;
 function focusBlock(id, scroll){
   const blocks = lanesEl.querySelectorAll(".block");
-  if (!id || id === activeBlock && !scroll) {
+  if (!id || (id === activeBlock && !scroll)) {
     activeBlock = null; lanesEl.classList.remove("focus");
     blocks.forEach(b => b.classList.remove("active","linked")); return;
   }
@@ -470,8 +712,10 @@ function focusBlock(id, scroll){
   blocks.forEach(b => { b.classList.toggle("active", b.dataset.id === id); b.classList.toggle("linked", set.has(b.dataset.id)); });
   if (scroll) {
     const el = document.getElementById("b-" + id);
-    el.scrollIntoView({behavior: RM ? "auto" : "smooth", block: "center"});
-    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 900);
+    if (!el) return;
+    el.hidden = false;
+    el.scrollIntoView({behavior: RM ? "auto" : "smooth", block: "start"});
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1000);
   }
 }
 lanesEl.addEventListener("click", e => {
@@ -484,9 +728,89 @@ lanesEl.addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("block")) { e.preventDefault(); focusBlock(e.target.dataset.id, false); }
   if (e.key === "Escape") focusBlock(null);
 });
+const bSearch = document.getElementById("bSearch");
+bSearch.addEventListener("input", () => {
+  const q = bSearch.value.trim().toLowerCase();
+  lanesEl.querySelectorAll(".lane").forEach(l => {
+    let any = 0;
+    l.querySelectorAll(".block").forEach(b => {
+      const n = byId.get(b.dataset.id);
+      const hit = !q || n.l.toLowerCase().includes(q) || n.d.join(" ").toLowerCase().includes(q);
+      b.hidden = !hit; any += hit;
+    });
+    l.hidden = !any;
+  });
+});
+// jump links scroll inside the page without touching the view hash
+const jumpTo = (e, sel) => { const a = e.target.closest("a[href^='#']"); if (!a) return; e.preventDefault();
+  const el = document.getElementById(a.getAttribute("href").slice(1)); if (el) el.scrollIntoView({behavior: RM ? "auto" : "smooth", block:"start"}); };
+document.getElementById("bJump").addEventListener("click", jumpTo);
 
-// ---------- Updates (newest first; add a new entry at the top for every push) ----------
+// ---------- Chapters view ----------
+const shown = {L:true, P:!LOCKED_ONLY, O:!LOCKED_ONLY};
+const keep = a => a.filter(([s]) => shown[s]);
+const spine = document.getElementById("spine");
+const chSearch = document.getElementById("chSearch");
+if (LOCKED_ONLY) document.getElementById("chLead").textContent = "The story from Chapter 1 to the epilogue, with what's decided in each chapter. Dashed cards are stretches still being written out.";
+document.getElementById("stChips").innerHTML = LOCKED_ONLY ? "" : ["L","P","O"].map(s =>
+  `<button type="button" class="chip" data-s="${s}" aria-pressed="true" style="--c:var(--s${s})"><span class="dot"></span>${SNAME[s]}</button>`).join(" ");
+document.getElementById("stChips").addEventListener("click", e => {
+  const b = e.target.closest("button[data-s]"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") === "true";
+  b.setAttribute("aria-pressed", String(!on)); shown[b.dataset.s] = !on; renderChapters();
+});
+const allBeats = CH.flatMap(c => [...c.beats, ...c.clues]);
+const count = s => allBeats.filter(b => b[0] === s).length;
+document.getElementById("tally").innerHTML = LOCKED_ONLY
+  ? `<span><b>${CH.filter(c => c.kind === "ch").length}</b> chapter cards</span><span><b>${count("L")}</b> locked beats</span>`
+  : `<span><b>${CH.filter(c => c.kind === "ch").length}</b> chapter cards</span><span><b>${CH.filter(c => c.kind === "gap").length}</b> stretches to fill</span><span><b>${count("L")}</b> locked</span><span><b>${count("P")}</b> proposed</span><span><b>${count("O")}</b> open</span>`;
+document.getElementById("chJump").innerHTML = SECTIONS.map(s => `<a href="#sec-${s.id}">${esc(s.l)}</a>`).join("");
+document.getElementById("chJump").addEventListener("click", jumpTo);
+
+const beatList = arr => LOCKED_ONLY ? `<ul class="beats plain">${arr.map(([s,t]) => `<li>${esc(t)}</li>`).join("")}</ul>`
+  : `<ul class="beats">${arr.map(([s,t]) => `<li><span class="st ${s}">${SNAME[s]}</span><span>${esc(t)}</span></li>`).join("")}</ul>`;
+function card(c){
+  const beats = keep(c.beats), clues = keep(c.clues);
+  const title = c.tS && !shown[c.tS] ? "Title to come" : c.t;
+  const pov = c.pov && (!c.povS || shown[c.povS]) ? `<span>Point of view: <b>${esc(c.pov)}</b>${c.povS && c.povS !== "L" && !LOCKED_ONLY ? ` (${SNAME[c.povS].toLowerCase()})` : ""}</span>` : "";
+  const age = c.age ? `<span>When: <b>${esc(/^\d/.test(c.age) ? "age " + c.age : c.age)}</b></span>` : "";
+  const links = c.links.filter(id => byId.has(id)).map(id => { const n = byId.get(id);
+    return `<button type="button" data-go="${id}" style="--c:var(--c-${n.g})"><span class="dot"></span>${esc(n.l)}</button>`; }).join("");
+  return `<article class="cc${c.kind === "gap" ? " gap wide" : ""}">
+    <div class="num">${esc(c.kind === "gap" ? (c.num === "Thread" ? "Thread to fill" : "Stretch to fill") : c.num)}</div>
+    <h3>${esc(title)}${c.tS && shown[c.tS] && c.tS !== "L" && !LOCKED_ONLY ? ` <span class="st ${c.tS}">${c.tS === "O" ? "Working title" : "Proposed name"}</span>` : ""}</h3>
+    ${pov || age ? `<div class="meta">${age}${pov}</div>` : ""}
+    ${beats.length ? (c.kind === "gap" ? `<div class="sub-h">What happens in here</div>` : "") + beatList(beats) : `<p class="sum" style="margin:0;color:var(--muted)">Nothing locked here yet.</p>`}
+    ${clues.length ? `<div class="sub-h">Clues planted</div>${beatList(clues)}` : ""}
+    ${links ? `<div class="sub-h">Touches</div><div class="touch">${links}</div>` : ""}
+  </article>`;
+}
+function renderChapters(){
+  const q = chSearch.value.trim().toLowerCase();
+  const match = c => !q || [c.num, c.t, c.pov, ...keep(c.beats).map(b => b[1]), ...keep(c.clues).map(b => b[1])].join(" ").toLowerCase().includes(q);
+  const secs = SECTIONS.map(s => ({s, cs: CH.filter(c => c.sec === s.id && match(c))})).filter(x => x.cs.length);
+  spine.innerHTML = secs.length ? secs.map((x, i) => `<section class="sec${x.cs.every(c => c.kind === "gap") ? " gapsec" : ""}${i === secs.length - 1 ? " last" : ""}" id="sec-${x.s.id}">
+      <div class="rail"><span class="knot"></span></div>
+      <div><div class="sec-h"><h2>${esc(x.s.l)}</h2><p>${esc(x.s.note)}</p></div>
+      <div class="cards">${x.cs.map(card).join("")}</div></div>
+    </section>`).join("") : `<p class="empty">Nothing matches that search.</p>`;
+}
+renderChapters();
+chSearch.addEventListener("input", renderChapters);
+spine.addEventListener("click", e => {
+  const b = e.target.closest("button[data-go]"); if (!b) return;
+  location.hash = "blocks";
+  setTimeout(() => focusBlock(b.dataset.go, true), 60);
+});
+
+// ---------- Updates ----------
 const UPDATES = [
+  {date:"2026-12-09", items:[
+    "New Chapters tab: the story laid out from Chapter 1 to the epilogue. Each card shows what's decided in that chapter, and dashed cards are the stretches still to be filled in.",
+    "Locked chapter plan: Nightmare I gets its own chapter and is cut in half. Simon wakes her at 6, and the rest comes in a nap at 14, after he dies and the day before she's made maiden. Chapter 2 is still at 6, when the archiver visits.",
+    "The relic keeper is now called the archiver.",
+    "New look: tabs at the bottom on phones, search in every view, and jump links to each part."
+  ]},
   {date:"2026-12-08", items:[
     "Locked: Willow's mom is named Nyx (was Hope). She's powerless, just a normal person."
   ]},
@@ -503,30 +827,34 @@ const UPDATES = [
 ];
 (() => {
   const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
-  document.getElementById("updNew").textContent = fmt(UPDATES[0].date);
   document.getElementById("updList").innerHTML = UPDATES.map(u =>
     `<li><time datetime="${u.date}">${fmt(u.date)}</time><ul>${u.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
+  let seen = null; try { seen = localStorage.getItem("wt-seen"); } catch(e) {}
+  if (seen !== UPDATES[0].date) document.getElementById("pip").hidden = false;
 })();
 
-// ---------- View switch ----------
-const vB = document.getElementById("vBlocks"), vW = document.getElementById("vWeb");
+// ---------- Views ----------
+const VIEWS = ["chapters","blocks","web","updates"];
 let webShown = false;
-function show(view){
-  const web = view === "web";
-  document.getElementById("blocksview").hidden = web;
-  document.getElementById("webview").hidden = !web;
-  vB.setAttribute("aria-pressed", String(!web)); vW.setAttribute("aria-pressed", String(web));
-  if (web) {
+function show(v){
+  if (!VIEWS.includes(v)) v = "chapters";
+  VIEWS.forEach(x => document.getElementById("v-" + x).hidden = x !== v);
+  document.querySelectorAll(".tab").forEach(t => t.dataset.v === v ? t.setAttribute("aria-current","page") : t.removeAttribute("aria-current"));
+  if (v === "updates") { document.getElementById("pip").hidden = true; try { localStorage.setItem("wt-seen", UPDATES[0].date); } catch(e) {} }
+  if (v === "web") {
     requestAnimationFrame(fit);
-    // the first time the web opens, nudge it so it visibly settles into place
-    if (!webShown && !RM) { webShown = true; nodes.forEach(n => { if (n.g !== "event") { n.x += (Math.random()-.5)*120; n.y += (Math.random()-.5)*120; } }); sim.alpha(0.5).restart(); }
+    if (!webShown && !RM) { webShown = true; nodes.forEach(n => { if (n.g !== "event") { n.x += (Math.random()-.5)*120; n.y += (Math.random()-.5)*120; } }); sim && sim.alpha(0.5).restart(); }
   }
+  setTop();
 }
-vB.addEventListener("click", () => { location.hash = "blocks"; });
-vW.addEventListener("click", () => { location.hash = "web"; });
-addEventListener("hashchange", () => show(location.hash === "#web" ? "web" : "blocks"));
-show(location.hash === "#web" ? "web" : "blocks");
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  if (location.hash === "#" + t.dataset.v) { scrollTo({top:0, behavior: RM ? "auto" : "smooth"}); return; }
+  location.hash = t.dataset.v; scrollTo(0, 0);
+}));
+document.getElementById("fitb").addEventListener("click", fit);
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
 </script>
-
 </body>
 </html>
