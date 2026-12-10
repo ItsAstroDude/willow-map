@@ -57,7 +57,7 @@ if (sec) {
         <label style="flex:0 1 160px">What is it?<select name="kind"><option value="art">Art</option><option value="idea">Idea</option></select></label>
       </div>
       <label>Message<textarea name="body" maxlength="2000" placeholder="What's it about? Which chapter or character?"></textarea></label>
-      <label>Picture (optional, up to 5 MB)<input type="file" name="img" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+      <label>Picture (optional, up to 20 MB)<input type="file" name="img" accept="image/png,image/jpeg,image/webp,image/gif"></label>
       <label class="fr-hp" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <div class="row"><button type="submit">Post</button><p class="fr-msg" id="frMsg" role="status"></p></div>
     </form>
@@ -117,7 +117,7 @@ if (form && hasDb) {
     const name = form.name.value.trim(), body = form.body.value.trim(), kind = form.kind.value, file = form.img.files[0];
     if (!name) { say("Add your name first."); form.name.focus(); return; }
     if (!body && !file) { say("Write something or add a picture."); return; }
-    if (file && file.size > 5 * 1024 * 1024) { say("That picture is over 5 MB. Try a smaller one."); return; }
+    if (file && file.size > 20 * 1024 * 1024) { say("That picture is over 20 MB. Try a smaller one."); return; }
     let last = 0; try { last = +localStorage.getItem("wt-last") || 0; } catch(e) {}
     if (Date.now() - last < 30000) { say("Give it a few seconds before posting again."); return; }
     btn.disabled = true; say("Posting...");

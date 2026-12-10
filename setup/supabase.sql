@@ -22,11 +22,14 @@ drop policy if exists "anyone can add a post" on public.posts;
 create policy "anyone can add a post" on public.posts
   for insert to anon with check (hidden = false);
 
--- Picture bucket: public to view, 5 MB max, images only.
+-- Picture bucket: public to view, 20 MB max, images only.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('art', 'art', true, 5242880, array['image/png', 'image/jpeg', 'image/webp', 'image/gif'])
+values ('art', 'art', true, 20971520, array['image/png', 'image/jpeg', 'image/webp', 'image/gif'])
 on conflict (id) do nothing;
 
 drop policy if exists "anyone can upload art" on storage.objects;
 create policy "anyone can upload art" on storage.objects
   for insert to anon with check (bucket_id = 'art');
+
+-- Already ran this before? Run just this line to raise the limit:
+-- update storage.buckets set file_size_limit = 20971520 where id = 'art';
