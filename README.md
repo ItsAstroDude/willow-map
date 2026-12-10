@@ -2,9 +2,8 @@
 
 The story map lives at https://itsastrodude.github.io/willow-map/
 
-## The docs
+## The doc
 
-- [Story Bible](docs/Story_Bible.md) (also as a [Word file](docs/Story_Bible.docx)). The main canon doc.
-- [Project Brief](docs/Project_Brief.md). A shorter summary of the same canon.
+- [Story Bible](docs/Story_Bible.md) (also as a [Word file](docs/Story_Bible.docx)). The one canon doc, with a quick summary at the top. You can also read it in the map's Writing tab.
 
-> **Heads up:** these docs are a work in progress and change all the time. Stuff marked Proposed or Open isn't decided yet, and even Locked stuff can get reopened. Don't treat anything here as final.
+> **Heads up:** this doc is a work in progress and change all the time. Stuff marked Proposed or Open isn't decided yet, and even Locked stuff can get reopened. Don't treat anything here as final.

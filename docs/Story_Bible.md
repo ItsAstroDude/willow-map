@@ -2,9 +2,26 @@ Beneath the Willow Tree: Story Bible
 
 *Built from me eating some jerky and seeing this masterpiece of a drawing of focalor*
 
-Current state of the story as of December 9, 2026.
+Current state of the story as of December 10, 2026. This is the one canon doc (the old Project Brief got merged in here).
 
 Legend: **Locked** = I decided it. **Proposed** = floated, not confirmed. **Open** = still to solve.
+
+# Quick summary
+
+- **What it is:** A Focalors-esque story, told from the beginning to the moment Willow sacrifices herself. Its own story, not Fontaine again.
+
+- **Willow:** A human the Order made "divine" hundreds of years ago. The Order left her lover and friends to die, so she turned on it. She couldn't stop it head on, so she split herself in three: the divine piece (in the tree), the spirit (ends up in Jake), and the body (Olivia).
+
+- **The world:** A planet-wide willow full of the souls of the dead, fenced in by the builders' sphere. Outside is wasteland. The Order is chained beneath the tree and feeds on belief.
+
+- **The plan:** Olivia and Jake press their palms on the seal. Willow gets control of the sphere, shrinks it around the Order, and holds it shut while they blow themselves up. Everyone in the Order dies, Willow is gone, the souls become catkins, and the wasteland comes back to life.
+
+- **After:** Jake survives. Olivia's body is spared, her memories of Jake go into Jake, and the rest become catkins.
+
+- **How it's told:** Opens on the fairytale when Olivia is 6. Her nightmares are Willow's memories. Maiden at 14, the end around 20, epilogue centuries later.
+
+- **Where we are:** The chapter skeleton is on the Map page (Chapters tab). Next we fill ages 6 to 14 together.
+
 
 # 1. The goal
 
@@ -524,6 +541,26 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 
 - Thaumis loops: what are the side effects and mutations actually like? Do they hit Willow even tho she's immortal? Do they carry into Olivia? And who uses Thaumis later on?
 
-# 17. Next step
+# 17. Leftovers from the old Brief
+
+These were only in the Brief, or say it differently than the Bible. Not checked yet, so nothing here is canon until I say so.
+
+- **Clash:** The Brief calls Carlos the "highest inner official." This doc only says he's the general who started the war. Both, or just the general?
+
+- **Clash:** The Brief says the host's half of the symbol moves with the spirit, so Carlos had it first, then Jake. This doc only says Jake got his when the spirit went into him. Did Carlos have the mark too?
+
+- The Order believed she died because dying in battle is the one death it would believe.
+
+- The reunion is the sacrifice and the trap closing at the same time.
+
+- The Order kneeling beneath the tree is what the title means.
+
+- Jake survives and has a family.
+
+- Chapter 1 beats: it's a windy night. Olivia asks what happened to the clever people and whether the tall folk are sad, then says it's just a fairytale. Simon doesn't argue.
+
+- Mimi's death is the one readers feel most.
+
+# 18. Next step
 
 The chapter skeleton is up on the Map page (Chapters tab). Next we fill the gaps together, one stretch at a time, starting with ages 6 to 14. Then Chapter 2.
