@@ -150,6 +150,10 @@ function mountComments(box){
   if (!hasGiscus) { box.innerHTML = `<p class="cmt-soon">Comments are coming soon.</p>`; return; }
   const dark = document.documentElement.dataset.theme === "dark" ||
     (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  // giscus fills the first ".giscus" element it finds, so only this box may have that class.
+  document.querySelectorAll(".giscus").forEach(el => el.classList.remove("giscus"));
+  const slot = document.createElement("div"); slot.className = "giscus";
+  box.appendChild(slot);
   const s = document.createElement("script");
   s.src = "https://giscus.app/client.js"; s.async = true; s.crossOrigin = "anonymous";
   Object.entries({repo:G.repo, "repo-id":G.repoId, category:G.category, "category-id":G.categoryId,
@@ -161,15 +165,27 @@ function mountComments(box){
 
 // A Comments button on every chapter card (the cards get redrawn when searching, so watch for that).
 const CB = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>`;
+// Each chapter's comment thread is named after its card. Unnumbered cards ("Chapter") get
+// their part of the story and their place in it, e.g. "Age 14: Chapter 2". While searching,
+// the place can't be counted, so the buttons only show with the search box empty.
+function termFor(a){
+  const num = a.querySelector(".num")?.textContent.trim() || "Chapter";
+  if (/\d|[IVX]\b|Epilogue|Prologue/.test(num)) return num;
+  const t = a.querySelector("h3")?.childNodes[0]?.textContent.trim() || "";
+  if (t && t !== "Title to come") return num + ": " + t;
+  const sec = a.closest("section.sec"), h = sec?.querySelector(".sec-h h2")?.textContent.trim() || "";
+  const same = [...(sec || document).querySelectorAll("article.cc:not(.gap)")].filter(x => (x.querySelector(".num")?.textContent.trim() || "Chapter") === num);
+  return (h ? h + ": " : "") + num + (same.length > 1 ? " " + (same.indexOf(a) + 1) : "");
+}
 function addButtons(){
+  if ((document.getElementById("chSearch")?.value || "").trim()) return;
   document.querySelectorAll("#v-chapters article.cc:not(.gap):not([data-cmt])").forEach(a => {
     a.dataset.cmt = "1";
-    const num = a.querySelector(".num")?.textContent.trim() || "", t = a.querySelector("h3")?.childNodes[0]?.textContent.trim() || "";
-    const term = (num + (t && t !== "Title to come" ? ": " + t : "")).slice(0, 120) || "Chapter";
+    const term = termFor(a).slice(0, 120);
     const b = document.createElement("button");
     b.type = "button"; b.className = "cmt-btn"; b.setAttribute("aria-expanded", "false");
     b.innerHTML = CB + "Comments";
-    const box = document.createElement("div"); box.className = "cmt-box"; box.hidden = true; box.dataset.term = num || term;
+    const box = document.createElement("div"); box.className = "cmt-box"; box.hidden = true; box.dataset.term = term;
     b.addEventListener("click", () => {
       box.hidden = !box.hidden; b.setAttribute("aria-expanded", String(!box.hidden));
       b.lastChild.textContent = box.hidden ? "Comments" : "Hide comments";
