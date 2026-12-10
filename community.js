@@ -6,8 +6,8 @@ const CONFIG = {
   giscus: {
     repo: "ItsAstroDude/willow-map",
     repoId: "R_kgDOWJTcMA",
-    category: "Comments",
-    categoryId: ""            // from giscus.app, looks like DIC_kwDO...
+    category: "Announcements",
+    categoryId: "DIC_kwDOWJTcMM4DNI1c"
   },
   supabase: {
     url: "",                  // like https://abcd1234.supabase.co
