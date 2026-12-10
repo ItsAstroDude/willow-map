@@ -281,7 +281,7 @@ About twenty years between the split and the Order's arrival. Why it lands at 20
 
 - The symbol is **"Bound Sphere"**: a circle with a ground line through it, a weeping willow above, roots below, and two bands tied across the trunk.
 
-- Olivia and Jake each have half of it on their palm. Olivia has hers from birth. Jake got his when the spirit went into him, so he thinks it's a scar from that day.
+- Olivia and Jake each have half of it on their palm. Olivia has hers from birth. The host's half moves with the spirit: Carlos had it first (**Locked Dec 10**), and Jake got it when the spirit went into him, so he thinks it's a scar from that day.
 
 - The tree has the full thing. It's always been there, it's the builders' seal, the lock on the Order. The Order sees it every day and doesn't think anything of it.
 
@@ -457,7 +457,7 @@ Fill these in as we go. ? means not decided yet.
 
 - **Mimi (the shy girl).** Real name Marianne. Mimi is the nickname her brother gave her. Daughter of a protector (her dad, see below). She said something to her brother (dead) that made her think she killed him, but in reality it was his plain stupidity and type shit. That turned into extreme shyness, she won't let anyone hear her voice. And to make it more ironic, she has one of the most beautiful voices anyone ever heard. She sides with the maiden against the "government" when they want to cut the maiden off from the tree. That's when she speaks. She first appears when Olivia is 17 (Locked Dec 9). She gets better, and then she's killed by paranoid people and people who thought she was against them. ? What exactly she said to her brother, and when she's killed.
 
-- **Carlos (the general).** Started the war. Betrays the hunters. The spirit's first host. Shot by 6 year old Jake.
+- **Carlos (the general).** Kind of a higher outer official (**Locked Dec 10**). Started the war. Betrays the hunters. The spirit's first host, so he had the host's half of the symbol before Jake. Shot by 6 year old Jake.
 
 - **Talos (Mimi's father).** A protector. Leads the plan to cut the maiden off from the tree, thinking she and the tree are the heart of the cage. He doesn't know the Order wants her. The Order knows and lets it happen cuz the more disorder the better for them. Which makes Mimi's death worse: the paranoia that kills her is stuff the Order happily let grow. POV: the politics inside.
 
@@ -544,10 +544,6 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 # 17. Leftovers from the old Brief
 
 These were only in the Brief, or say it differently than the Bible. Not checked yet, so nothing here is canon until I say so.
-
-- **Clash:** The Brief calls Carlos the "highest inner official." This doc only says he's the general who started the war. Both, or just the general?
-
-- **Clash:** The Brief says the host's half of the symbol moves with the spirit, so Carlos had it first, then Jake. This doc only says Jake got his when the spirit went into him. Did Carlos have the mark too?
 
 - The Order believed she died because dying in battle is the one death it would believe.
 
