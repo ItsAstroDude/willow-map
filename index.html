@@ -227,6 +227,7 @@ main{max-width:1240px;margin:0 auto;padding:16px var(--gut) 40px}
       <button type="button" class="tab" data-v="blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Story bits</button>
       <button type="button" class="tab" data-v="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7.6l7.4-1.2M7.2 9.2l3.8 6.6M16.9 8.3l-3.8 7.5"/></svg>Web</button>
       <button type="button" class="tab" data-v="writing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Writing</button>
+      <button type="button" class="tab" data-v="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>Friends</button>
       <button type="button" class="tab" data-v="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Updates<span class="pip" id="pip" hidden></span></button>
     </nav>
   </div>
@@ -287,6 +288,8 @@ main{max-width:1240px;margin:0 auto;padding:16px var(--gut) 40px}
     <article class="doc" id="wBody"></article>
   </div>
 </section>
+
+<section id="v-friends" aria-label="Friends" hidden></section>
 
 <section id="v-updates" aria-label="Updates" hidden>
   <p class="lead">What changed, newest first.</p>
@@ -844,6 +847,7 @@ spine.addEventListener("click", e => {
 // ---------- Updates ----------
 const UPDATES = [
   {date:"2026-12-10", items:[
+    "New Friends tab: post your art and ideas for the story, and every chapter now has a Comments button.",
     "Locked: Carlos is kind of a higher outer official (he deals with the outside but lives inside), and he had the host's half of the symbol before Jake (it moves with the spirit).",
     "Locked: Atlas died from the mutations the loops did to his body.",
     "New Writing tab. It's empty for now and will hold the finished story, with buttons for drafts and notes.",
@@ -882,7 +886,7 @@ const UPDATES = [
 })();
 
 // ---------- Views ----------
-const VIEWS = ["chapters","blocks","web","writing","updates"];
+const VIEWS = ["chapters","blocks","web","writing","friends","updates"];
 const DOCS = JSON.parse(document.getElementById("docs-data").textContent);
 const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g,"$1<em>$2</em>");
 function md(src){
@@ -944,5 +948,6 @@ addEventListener("hashchange", () => show(location.hash.slice(1)));
 show(location.hash.slice(1));
 }
 </script>
+<script src="community.js" defer></script>
 </body>
 </html>
