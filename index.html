@@ -167,6 +167,12 @@ main{max-width:1240px;margin:0 auto;padding:16px var(--gut) 40px}
 .dim{opacity:.14}
 .ring{fill:none;stroke:var(--c-problem);stroke-width:1.5;opacity:.6}
 /* updates */
+.wempty{max-width:760px;border-style:dashed;align-items:flex-start;padding:28px 20px}
+.wempty h3{font-size:22px}
+.wempty p{margin:0;color:var(--muted)}
+.wbtn{min-height:40px;padding:8px 16px}
+.wbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);opacity:1}
+.wbtn[aria-pressed="false"]{opacity:1}
 .upd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:760px}
 .upd>li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .upd time{font:600 13px var(--body);color:var(--muted)}
@@ -209,6 +215,7 @@ main{max-width:1240px;margin:0 auto;padding:16px var(--gut) 40px}
       <button type="button" class="tab" data-v="chapters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h6"/></svg>Chapters</button>
       <button type="button" class="tab" data-v="blocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Story bits</button>
       <button type="button" class="tab" data-v="web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7.6l7.4-1.2M7.2 9.2l3.8 6.6M16.9 8.3l-3.8 7.5"/></svg>Web</button>
+      <button type="button" class="tab" data-v="writing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Writing</button>
       <button type="button" class="tab" data-v="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Updates<span class="pip" id="pip" hidden></span></button>
     </nav>
   </div>
@@ -251,6 +258,16 @@ main{max-width:1240px;margin:0 auto;padding:16px var(--gut) 40px}
       </div>
     </aside>
   </div>
+</section>
+
+<section id="v-writing" aria-label="Writing" hidden>
+  <p class="lead">The finished story will live here, chapter by chapter.</p>
+  <div class="bar" role="group" aria-label="Show">
+    <button type="button" class="chip wbtn" data-w="final" aria-pressed="true">Final</button>
+    <button type="button" class="chip wbtn" data-w="drafts" aria-pressed="false">Drafts</button>
+    <button type="button" class="chip wbtn" data-w="notes" aria-pressed="false">Notes</button>
+  </div>
+  <div class="cc wempty" id="wPanel"></div>
 </section>
 
 <section id="v-updates" aria-label="Updates" hidden>
@@ -807,6 +824,9 @@ spine.addEventListener("click", e => {
 
 // ---------- Updates ----------
 const UPDATES = [
+  {date:"2026-12-10", items:[
+    "New Writing tab. It's empty for now and will hold the finished story, with buttons for drafts and notes."
+  ]},
   {date:"2026-12-09", items:[
     "Locked: Atlas was the builder who used Thaumis's time loops. That's how the builders worked out how to lock the Order to the tree.",
     "Locked: Mimi first appears when Olivia is 17.",
@@ -839,7 +859,17 @@ const UPDATES = [
 })();
 
 // ---------- Views ----------
-const VIEWS = ["chapters","blocks","web","updates"];
+const VIEWS = ["chapters","blocks","web","writing","updates"];
+const WTXT = {final:["Nothing here yet","Finished chapters go here once they're written."],
+  drafts:["No drafts yet","Drafts in progress will show up here."],
+  notes:["No notes yet","Writing notes for each chapter will show up here."]};
+const wPanel = document.getElementById("wPanel");
+function showW(k){
+  document.querySelectorAll(".wbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.w === k)));
+  wPanel.innerHTML = `<h3>${WTXT[k][0]}</h3><p>${WTXT[k][1]}</p>`;
+}
+document.querySelectorAll(".wbtn").forEach(b => b.addEventListener("click", () => showW(b.dataset.w)));
+showW("final");
 let webShown = false;
 function show(v){
   if (!VIEWS.includes(v)) v = "chapters";
