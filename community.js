@@ -10,8 +10,8 @@ const CONFIG = {
     categoryId: "DIC_kwDOWJTcMM4DNI1c"
   },
   supabase: {
-    url: "",                  // like https://abcd1234.supabase.co
-    key: ""                   // the anon / publishable key (safe to be public)
+    url: "https://wyiuuiljfdjwgzoyrhsu.supabase.co",
+    key: "sb_publishable_lfkEz7Q2AyVoGRAkAhaXqA_f7BcJeSw"
   }
 };
 const G = CONFIG.giscus, S = CONFIG.supabase;
