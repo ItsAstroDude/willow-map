@@ -2,7 +2,7 @@ Beneath the Willow Tree: Story Bible
 
 *Built from me eating some jerky and seeing this masterpiece of a drawing of focalor*
 
-Current state of the story as of December 10, 2026. This is the one canon doc (the old Project Brief got merged in here).
+Current state of the story as of December 11, 2026. This is the one canon doc (the old Project Brief got merged in here).
 
 Legend: **Locked** = I decided it. **Proposed** = floated, not confirmed. **Open** = still to solve.
 
@@ -12,7 +12,7 @@ Legend: **Locked** = I decided it. **Proposed** = floated, not confirmed. **Open
 
 - **Willow:** A human the Order made "divine" hundreds of years ago. The Order left her lover and friends to die, so she turned on it. She couldn't stop it head on, so she split herself in three: the divine piece (in the tree), the spirit (ends up in Jake), and the body (Olivia).
 
-- **The world:** A planet-wide willow full of the souls of the dead, fenced in by the builders' sphere. Outside is wasteland. The Order is chained beneath the tree and feeds on belief.
+- **The world:** A planet-wide willow full of the souls of the dead, fenced in by the builders' sphere. Outside is wasteland. The planet has more than one moon. This isn't Earth. It never was. The Order is chained beneath the tree and feeds on belief.
 
 - **The plan:** Olivia and Jake press their palms on the seal. Willow gets control of the sphere, shrinks it around the Order, and holds it shut while they blow themselves up. Everyone in the Order dies, Willow is gone, the souls become catkins, and the wasteland comes back to life.
 
@@ -36,6 +36,8 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 # 2. Willow
 
 - A human who was made "divine" by the Order. She is not a god; the divinity is a role, like Egeria and Furina/Focalors.
+
+- **Locked (Dec 11):** We keep the word "divine". No replacement.
 
 - Name: Willow (weeping willow imagery). It's her birth name.
 
@@ -129,11 +131,29 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 - It also holds the spiritual side, not just the physical one. The souls and spiritlines stay inside.
 
-- The top is a hard ceiling, nothing gets through. The edge can be crossed, but it's taboo, policed, and there's stories that u get cursed or whatever if you cross, to inspire fear.
+- The top is a hard ceiling, nothing gets through. Light is the one exception (**Locked Dec 11**). The edge can be crossed, but it's taboo, policed, and there's stories that u get cursed or whatever if you cross, to inspire fear.
 
 - The sphere is part of the builders' lock. And it's not like 10 people got out and poof. It's fucked. You need over 50k people out (or dead) to at least start destabilizing it. That's why the Order wanted the war: for the deaths.
 
 - The inside is kept in permanent spring with the life force they stole.
+
+- **Locked (Dec 11):** The sphere shows a fake sky. It plays the last real night on repeat. It moves like a live sky, but it's always the same night.
+
+- **Locked (Dec 11):** The moons in the fake sky match the real ones, so the moon phases never change inside. Nobody finds that strange.
+
+- **Locked (Dec 11):** There's no sun in the fake sky. Real light passes through the veil, but you never see where it comes from.
+
+## The Mountains of the Moons
+
+- **Locked (Dec 11):** Inside the sphere, far from the city.
+
+- **Locked:** Sacred, but NOT forbidden. Anyone can visit. The offerings are what make it sacred.
+
+- **Locked:** Back before the sphere, when there was no veil and no fake sky, they were used for astrology.
+
+- **Locked:** Today people go there for offerings, sightseeing and tourism, and (ironically) stargazing at the fake sky.
+
+- The planet has more than one moon. This isn't Earth. It never was.
 
 ## Outside the sphere
 
@@ -148,6 +168,8 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 ## Who rules inside
 
 - The protectors. They change every idk how many years. Democracy, even tho it's not.
+
+- **Locked (Dec 11):** The government is called Palantir, after the real company, on purpose. They are evil in real life, so they should be evil in the story.
 
 - They are the protectors not cuz they protect the tree but cuz they are protected by the Order. But people don't know that.
 
@@ -509,15 +531,19 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 
 - Old name options for the builders (not using them): Lawwrights, Oathbuilders, First Builders, Withies, Knotwrights, Bindwrights, Firsthands.
 
-- Fixes for Willow's face: she was always veiled as the divine so nobody alive knows her face; the body grows into someone new and only kinda looks like her; only Belphegor notices, and that's the "something odd" it keeps quiet about; centuries of Thaumis loops mutated Willow's body, so the old divine didn't look like her young self anymore and Olivia doesn't match the statues.
+- Other fixes for Willow's face (the main fix is Locked now, see section 16): the body grows into someone new and only kinda looks like her; only Belphegor notices, and that's the "something odd" it keeps quiet about; centuries of Thaumis loops mutated Willow's body, so the old divine didn't look like her young self anymore.
+
+- Willow's face: one true likeness of her face survives, hidden in the Mountains of the Moons.
+
+- Willow's face: the Order doesn't notice cuz it kneels in the dark under the roots and reads belief, not faces.
+
+- A story moment: Jake grew up outside under a real sun, so he'd notice the missing sun right away.
 
 # 15. Pinned priorities
 
 - Love story between Olivia and Jake. Practically self love since they're both Willow, or smh idk. Age gap is fine now (around 20 and 26). When it starts: later.
 
 # 16. Open questions that my dumbahh need to progress
-
-- What replaces the word "divine" for Willow's divine piece?
 
 - What replaces the word "cataclysm"?
 
@@ -531,7 +557,7 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 
 - Does the tree survive the blast?
 
-- Willow's face: Olivia grows up to look like the woman people worshipped for centuries. Why does nobody notice?
+- Willow's face: Olivia grows up to look like the woman people worshipped for centuries. Why does nobody notice? **Locked (Dec 11):** by tradition the maiden is never shown with a face. Statues and pictures are veiled or faceless, so every maiden can be "Willow", and nobody alive has seen the real face. **Proposed:** one true likeness survives, hidden in the Mountains of the Moons. **Proposed:** the Order doesn't notice cuz it reads belief, not faces.
 
 - Side cast still to build, and names for everyone still unnamed.
 
