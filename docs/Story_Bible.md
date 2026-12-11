@@ -531,8 +531,6 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 
 - Old name options for the builders (not using them): Lawwrights, Oathbuilders, First Builders, Withies, Knotwrights, Bindwrights, Firsthands.
 
-- Other fixes for Willow's face (the main fix is Locked now, see section 16): the body grows into someone new and only kinda looks like her; only Belphegor notices, and that's the "something odd" it keeps quiet about; centuries of Thaumis loops mutated Willow's body, so the old divine didn't look like her young self anymore.
-
 - Willow's face: one true likeness of her face survives, hidden in the Mountains of the Moons.
 
 - Willow's face: the Order doesn't notice cuz it kneels in the dark under the roots and reads belief, not faces.
