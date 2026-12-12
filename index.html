@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141815">
 <title>Beneath the Willow Tree Map</title>
 <meta name="claude:search" content="A story map for an original novel, Beneath the Willow Tree. Read it chapter by chapter, browse the characters, places and open problems as cards, or explore them as a connected web. Soft willow greens with drifting willow-down, tabs at the bottom on phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +24,7 @@
   --gut:max(16px, env(safe-area-inset-left, 0px));
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+@media all{ :root:not([data-theme="light"]){
   --bg:#141815; --surface:#1D231F; --fg:#E7ECE6; --muted:#A3AEA6; --line:#313D37; --edge:#4B5A52; --down:#E9E4C6; --rail:#3A4842;
   --c-character:#6CC3A6; --c-piece:#B49BE6; --c-force:#E39467; --c-place:#83B2E0; --c-event:#A9B0B8; --c-theme:#D9C063; --c-problem:#F2716B;
   --sL:#6CC3A6; --sP:#B49BE6; --sO:#F2716B; color-scheme:dark } }
@@ -848,6 +849,9 @@ spine.addEventListener("click", e => {
 
 // ---------- Updates ----------
 const UPDATES = [
+  {date:"2026-12-12", items:[
+    "The map is now always in dark mode, on phones too, same as on PC. Before, it followed your phone's light/dark setting."
+  ]},
   {date:"2026-12-11", items:[
     "New place, locked: the Mountains of the Moons. Inside the sphere, far from the city. Sacred but not forbidden, anyone can visit. Today it's offerings, sightseeing and (ironically) stargazing at the fake sky. Before the sphere they were used for astrology.",
     "Locked: the planet has more than one moon. This isn't Earth. It never was.",
