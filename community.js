@@ -25,6 +25,16 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .cmt-list .when{font-size:12px;color:var(--muted)}
 .cmt-list p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
 .cmt-form textarea{min-height:70px}
+.adm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.adm-row button,.adm-ed button{all:unset;cursor:pointer;font:500 12.5px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.adm-row button:hover,.adm-ed button:hover{color:var(--fg);border-color:var(--edge)}
+.adm-row button:focus-visible,.adm-ed button:focus-visible,.adm-link:focus-visible{outline:2px solid var(--c-place)}
+.adm-hid{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--sO)}
+.is-hidden{opacity:.55}
+.adm-ed{margin-top:6px}
+.adm-link{all:unset;cursor:pointer;font-size:13px;color:var(--muted);text-decoration:underline}
+#admBox summary{list-style:none;display:inline}
+#admBox summary::-webkit-details-marker{display:none}
 .fr-wrap{display:grid;gap:18px;max-width:900px}
 .fr-form{display:grid;gap:10px}
 .fr-form label{display:grid;gap:4px;font:600 13px var(--body);color:var(--muted)}
@@ -67,35 +77,108 @@ if (sec) {
     </div>
     <div class="fr-grid" id="frGrid" style="margin-top:12px"></div></div>
     <div class="cc"><h3>General comments</h3><div class="cmt-box" data-term="General feedback"></div></div>
+    <div id="admBox"></div>
   </div>`;
   if (!hasDb) {
     sec.querySelector("#frForm").outerHTML = `<div class="cc wempty"><h3>Coming soon</h3><p>Posting art and ideas opens here very soon.</p></div>`;
   }
-  mountComments(sec.querySelector(".cmt-box"));
+  // Run after the rest of this file has set up the helpers these use.
+  queueMicrotask(() => { mountComments(sec.querySelector(".cmt-box")); if (hasDb) renderAdminBox(); });
 }
 
-const api = (path, opts = {}) => {
+// ---------- Admin (Andrei signs in on the page to hide, edit or delete) ----------
+let admin = null;
+try { admin = JSON.parse(localStorage.getItem("wt-admin") || "null"); } catch(e) {}
+const saveAdmin = a => { admin = a; try { a ? localStorage.setItem("wt-admin", JSON.stringify(a)) : localStorage.removeItem("wt-admin"); } catch(e) {} };
+const base = () => S.url.replace(/\/$/, "");
+async function auth(grant, body){
+  const r = await fetch(base() + "/auth/v1/token?grant_type=" + grant, {method:"POST", headers:{apikey:S.key, "Content-Type":"application/json"}, body:JSON.stringify(body)});
+  if (!r.ok) throw new Error("auth");
+  const j = await r.json();
+  saveAdmin({token:j.access_token, refresh:j.refresh_token, exp:Date.now() + (j.expires_in - 60) * 1000});
+}
+async function adminToken(){
+  if (!admin) return null;
+  if (Date.now() > admin.exp) { try { await auth("refresh_token", {refresh_token: admin.refresh}); } catch(e) { saveAdmin(null); refreshAll(); return null; } }
+  return admin.token;
+}
+const api = async (path, opts = {}) => {
   const h = {apikey: S.key, ...(opts.headers || {})};
-  if (S.key.startsWith("eyJ")) h.Authorization = "Bearer " + S.key;
-  return fetch(S.url.replace(/\/$/, "") + path, {...opts, headers: h});
+  const t = await adminToken();
+  if (t) h.Authorization = "Bearer " + t;
+  else if (S.key.startsWith("eyJ")) h.Authorization = "Bearer " + S.key;
+  return fetch(base() + path, {...opts, headers: h});
 };
+const reloaders = new Set();
+function refreshAll(){ renderAdminBox(); loadPosts(); reloaders.forEach(f => f()); }
+// The buttons an admin sees under a post or comment.
+const admBtns = (table, item) => admin ? `<div class="adm-row">
+  ${item.hidden ? `<span class="adm-hid">Hidden</span>` : ""}
+  <button type="button" data-adm="${item.hidden ? "show" : "hide"}" data-t="${table}" data-id="${item.id}">${item.hidden ? "Show" : "Hide"}</button>
+  <button type="button" data-adm="edit" data-t="${table}" data-id="${item.id}">Edit</button>
+  <button type="button" data-adm="del" data-t="${table}" data-id="${item.id}"${item.image_path ? ` data-img="${esc(item.image_path)}"` : ""}>Delete</button>
+</div>` : "";
+function renderAdminBox(){
+  const box = document.getElementById("admBox"); if (!box) return;
+  box.innerHTML = admin
+    ? `<p class="fr-msg">Signed in as admin. You'll see Hide, Edit and Delete under every post and comment, hidden ones included. <button type="button" class="adm-link" id="admOut">Sign out</button></p>`
+    : `<details><summary class="adm-link">Admin</summary>
+        <form class="fr-form" id="admForm" style="margin-top:10px;max-width:360px">
+          <label>Email<input type="text" name="email" autocomplete="username" inputmode="email"></label>
+          <label>Password<input type="password" name="pw" autocomplete="current-password"></label>
+          <div class="row"><button type="submit">Sign in</button><p class="fr-msg" role="status"></p></div>
+        </form></details>`;
+  box.querySelector("#admOut")?.addEventListener("click", () => { saveAdmin(null); refreshAll(); });
+  const f = box.querySelector("#admForm");
+  f?.addEventListener("submit", async e => {
+    e.preventDefault();
+    const m = f.querySelector(".fr-msg"); m.textContent = "Signing in...";
+    try { await auth("password", {email: f.email.value.trim(), password: f.pw.value}); refreshAll(); }
+    catch(err) { m.textContent = "That didn't work. Check the email and password."; }
+  });
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-adm]"); if (!b || !admin) return;
+  const {adm, t, id} = b.dataset, item = b.closest("[data-item]"), text = item?.querySelector(".adm-text");
+  const patch = body => api(`/rest/v1/${t}?id=eq.${id}`, {method:"PATCH", headers:{"Content-Type":"application/json", Prefer:"return=minimal"}, body:JSON.stringify(body)});
+  const done = r => { if (!r.ok) { b.textContent = "Failed, try again"; return; } refreshAll(); };
+  if (adm === "hide" || adm === "show") { b.disabled = true; done(await patch({hidden: adm === "hide"})); }
+  else if (adm === "del") {
+    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Sure? Tap again"; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "Delete"; } }, 4000); return; }
+    b.disabled = true;
+    const r = await api(`/rest/v1/${t}?id=eq.${id}`, {method:"DELETE", headers:{Prefer:"return=minimal"}});
+    if (r.ok && b.dataset.img) api("/storage/v1/object/art/" + encodeURIComponent(b.dataset.img), {method:"DELETE"}).catch(() => {});
+    done(r);
+  } else if (adm === "edit" && text) {
+    const ed = document.createElement("div"); ed.className = "fr-form adm-ed";
+    ed.innerHTML = `<textarea maxlength="2000"></textarea><div class="row"><button type="button" data-adm="save" data-t="${t}" data-id="${id}">Save</button><button type="button" class="adm-link" data-adm="cancel" data-t="${t}" data-id="${id}">Cancel</button></div>`;
+    ed.querySelector("textarea").value = text.textContent;
+    text.hidden = true; text.after(ed); b.closest(".adm-row").hidden = true;
+  } else if (adm === "cancel") { refreshAll(); }
+  else if (adm === "save") {
+    const v = item.querySelector(".adm-ed textarea").value.trim();
+    if (!v && t === "comments") return;
+    b.disabled = true; done(await patch({body: v}));
+  }
+});
 let posts = [], filter = "all";
 function renderPosts(){
   const grid = document.getElementById("frGrid"); if (!grid) return;
   if (!hasDb) { grid.innerHTML = ""; return; }
   const list = posts.filter(p => filter === "all" || p.kind === filter);
-  grid.innerHTML = list.length ? list.map(p => `<article class="cc fr-post">
+  grid.innerHTML = list.length ? list.map(p => `<article class="cc fr-post${p.hidden ? " is-hidden" : ""}" data-item>
     ${p.image_path ? `<a href="${esc(imgUrl(p.image_path))}" target="_blank" rel="noopener"><img src="${esc(imgUrl(p.image_path))}" alt="${esc(p.kind === "art" ? "Art by " + p.name : "Picture from " + p.name)}" loading="lazy"></a>` : ""}
     <span class="fr-tag">${p.kind === "art" ? "Art" : "Idea"}</span>
     <div><div class="who">${esc(p.name)}</div><div class="when">${new Date(p.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})}</div></div>
-    ${p.body ? `<p>${esc(p.body)}</p>` : ""}
+    ${p.body || admin ? `<p class="adm-text">${esc(p.body)}</p>` : ""}
+    ${admBtns("posts", p)}
   </article>`).join("") : `<p class="empty">Nothing here yet. Be the first!</p>`;
 }
 const imgUrl = path => S.url.replace(/\/$/, "") + "/storage/v1/object/public/art/" + encodeURIComponent(path);
 async function loadPosts(){
   if (!hasDb) return;
   try {
-    const r = await api("/rest/v1/posts?select=id,created_at,kind,name,body,image_path&order=created_at.desc&limit=200");
+    const r = await api("/rest/v1/posts?select=id,created_at,kind,name,body,image_path,hidden&order=created_at.desc&limit=200");
     if (!r.ok) throw new Error(r.status);
     posts = await r.json(); renderPosts();
   } catch (e) { const g = document.getElementById("frGrid"); if (g) g.innerHTML = `<p class="empty">Couldn't load posts. Check your connection and reload.</p>`; }
@@ -161,10 +244,10 @@ function mountComments(box){
   try { f.name.value = localStorage.getItem("wt-name") || ""; } catch(e) {}
   const load = async () => {
     try {
-      const r = await api("/rest/v1/comments?select=id,created_at,name,body&term=eq." + encodeURIComponent(term) + "&order=created_at.asc&limit=500");
+      const r = await api("/rest/v1/comments?select=id,created_at,name,body,hidden&term=eq." + encodeURIComponent(term) + "&order=created_at.asc&limit=500");
       if (!r.ok) throw new Error(r.status);
       const cs = await r.json();
-      list.innerHTML = cs.length ? cs.map(c => `<li><div><span class="who">${esc(c.name)}</span> <span class="when">${new Date(c.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})}</span></div><p>${esc(c.body)}</p></li>`).join("")
+      list.innerHTML = cs.length ? cs.map(c => `<li data-item${c.hidden ? ' class="is-hidden"' : ""}><div><span class="who">${esc(c.name)}</span> <span class="when">${new Date(c.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})}</span></div><p class="adm-text">${esc(c.body)}</p>${admBtns("comments", c)}</li>`).join("")
         : `<li class="cmt-soon">No comments yet. Be the first!</li>`;
     } catch (e) {
       list.innerHTML = `<li class="cmt-soon">${e.message === "404" ? "Comments are almost ready. Check back soon." : "Couldn't load comments. Check your connection and reload."}</li>`;
@@ -188,6 +271,7 @@ function mountComments(box){
     } catch (err) { say("Something went wrong. Try again in a bit."); }
     finally { btn.disabled = false; }
   });
+  reloaders.add(load);
   load();
 }
 
