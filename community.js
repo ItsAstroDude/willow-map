@@ -33,8 +33,10 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .is-hidden{opacity:.55}
 .adm-ed{margin-top:6px}
 .adm-link{all:unset;cursor:pointer;font-size:13px;color:var(--muted);text-decoration:underline}
-#admBox summary{list-style:none;display:inline}
-#admBox summary::-webkit-details-marker{display:none}
+.wt-in .nm-field{display:none}
+.vf{color:var(--sL);font-weight:700;font-size:13px;margin-left:4px}
+#acctForm:not([data-mode=up]) .up-only{display:none}
+.fr-form input[type=password]{font:400 15px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .fr-wrap{display:grid;gap:18px;max-width:900px}
 .fr-form{display:grid;gap:10px}
 .fr-form label{display:grid;gap:4px;font:600 13px var(--body);color:var(--muted)}
@@ -59,10 +61,11 @@ const sec = document.getElementById("v-friends");
 if (sec) {
   sec.innerHTML = `<p class="lead">Drop your art, ideas and suggestions for the story here. Everyone who visits can see them.</p>
   <div class="fr-wrap">
+    <div class="cc" id="acctBox"></div>
     <form class="cc fr-form" id="frForm" novalidate>
       <h3>Share something</h3>
       <div class="row">
-        <label style="flex:1 1 180px">Your name<input type="text" name="name" maxlength="40" required autocomplete="nickname"></label>
+        <label class="nm-field" style="flex:1 1 180px">Your name<input type="text" name="name" maxlength="40" required autocomplete="nickname"></label>
         <label style="flex:0 1 160px">What is it?<select name="kind"><option value="art">Art</option><option value="idea">Idea</option></select></label>
       </div>
       <label>Message<textarea name="body" maxlength="2000" placeholder="What's it about? Which chapter or character?"></textarea></label>
@@ -77,71 +80,147 @@ if (sec) {
     </div>
     <div class="fr-grid" id="frGrid" style="margin-top:12px"></div></div>
     <div class="cc"><h3>General comments</h3><div class="cmt-box" data-term="General feedback"></div></div>
-    <div id="admBox"></div>
   </div>`;
   if (!hasDb) {
     sec.querySelector("#frForm").outerHTML = `<div class="cc wempty"><h3>Coming soon</h3><p>Posting art and ideas opens here very soon.</p></div>`;
   }
   // Run after the rest of this file has set up the helpers these use.
-  queueMicrotask(() => { mountComments(sec.querySelector(".cmt-box")); if (hasDb) renderAdminBox(); });
+  queueMicrotask(() => { mountComments(sec.querySelector(".cmt-box")); if (hasDb) renderAcct(); else document.getElementById("acctBox")?.remove(); });
 }
 
-// ---------- Admin (Andrei signs in on the page to hide, edit or delete) ----------
-let admin = null;
-try { admin = JSON.parse(localStorage.getItem("wt-admin") || "null"); } catch(e) {}
-const saveAdmin = a => { admin = a; try { a ? localStorage.setItem("wt-admin", JSON.stringify(a)) : localStorage.removeItem("wt-admin"); } catch(e) {} };
+// ---------- Accounts (optional) ----------
+// Friends can post as guests, or sign in so their name is theirs alone (shown with a check).
+// Andrei's account is also the admin one: it gets Hide, Edit and Delete on everything.
+let sess = null;   // {token, refresh, exp, uid, name, admin}
+try { sess = JSON.parse(localStorage.getItem("wt-acct") || "null"); } catch(e) {}
+const saveSess = a => { sess = a; try { a ? localStorage.setItem("wt-acct", JSON.stringify(a)) : localStorage.removeItem("wt-acct"); } catch(e) {}
+  document.documentElement.classList.toggle("wt-in", !!(a && a.name)); };
+saveSess(sess);
 const base = () => S.url.replace(/\/$/, "");
-async function auth(grant, body){
-  const r = await fetch(base() + "/auth/v1/token?grant_type=" + grant, {method:"POST", headers:{apikey:S.key, "Content-Type":"application/json"}, body:JSON.stringify(body)});
-  if (!r.ok) throw new Error("auth");
-  const j = await r.json();
-  saveAdmin({token:j.access_token, refresh:j.refresh_token, exp:Date.now() + (j.expires_in - 60) * 1000});
+const errText = async r => { try { const j = await r.json(); return String(j.msg || j.message || j.error_description || j.error || ""); } catch(e) { return ""; } };
+function takeSession(j){
+  const old = sess || {};
+  saveSess({...old, token:j.access_token, refresh:j.refresh_token, exp:Date.now() + (j.expires_in - 60) * 1000, uid:j.user?.id || old.uid});
 }
-async function adminToken(){
-  if (!admin) return null;
-  if (Date.now() > admin.exp) { try { await auth("refresh_token", {refresh_token: admin.refresh}); } catch(e) { saveAdmin(null); refreshAll(); return null; } }
-  return admin.token;
+async function token(grant, body){
+  const r = await fetch(base() + "/auth/v1/token?grant_type=" + grant, {method:"POST", headers:{apikey:S.key, "Content-Type":"application/json"}, body:JSON.stringify(body)});
+  if (!r.ok) throw new Error(await errText(r) || "auth");
+  takeSession(await r.json());
+}
+async function bearer(){
+  if (!sess) return null;
+  if (Date.now() > sess.exp) { try { await token("refresh_token", {refresh_token: sess.refresh}); } catch(e) { saveSess(null); refreshAll(); return null; } }
+  return sess.token;
 }
 const api = async (path, opts = {}) => {
   const h = {apikey: S.key, ...(opts.headers || {})};
-  const t = await adminToken();
+  const t = await bearer();
   if (t) h.Authorization = "Bearer " + t;
   else if (S.key.startsWith("eyJ")) h.Authorization = "Bearer " + S.key;
   return fetch(base() + path, {...opts, headers: h});
 };
+// After signing in: load the account's name (making its profile if needed) and whether it's the admin.
+async function loadMe(wantName){
+  let r = await api("/rest/v1/profiles?select=name&user_id=eq." + sess.uid);
+  let rows = r.ok ? await r.json() : [];
+  if (!rows.length) {
+    const name = (wantName || "").trim();
+    if (!name) throw new Error("noname");
+    r = await api("/rest/v1/profiles", {method:"POST", headers:{"Content-Type":"application/json", Prefer:"return=minimal"}, body:JSON.stringify({user_id:sess.uid, name})});
+    if (!r.ok) throw new Error((await errText(r)).includes("duplicate") ? "taken" : "profile");
+    rows = [{name}];
+  }
+  const ad = await api("/rest/v1/rpc/is_admin", {method:"POST", headers:{"Content-Type":"application/json"}, body:"{}"});
+  saveSess({...sess, name: rows[0].name, admin: ad.ok ? (await ad.json()) === true : false});
+}
+const nameFree = async name => {
+  const r = await api("/rest/v1/profiles?select=user_id&name=ilike." + encodeURIComponent(name.replace(/[%_*\\]/g, "")) + "&limit=1");
+  return !r.ok || !(await r.json()).length;
+};
 const reloaders = new Set();
-function refreshAll(){ renderAdminBox(); loadPosts(); reloaders.forEach(f => f()); }
-// The buttons an admin sees under a post or comment.
-const admBtns = (table, item) => admin ? `<div class="adm-row">
+function refreshAll(){ renderAcct(); loadPosts(); reloaders.forEach(f => f()); }
+const isAdmin = () => !!(sess && sess.admin);
+const who = item => `<span class="who">${esc(item.name)}</span>${item.user_id ? `<span class="vf" title="Signed-in account" aria-label="signed-in account">✓</span>` : ""}`;
+// The buttons the admin sees under a post or comment.
+const admBtns = (table, item) => isAdmin() ? `<div class="adm-row">
   ${item.hidden ? `<span class="adm-hid">Hidden</span>` : ""}
   <button type="button" data-adm="${item.hidden ? "show" : "hide"}" data-t="${table}" data-id="${item.id}">${item.hidden ? "Show" : "Hide"}</button>
   <button type="button" data-adm="edit" data-t="${table}" data-id="${item.id}">Edit</button>
   <button type="button" data-adm="del" data-t="${table}" data-id="${item.id}"${item.image_path ? ` data-img="${esc(item.image_path)}"` : ""}>Delete</button>
 </div>` : "";
-function renderAdminBox(){
-  const box = document.getElementById("admBox"); if (!box) return;
-  box.innerHTML = admin
-    ? `<p class="fr-msg">Signed in as admin. You'll see Hide, Edit and Delete under every post and comment, hidden ones included. <button type="button" class="adm-link" id="admOut">Sign out</button></p>`
-    : `<details><summary class="adm-link">Admin</summary>
-        <form class="fr-form" id="admForm" style="margin-top:10px;max-width:360px">
-          <label>Email<input type="text" name="email" autocomplete="username" inputmode="email"></label>
-          <label>Password<input type="password" name="pw" autocomplete="current-password"></label>
-          <div class="row"><button type="submit">Sign in</button><p class="fr-msg" role="status"></p></div>
-        </form></details>`;
-  box.querySelector("#admOut")?.addEventListener("click", () => { saveAdmin(null); refreshAll(); });
-  const f = box.querySelector("#admForm");
-  f?.addEventListener("submit", async e => {
+// What a guest has to see when their name belongs to an account.
+const takenMsg = "That name belongs to an account. Sign in, or pick another name.";
+const postErr = async r => (await errText(r)).includes("name_taken") ? "taken" : String(r.status);
+function renderAcct(){
+  const box = document.getElementById("acctBox"); if (!box) return;
+  if (sess && sess.name) {
+    box.innerHTML = `<p class="fr-msg">Signed in as <b>${esc(sess.name)}</b> <span class="vf">✓</span>${isAdmin() ? " (admin: you'll see Hide, Edit and Delete under everything)" : ""}. <button type="button" class="adm-link" id="acctOut">Sign out</button></p>`;
+    box.querySelector("#acctOut").addEventListener("click", () => { saveSess(null); refreshAll(); });
+    return;
+  }
+  box.innerHTML = `<p class="fr-msg">You can post as a guest, or <button type="button" class="adm-link" data-acct="in">sign in</button> / <button type="button" class="adm-link" data-acct="up">make an account</button> so nobody else can use your name.</p>
+    <form class="fr-form" id="acctForm" hidden style="margin-top:10px;max-width:380px" novalidate>
+      <label class="up-only">Your name<input type="text" name="name" maxlength="40" autocomplete="nickname"></label>
+      <label>Email<input type="text" name="email" autocomplete="username" inputmode="email"></label>
+      <label>Password<input type="password" name="pw" autocomplete="current-password" minlength="6"></label>
+      <div class="row"><button type="submit">Sign in</button><button type="button" class="adm-link" data-acct="x">Cancel</button><p class="fr-msg" role="status"></p></div>
+    </form>`;
+  const f = box.querySelector("#acctForm"), m = f.querySelector(".fr-msg"), go = f.querySelector("button[type=submit]");
+  let mode = "in";
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-acct]"); if (!b) return;
+    if (b.dataset.acct === "x") { f.hidden = true; return; }
+    mode = b.dataset.acct; f.hidden = false; f.dataset.mode = mode; m.textContent = "";
+    go.textContent = mode === "up" ? "Make account" : "Sign in";
+    f.pw.autocomplete = mode === "up" ? "new-password" : "current-password";
+    (mode === "up" ? f.name : f.email).focus();
+  });
+  f.addEventListener("submit", async e => {
     e.preventDefault();
-    const m = f.querySelector(".fr-msg"); m.textContent = "Signing in...";
-    try { await auth("password", {email: f.email.value.trim(), password: f.pw.value}); refreshAll(); }
-    catch(err) { m.textContent = "That didn't work. Check the email and password."; }
+    const name = f.name.value.trim(), email = f.email.value.trim(), password = f.pw.value;
+    if (sess && sess.token && !sess.name) {           // signed in, but the account has no name yet
+      if (!name) { m.textContent = "Pick the name you want to show."; f.name.focus(); return; }
+      go.disabled = true;
+      try { await loadMe(name); refreshAll(); } catch (err) { m.textContent = err.message === "taken" ? "That name is already taken. Try another." : "Something went wrong. Try again in a bit."; }
+      finally { go.disabled = false; }
+      return;
+    }
+    if (mode === "up" && !name) { m.textContent = "Pick a name first."; f.name.focus(); return; }
+    if (!email || !password) { m.textContent = "Fill in your email and password."; return; }
+    if (mode === "up" && password.length < 6) { m.textContent = "Use at least 6 characters for the password."; return; }
+    go.disabled = true; m.textContent = mode === "up" ? "Making your account..." : "Signing in...";
+    try {
+      if (mode === "up") {
+        if (!(await nameFree(name))) throw new Error("taken");
+        const r = await fetch(base() + "/auth/v1/signup", {method:"POST", headers:{apikey:S.key, "Content-Type":"application/json"}, body:JSON.stringify({email, password, data:{name}})});
+        if (!r.ok) throw new Error(await errText(r) || "signup");
+        const j = await r.json();
+        if (!j.access_token) { m.textContent = "Almost done: check your email to confirm, then sign in here."; mode = "in"; go.textContent = "Sign in"; f.dataset.mode = "in"; return; }
+        takeSession(j);
+      } else {
+        await token("password", {email, password});
+      }
+      await loadMe(name || (await (async () => { try { return JSON.parse(atob(sess.token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).user_metadata?.name; } catch(e) { return ""; } })()));
+      try { localStorage.setItem("wt-name", sess.name); } catch(e) {}
+      refreshAll();
+    } catch (err) {
+      const t = err.message || "";
+      if (mode === "up" && sess && !sess.name) saveSess(null);
+      m.textContent = t === "taken" ? "That name is already taken. Try another." :
+        /already registered|already exists/i.test(t) ? "There's already an account with that email. Sign in instead." :
+        /invalid login|invalid_grant|credentials/i.test(t) ? "That didn't work. Check the email and password." :
+        /confirm/i.test(t) ? "Confirm your email first (check your inbox), then sign in." :
+        t === "noname" ? "Signed in. Now pick the name you want to show, then press Save name." :
+        "Something went wrong. Try again in a bit.";
+      if (t === "noname") { f.dataset.mode = "up"; go.textContent = "Save name"; f.name.focus(); }
+    } finally { go.disabled = false; }
   });
 }
 document.addEventListener("click", async e => {
-  const b = e.target.closest("button[data-adm]"); if (!b || !admin) return;
+  const b = e.target.closest("button[data-adm]"); if (!b || !isAdmin()) return;
   const {adm, t, id} = b.dataset, item = b.closest("[data-item]"), text = item?.querySelector(".adm-text");
   const patch = body => api(`/rest/v1/${t}?id=eq.${id}`, {method:"PATCH", headers:{"Content-Type":"application/json", Prefer:"return=minimal"}, body:JSON.stringify(body)});
-  const done = r => { if (!r.ok) { b.textContent = "Failed, try again"; return; } refreshAll(); };
+  const done = r => { if (!r.ok) { b.textContent = "Failed, try again"; b.disabled = false; return; } refreshAll(); };
   if (adm === "hide" || adm === "show") { b.disabled = true; done(await patch({hidden: adm === "hide"})); }
   else if (adm === "del") {
     if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Sure? Tap again"; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "Delete"; } }, 4000); return; }
@@ -169,8 +248,8 @@ function renderPosts(){
   grid.innerHTML = list.length ? list.map(p => `<article class="cc fr-post${p.hidden ? " is-hidden" : ""}" data-item>
     ${p.image_path ? `<a href="${esc(imgUrl(p.image_path))}" target="_blank" rel="noopener"><img src="${esc(imgUrl(p.image_path))}" alt="${esc(p.kind === "art" ? "Art by " + p.name : "Picture from " + p.name)}" loading="lazy"></a>` : ""}
     <span class="fr-tag">${p.kind === "art" ? "Art" : "Idea"}</span>
-    <div><div class="who">${esc(p.name)}</div><div class="when">${new Date(p.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})}</div></div>
-    ${p.body || admin ? `<p class="adm-text">${esc(p.body)}</p>` : ""}
+    <div><div>${who(p)}</div><div class="when">${new Date(p.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})}</div></div>
+    ${p.body || isAdmin() ? `<p class="adm-text">${esc(p.body)}</p>` : ""}
     ${admBtns("posts", p)}
   </article>`).join("") : `<p class="empty">Nothing here yet. Be the first!</p>`;
 }
@@ -178,7 +257,7 @@ const imgUrl = path => S.url.replace(/\/$/, "") + "/storage/v1/object/public/art
 async function loadPosts(){
   if (!hasDb) return;
   try {
-    const r = await api("/rest/v1/posts?select=id,created_at,kind,name,body,image_path,hidden&order=created_at.desc&limit=200");
+    const r = await api("/rest/v1/posts?select=id,created_at,kind,name,body,image_path,hidden,user_id&order=created_at.desc&limit=200");
     if (!r.ok) throw new Error(r.status);
     posts = await r.json(); renderPosts();
   } catch (e) { const g = document.getElementById("frGrid"); if (g) g.innerHTML = `<p class="empty">Couldn't load posts. Check your connection and reload.</p>`; }
@@ -196,7 +275,7 @@ if (form && hasDb) {
     const msg = document.getElementById("frMsg"), btn = form.querySelector("button[type=submit]");
     const say = t => msg.textContent = t;
     if (form.website.value) return;                       // bot trap
-    const name = form.name.value.trim(), body = form.body.value.trim(), kind = form.kind.value, file = form.img.files[0];
+    const name = sess?.name || form.name.value.trim(), body = form.body.value.trim(), kind = form.kind.value, file = form.img.files[0];
     if (!name) { say("Add your name first."); form.name.focus(); return; }
     if (!body && !file) { say("Write something or add a picture."); return; }
     if (file && file.size > 20 * 1024 * 1024) { say("That picture is over 20 MB. Try a smaller one."); return; }
@@ -214,13 +293,13 @@ if (form && hasDb) {
       }
       const r = await api("/rest/v1/posts", {method:"POST", headers:{"Content-Type":"application/json", Prefer:"return=minimal"},
         body: JSON.stringify({kind, name, body, image_path})});
-      if (!r.ok) throw new Error("post");
+      if (!r.ok) throw new Error(await postErr(r));
       try { localStorage.setItem("wt-name", name); localStorage.setItem("wt-last", String(Date.now())); } catch(e) {}
       form.body.value = ""; form.img.value = "";
       say("Posted. Thank you!");
       loadPosts();
     } catch (err) {
-      say(err.message === "type" ? "Use a PNG, JPG, WEBP or GIF picture." : "Something went wrong. Try again in a bit.");
+      say(err.message === "type" ? "Use a PNG, JPG, WEBP or GIF picture." : err.message === "taken" ? takenMsg : "Something went wrong. Try again in a bit.");
     } finally { btn.disabled = false; }
   });
 }
@@ -233,7 +312,7 @@ function mountComments(box){
   if (!hasDb) { box.innerHTML = `<p class="cmt-soon">Comments are coming soon.</p>`; return; }
   const term = box.dataset.term;
   box.innerHTML = `<form class="fr-form cmt-form" novalidate>
-      <label>Your name<input type="text" name="name" maxlength="40" required autocomplete="nickname"></label>
+      <label class="nm-field">Your name<input type="text" name="name" maxlength="40" required autocomplete="nickname"></label>
       <label>Comment<textarea name="body" maxlength="2000" required placeholder="What do you think?"></textarea></label>
       <label class="fr-hp" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <div class="row"><button type="submit">Comment</button><p class="fr-msg" role="status"></p></div>
@@ -244,10 +323,10 @@ function mountComments(box){
   try { f.name.value = localStorage.getItem("wt-name") || ""; } catch(e) {}
   const load = async () => {
     try {
-      const r = await api("/rest/v1/comments?select=id,created_at,name,body,hidden&term=eq." + encodeURIComponent(term) + "&order=created_at.asc&limit=500");
+      const r = await api("/rest/v1/comments?select=id,created_at,name,body,hidden,user_id&term=eq." + encodeURIComponent(term) + "&order=created_at.asc&limit=500");
       if (!r.ok) throw new Error(r.status);
       const cs = await r.json();
-      list.innerHTML = cs.length ? cs.map(c => `<li data-item${c.hidden ? ' class="is-hidden"' : ""}><div><span class="who">${esc(c.name)}</span> <span class="when">${new Date(c.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})}</span></div><p class="adm-text">${esc(c.body)}</p>${admBtns("comments", c)}</li>`).join("")
+      list.innerHTML = cs.length ? cs.map(c => `<li data-item${c.hidden ? ' class="is-hidden"' : ""}><div>${who(c)} <span class="when">${new Date(c.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})}</span></div><p class="adm-text">${esc(c.body)}</p>${admBtns("comments", c)}</li>`).join("")
         : `<li class="cmt-soon">No comments yet. Be the first!</li>`;
     } catch (e) {
       list.innerHTML = `<li class="cmt-soon">${e.message === "404" ? "Comments are almost ready. Check back soon." : "Couldn't load comments. Check your connection and reload."}</li>`;
@@ -256,7 +335,7 @@ function mountComments(box){
   f.addEventListener("submit", async e => {
     e.preventDefault();
     if (f.website.value) return;                          // bot trap
-    const name = f.name.value.trim(), body = f.body.value.trim();
+    const name = sess?.name || f.name.value.trim(), body = f.body.value.trim();
     if (!name) { say("Add your name first."); f.name.focus(); return; }
     if (!body) { say("Write something first."); f.body.focus(); return; }
     let last = 0; try { last = +localStorage.getItem("wt-last") || 0; } catch(e) {}
@@ -265,10 +344,10 @@ function mountComments(box){
     try {
       const r = await api("/rest/v1/comments", {method:"POST", headers:{"Content-Type":"application/json", Prefer:"return=minimal"},
         body: JSON.stringify({term, name, body})});
-      if (!r.ok) throw new Error(r.status);
+      if (!r.ok) throw new Error(await postErr(r));
       try { localStorage.setItem("wt-name", name); localStorage.setItem("wt-last", String(Date.now())); } catch(e) {}
       f.body.value = ""; say("Posted. Thank you!"); load();
-    } catch (err) { say("Something went wrong. Try again in a bit."); }
+    } catch (err) { say(err.message === "taken" ? takenMsg : "Something went wrong. Try again in a bit."); }
     finally { btn.disabled = false; }
   });
   reloaders.add(load);
