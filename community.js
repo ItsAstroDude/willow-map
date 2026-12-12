@@ -1,21 +1,15 @@
-// Friends features for the GitHub page: comments under each chapter (giscus)
-// and a wall where friends post art and ideas (Supabase).
+// Friends features for the GitHub page: comments under each chapter and a wall
+// where friends post art and ideas. Both use Supabase, so nobody needs an account.
 // Fill in CONFIG once the accounts are set up. Until then the page says "coming soon".
 (() => {
 const CONFIG = {
-  giscus: {
-    repo: "ItsAstroDude/willow-map",
-    repoId: "R_kgDOWJTcMA",
-    category: "Announcements",
-    categoryId: "DIC_kwDOWJTcMM4DNI1c"
-  },
   supabase: {
     url: "https://wyiuuiljfdjwgzoyrhsu.supabase.co",
     key: "sb_publishable_lfkEz7Q2AyVoGRAkAhaXqA_f7BcJeSw"
   }
 };
-const G = CONFIG.giscus, S = CONFIG.supabase;
-const hasGiscus = !!G.categoryId, hasDb = !!(S.url && S.key);
+const S = CONFIG.supabase;
+const hasDb = !!(S.url && S.key);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // ---------- Styles ----------
@@ -26,6 +20,11 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .cmt-btn svg{width:15px;height:15px}
 .cmt-box{border-top:1px solid var(--line);padding-top:10px;min-height:60px}
 .cmt-soon{color:var(--muted);font-size:14px;margin:0}
+.cmt-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.cmt-list .who{font:600 14px var(--body)}
+.cmt-list .when{font-size:12px;color:var(--muted)}
+.cmt-list p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.cmt-form textarea{min-height:70px}
 .fr-wrap{display:grid;gap:18px;max-width:900px}
 .fr-form{display:grid;gap:10px}
 .fr-form label{display:grid;gap:4px;font:600 13px var(--body);color:var(--muted)}
@@ -143,24 +142,53 @@ if (form && hasDb) {
   });
 }
 
-// ---------- Comments (giscus) ----------
+// ---------- Comments (our own, on Supabase: just a name, no account) ----------
+// Each box has a data-term (the chapter's name); comments are stored under that term.
 function mountComments(box){
   if (!box || box.dataset.on) return;
   box.dataset.on = "1";
-  if (!hasGiscus) { box.innerHTML = `<p class="cmt-soon">Comments are coming soon.</p>`; return; }
-  const dark = document.documentElement.dataset.theme === "dark" ||
-    (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-  // giscus fills the first ".giscus" element it finds, so only this box may have that class.
-  document.querySelectorAll(".giscus").forEach(el => el.classList.remove("giscus"));
-  const slot = document.createElement("div"); slot.className = "giscus";
-  box.appendChild(slot);
-  const s = document.createElement("script");
-  s.src = "https://giscus.app/client.js"; s.async = true; s.crossOrigin = "anonymous";
-  Object.entries({repo:G.repo, "repo-id":G.repoId, category:G.category, "category-id":G.categoryId,
-    mapping:"specific", term:box.dataset.term, strict:"1", "reactions-enabled":"1", "emit-metadata":"0",
-    "input-position":"top", theme: dark ? "dark" : "light", lang:"en", loading:"lazy"})
-    .forEach(([k, v]) => s.setAttribute("data-" + k, v));
-  box.appendChild(s);
+  if (!hasDb) { box.innerHTML = `<p class="cmt-soon">Comments are coming soon.</p>`; return; }
+  const term = box.dataset.term;
+  box.innerHTML = `<form class="fr-form cmt-form" novalidate>
+      <label>Your name<input type="text" name="name" maxlength="40" required autocomplete="nickname"></label>
+      <label>Comment<textarea name="body" maxlength="2000" required placeholder="What do you think?"></textarea></label>
+      <label class="fr-hp" aria-hidden="true">Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="row"><button type="submit">Comment</button><p class="fr-msg" role="status"></p></div>
+    </form>
+    <ul class="cmt-list"><li class="cmt-soon">Loading comments...</li></ul>`;
+  const f = box.querySelector("form"), list = box.querySelector(".cmt-list"), msg = box.querySelector(".fr-msg");
+  const say = t => msg.textContent = t;
+  try { f.name.value = localStorage.getItem("wt-name") || ""; } catch(e) {}
+  const load = async () => {
+    try {
+      const r = await api("/rest/v1/comments?select=id,created_at,name,body&term=eq." + encodeURIComponent(term) + "&order=created_at.asc&limit=500");
+      if (!r.ok) throw new Error(r.status);
+      const cs = await r.json();
+      list.innerHTML = cs.length ? cs.map(c => `<li><div><span class="who">${esc(c.name)}</span> <span class="when">${new Date(c.created_at).toLocaleDateString(undefined, {day:"numeric", month:"short", year:"numeric"})}</span></div><p>${esc(c.body)}</p></li>`).join("")
+        : `<li class="cmt-soon">No comments yet. Be the first!</li>`;
+    } catch (e) {
+      list.innerHTML = `<li class="cmt-soon">${e.message === "404" ? "Comments are almost ready. Check back soon." : "Couldn't load comments. Check your connection and reload."}</li>`;
+    }
+  };
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (f.website.value) return;                          // bot trap
+    const name = f.name.value.trim(), body = f.body.value.trim();
+    if (!name) { say("Add your name first."); f.name.focus(); return; }
+    if (!body) { say("Write something first."); f.body.focus(); return; }
+    let last = 0; try { last = +localStorage.getItem("wt-last") || 0; } catch(e) {}
+    if (Date.now() - last < 15000) { say("Give it a few seconds before posting again."); return; }
+    const btn = f.querySelector("button[type=submit]"); btn.disabled = true; say("Posting...");
+    try {
+      const r = await api("/rest/v1/comments", {method:"POST", headers:{"Content-Type":"application/json", Prefer:"return=minimal"},
+        body: JSON.stringify({term, name, body})});
+      if (!r.ok) throw new Error(r.status);
+      try { localStorage.setItem("wt-name", name); localStorage.setItem("wt-last", String(Date.now())); } catch(e) {}
+      f.body.value = ""; say("Posted. Thank you!"); load();
+    } catch (err) { say("Something went wrong. Try again in a bit."); }
+    finally { btn.disabled = false; }
+  });
+  load();
 }
 
 // A Comments button on every chapter card (the cards get redrawn when searching, so watch for that).
