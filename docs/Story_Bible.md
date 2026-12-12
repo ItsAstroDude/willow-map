@@ -2,7 +2,7 @@ Beneath the Willow Tree: Story Bible
 
 *Built from me eating some jerky and seeing this masterpiece of a drawing of focalor*
 
-Current state of the story as of December 11, 2026. This is the one canon doc (the old Project Brief got merged in here).
+Current state of the story as of December 12, 2026. This is the one canon doc (the old Project Brief got merged in here).
 
 Legend: **Locked** = I decided it. **Proposed** = floated, not confirmed. **Open** = still to solve.
 
@@ -119,6 +119,8 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 - It can't touch written records though. Paper stays.
 
+- **Locked (Dec 12):** The tree doesn't survive the blast. Its saplings outside do, and they each become their own soul carrier.
+
 ## The sphere
 
 - The tree has a protection sphere around it. It's also the reason humans can't get to space.
@@ -207,13 +209,13 @@ A tool close to a tesseract.
 
 - **Locked (Dec 10):** Atlas got killed by the mutations the loops did to his body.
 
-- **Proposed:** Willow used the loops too.
+- **Locked (Dec 12):** Willow used the loops too. They got to her mentally, not her body. At first she tried saving her family, then she used them to find a way to win.
 
 - **Proposed:** Olivia could use them too.
 
 - **Open:** Who uses Thaumis later in the story ("they will use Thaumis"): Olivia and Jake, or someone else? (Jake has no builder blood, so it won't work for him alone.)
 
-- **Open:** Does Willow's immortality stop the mutations? (Mutations aren't sickness, so maybe not.) And do they carry over into Olivia's body, since it was born new?
+- **Open:** Do the mutations carry over into Olivia's body, since it was born new? (Willow's own body held up, the loops got to her mentally.)
 
 - **Locked:** The Order made it. It was one of their authoring tools from back when they rewrote worlds in cycles, to look at a world's drafts before rewriting it. Authors need to see drafts, that's why something like it can exist. How it works we don't explain.
 
@@ -403,6 +405,8 @@ We need deaths, it wouldn't really impact it otherwise. All of these:
 
 - **Locked:** Every nightmare gets its own chapter. No skipping, this story will not be short. **Proposed:** they're named "Nightmare I, II, III..."
 
+- **Locked (Dec 12):** The archiver's little girl dies when Olivia is 7. Simon says his "go and check it" line when she's about 11, so it's still fresh when she becomes maiden. **Proposed:** Nightmare II around 7, Nightmare III after the girl dies, Simon gets sick around 13.
+
 - The full chapter skeleton (what's Locked, Proposed and Open in every chapter, plus the gaps we still fill together) is on the Map page, in the Chapters tab.
 
 - Willow's past leaks into Olivia as nightmares from the divine piece. She thinks she's going crazy, and the readers slowly figure out they're memories.
@@ -475,9 +479,9 @@ Fill these in as we go. ? means not decided yet.
 
 ## Side cast
 
-- **Simon (the old man).** Found Olivia as a baby in the ash and raised her. Tells her the fairytale. He had a lot of kids and nephews who got decimated in the war. Four beds still made up. His line (draft): when something sounds nice and makes you feel safe, that's exactly when you go and check it. Even if it's me. Dies when she's 14.
+- **Simon (the old man).** Found Olivia as a baby in the ash and raised her. Tells her the fairytale. He had a lot of kids and nephews who got decimated in the war. Four beds still made up. His line (draft): when something sounds nice and makes you feel safe, that's exactly when you go and check it. Even if it's me. He says it when she's about 11 (Locked Dec 12). Dies when she's 14.
 
-- **Mimi (the shy girl).** Real name Marianne. Mimi is the nickname her brother gave her. Daughter of a protector (her dad, see below). She said something to her brother (dead) that made her think she killed him, but in reality it was his plain stupidity and type shit. That turned into extreme shyness, she won't let anyone hear her voice. And to make it more ironic, she has one of the most beautiful voices anyone ever heard. She sides with the maiden against the "government" when they want to cut the maiden off from the tree. That's when she speaks. She first appears when Olivia is 17 (Locked Dec 9). She gets better, and then she's killed by paranoid people and people who thought she was against them. ? What exactly she said to her brother, and when she's killed.
+- **Mimi (the shy girl).** Real name Marianne. Mimi is the nickname her brother gave her. Daughter of a protector (her dad, see below). She said something to her brother (dead) that made her think she killed him, but in reality it was his plain stupidity and type shit. That turned into extreme shyness, she won't let anyone hear her voice. And to make it more ironic, she has one of the most beautiful voices anyone ever heard. She sides with the maiden against the "government" when they want to cut the maiden off from the tree. That's when she speaks. She first appears when Olivia is 17 (Locked Dec 9). She gets better, and then she's killed by paranoid people and people who thought she was against them. She dies close to when Olivia is 20, when Olivia's mature enough to understand how bad it is (Locked Dec 12). ? What exactly she said to her brother.
 
 - **Carlos (the general).** Kind of a higher outer official (**Locked Dec 10**): he deals with the outside (the edge, the trade, the hunters) but lives inside, which is why he has to go outside to get caught. Started the war. Betrays the hunters. The spirit's first host, so he had the host's half of the symbol before Jake. Shot by 6 year old Jake.
 
@@ -487,7 +491,7 @@ Fill these in as we go. ? means not decided yet.
 
 - **Jake's companion.** One of the hunters who took Jake in when he was lil. Keeps him human, but is also the one who let a 6 year old shoot someone. Losing them, or leaving them behind, could be what sends Jake into the dome. Name: ?
 
-- **The relic keeper (the archiver).** Old archivist who secretly keeps builder relics and written records the protectors didn't burn. Helps Olivia make sense of her nightmares and her palm. Good friend of Simon's. He has a little girl who's Olivia's good friend and dies sometime between when Olivia is 6 and when she's 14. ? Her name, and how the archiver reacts when Olivia first tells him about the nightmares.
+- **The relic keeper (the archiver).** Old archivist who secretly keeps builder relics and written records the protectors didn't burn. Helps Olivia make sense of her nightmares and her palm. Good friend of Simon's. He has a little girl who's Olivia's good friend and dies when Olivia is 7 (Locked Dec 12). ? Her name, and how the archiver reacts when Olivia first tells him about the nightmares.
 
 - **Willow's lover and friends.** The people Willow loved centuries ago. Left to die by the Order. Shown in Olivia's nightmares. Jane and Rosie are two of the friends. The lover: ?
 
@@ -553,8 +557,6 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 
 - How is Olivia and Jake meeting different from the reunion at the tree?
 
-- Does the tree survive the blast?
-
 - Willow's face: Olivia grows up to look like the woman people worshipped for centuries. Why does nobody notice? **Locked (Dec 11):** by tradition the maiden is never shown with a face. Statues and pictures are veiled or faceless, so every maiden can be "Willow", and nobody alive has seen the real face. **Proposed:** one true likeness survives, hidden in the Mountains of the Moons. **Proposed:** the Order doesn't notice cuz it reads belief, not faces.
 
 - Side cast still to build, and names for everyone still unnamed.
@@ -563,7 +565,7 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 
 - What else does Willow reveal in the speech, besides the lie being sincere?
 
-- Thaumis loops: what are the side effects and mutations actually like? Do they hit Willow even tho she's immortal? Do they carry into Olivia? And who uses Thaumis later on?
+- Thaumis loops: what are the side effects and mutations actually like? Do they carry into Olivia? (Willow: mentally yes, Locked Dec 12.) And who uses Thaumis later on?
 
 # 17. Leftovers from the old Brief
 
