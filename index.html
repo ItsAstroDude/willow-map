@@ -189,6 +189,13 @@ main{max-width:1240px;margin:0 auto;padding:16px var(--gut) 40px}
 .upd>li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .upd time{font:600 13px var(--body);color:var(--muted)}
 .upd ul{margin:6px 0 0;padding-left:18px}
+.updp p{margin:8px 0 0}
+.flow p{margin:0 0 8px;font-size:14.5px}
+.flow p:last-child{margin-bottom:0}
+.tagged .st{margin-right:4px;vertical-align:1px}
+.conns .rel{color:var(--fg)}
+.conns .rel b,.links .nm b{font-weight:600}
+.links .nm{font-weight:400}
 .upd li li{margin-bottom:4px}
 /* willow-down */
 #down{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -310,260 +317,266 @@ const GROUPS = {
 };
 
 const N = [
- // characters
- {id:"willow",g:"character",l:"Willow",d:["A human made \"divine\" by the Order hundreds of years ago. Practical immortality: no sickness, but she can be killed. Physically stronger too (the Order's gift, so Olivia doesn't have it).","Her faith was never in the Order, only in the deal: serve them and the people she loves stay safe. The Order left her lover and friends to die, and that broke the deal. Jane and Rosie were two of those friends.","Spent centuries deceiving humanity for the Order, turned against it, couldn't stop it head-on, so she split herself in three.","She is a builder by blood and doesn't know it. The Order knows her bloodline, but can't see what it lets her do."]},
- {id:"nyx",g:"character",l:"Nyx (Willow's mom)",d:["Died giving birth to Willow and Sylvia.","Powerless, just a normal person."]},
- {id:"connor",g:"character",l:"Connor (Willow's dad)",d:["Raised the twins alone. Knew about the builder blood but never told his kids.","Thaumis came to Willow through him; he never said what it was.","Murdered by the Order, together with Sylvia."]},
- {id:"sylvia",g:"character",l:"Sylvia (Willow's twin)",d:["Willow's twin sister. Murdered by the Order together with Connor.","Belphegor saved Willow, and only Willow. The Order thinks Willow doesn't know they killed her family, and can't tell her wrath apart from anger at the killers.","Proposed: a last talk between Willow and her mom, dad and sister before the blast."]},
- {id:"body",g:"character",l:"Olivia (the body)",d:["Willow's human piece. Found as a baby in the ash after the war and raised by the old man. Readers think she's Willow.","Hears the tree like people talking in another room. Becomes the maiden of the tree. Every maiden is named Willow by tradition, so her rarely used second name is Willow.","The only one who calls Belphegor \"he\"; everyone else calls the Order \"it\".","Willow's past leaks into her as nightmares from the divine piece. She thinks she's going crazy.","Has the left half of the builders' symbol on her palm. She holds the where (the seal); as maiden she protects the thing she needs to destroy.","Never knowingly plots: she just checks, because she thinks she's going crazy. The Order reads a scared girl. Her one real choice is trusting Jake at the seal.","Proposed: she could use Thaumis's time loops too."]},
- {id:"hunter",g:"character",l:"Jake (the hunter)",d:["A wasteland hunter, taken in as a little kid by hunters who raised him. At about 6 he shot the general, so the spirit jumped into him and has lived in him ever since. About 26 at the end.","Sneaks into the dome, hates the tree and the maiden. He's partly right, he just blames the wrong people. Never brainwashed, so he sees the cage clearly.","Right half of the symbol on his palm (thinks it's a scar; keeps his hands wrapped). Willow's soul, helped by Belphegor, protects him at the end. He survives and has a family."]},
- {id:"general",g:"character",l:"Carlos (the general)",d:["Kind of a higher outer official: he deals with the outside (the edge, the trade, the hunters) but lives inside. Started the war with the officials and the hunters, then betrayed the hunters.","Went outside and was caught by the hunters; six-year-old Jake fired the killing shot. Told only through what the spirit saw and felt.","The spirit's first host; it lived through every horror he did.","He had the host's half of the symbol before Jake. It moves with the spirit."]},
- {id:"oldman",g:"character",l:"Simon (the old man)",d:["Lost his sons and nephews in the war (four beds still made up). Found the baby in the ash and raised her.","Tells her the fairytale. Told her: when something sounds nice and makes you feel safe, that's when you go and check it, even if it's me.","Dies when she's 14."]},
- {id:"shygirl",g:"character",l:"Mimi (the shy girl)",d:["Real name Marianne; Mimi is the nickname her brother gave her. Daughter of a protector. Thinks her words killed her brother (it was really his own stupidity), so she went silent. Has one of the most beautiful voices anyone has heard.","Speaks for the first time when the protectors plan to cut the maiden off from the tree, siding with the maiden against her father's side.","Gets better over the story, then is killed by paranoid people who think she's against them. The death readers feel most."]},
- {id:"descendant",g:"character",l:"Hunter's descendant",d:["The child in the epilogue, the hunter's great-great-great-grandson.","Earlier, in a throwaway moment, a soul at the tree says his name. Nobody gets it."]},
- {id:"officials",g:"character",l:"Inner officials",d:["The government is called Palantir, after the real company, on purpose. They are evil in real life, so they should be evil in the story.","The protectors hold the power and change every so many years. Looks like a democracy, isn't. They're called protectors because the Order protects them; people don't know that.","They confiscate and burn written records, which memory editing can't touch.","High officials who, after millennia of paranoia, plot to get out of the sphere with help from outside.","They think the sphere hides a free world. They plan to cut the maiden off from the tree, thinking she and the tree are the heart of the cage. Their last plot during the chaos backfires."]},
- {id:"smuggler",g:"character",l:"Miriam (the smuggler)",d:["Moves between inside and outside; the channel between officials and hunters. Gets Jake into the dome. POV."]},
- {id:"companion",g:"character",l:"Jake's companion",d:["One of the hunters who took Jake in as a little kid and raised him (not blood family). Keeps him human. Losing or leaving them could send Jake into the dome."]},
- {id:"keeper",g:"character",l:"The archiver (relic keeper)",d:["Old archivist, a good friend of Simon's, who secretly collects smuggled builder relics. Helps Olivia read her nightmares and her palm. She first tells him about the nightmares when she's 6. He has a little girl, Olivia's friend, who dies before Olivia turns 14. Written records survive memory editing, so the protectors burn them; the keeper hides what's left. That's how the fairytale survived."]},
- {id:"father",g:"character",l:"Talos (Mimi's father)",d:["A protector who leads the plan to cut the maiden off from the tree. He doesn't know the Order wants her; the Order lets his plot happen because disorder feeds it. POV: the politics inside, and the paranoia that kills his own daughter."]},
- {id:"eldest",g:"force",l:"Azazel (the Eldest)",d:["Pride. Council member. Speaks for the council. Oldest and proudest; being chained under a tree is the greatest insult of their existence."]},
- {id:"watcher",g:"force",l:"Leviathan (the Watcher)",d:["Envy (of human freedom). Council member. Reads belief and watches the maiden. The presence Olivia feels most in her mind. Patient, quiet, the scariest."]},
- {id:"harvester",g:"force",l:"Beelzebub (the Harvester)",d:["Gluttony. Council member. Runs the feeding: souls, belief, the settling of the war dead. Cold, practical, the most openly cruel."]},
- {id:"gardener",g:"force",l:"Naamah (the Gardener)",d:["Lust and lushness; the name means \"pleasant.\" Council member. Keeps the inside in endless spring with stolen life force. Vain; loves the sphere like a pretty cage."]},
- {id:"doubter",g:"force",l:"Belphegor (the Doubter)",d:["Acedia, weariness of the soul. Council member. The youngest, or the one who remembers the stars best. Curious about humans. The one Olivia almost reaches. Called \"it\" like the rest of the Order; only Olivia calls him \"he\".","Willow was the first to help it with its plans; others only used it for personal gain. Olivia is the first to listen since Willow. Talks with her about the stars, senses something odd about her and keeps quiet. At the end it understands and stays silent instead of warning the others, and dies with them by choice.","It lends its power to Willow's soul to shield Jake, since Olivia has no powers. Jake's descendants reaching space is its longing for the stars coming true.","Long ago it saved Willow, and only Willow, when the Order killed her family. It never talked to her, and the other four don't know it went against them."]},
- // pieces
- {id:"divine",g:"piece",l:"Divine piece",d:["The part of Willow merged into the tree. Doesn't know why she split.","Gets her memories back when the body and spirit reunite at the tree."]},
- {id:"spirit",g:"piece",l:"The spirit",d:["Possesses hosts without them knowing. Jumps to whoever killed its host.","General first, then the hunter. Safest outside the sphere, out of the Order's reach.","Part of the hunter's anger may be Willow's old doubt leaking through. Protecting him is its last act."]},
- // forces
- {id:"order",g:"force",l:"The Order",d:["A council of five tall folk, each with their own face, chained beneath the tree with their hands bound into the roots. Speaks to the maiden as a presence in her mind. Only the maiden and the protectors know it exists.","Knows Willow is from the builders' bloodline and picked her for it, but can't see what that bloodline lets her do.","Outsiders. Authors who rewrote the world in cycles, then prisoners of their own law, then harvesters of belief and souls.","Reads belief but can't be lied to directly, and can't see what nobody believes.","Its power runs on belief: practically a god inside the sphere, where millions believe, and powerless outside, where nobody does.","The cataclysm is their jailbreak: rewriting the laws would erase the law that anchors them."]},
- {id:"builders",g:"force",l:"The builders",d:["An ancient human civilization that tricked the Order into being permanently anchored.","Built the sphere to fence the Order in; it's part of their lock. Brainwashed humanity by going into the tree's shared memory through the spiritlines and deleting the memory of the free outside, leaving only an instinctive fear of the edge.","Their ruins and relics lie out in the wasteland. The name stays: the builders.","Proposed: Thaumis's time loops are how they worked out how to lock the Order to the tree."]},
- {id:"hunters",g:"force",l:"Hunters & dwellers",d:["Descendants of the people shut outside when the sphere went up.","People of the wasteland. Live off dead taproots, old amber and water, builder relics, and a black market with the officials."]},
- // places & things
- {id:"tree",g:"place",l:"The tree",d:["Planet-wide willow; the city sits around it. A soul graveyard the Order uses as power.","The Order is anchored to it. The full builders' symbol sits on its trunk.","The souls in it can see outside of time and hint at the in-between."]},
- {id:"sphere",g:"place",l:"The sphere",d:["Built by the builders around the tree to fence the Order in. It can only feed on what's inside, slowly, which bought the builders time. They never finished a solution; Willow ends up being it.","The Order turned the cage into a farm. About France + Spain + Portugal in size, on a big planet.","Holds the souls in too. Top: nothing gets through (no space), except light. Edge: crossable but taboo, policed, with curse stories.","Part of the builders' lock: it takes 50,000+ people leaving or dying to even start destabilizing it.","Kept the inside in permanent spring with stolen life force.","Shows a fake sky: the last real night on repeat. It moves like a live sky but it's always the same night. Its moons match the real ones, so the moon phases never change inside, and nobody finds that strange.","No sun in the fake sky. Real light passes through the veil, but you never see where it comes from."]},
- {id:"mountains",g:"place",l:"The Mountains of the Moons",d:["Inside the sphere, far from the city.","Sacred, but not forbidden. Anyone can visit; the offerings are what make it sacred.","Before the sphere, when there was no veil and no fake sky, they were used for astrology.","Today: offerings, sightseeing and tourism, and (ironically) stargazing at the fake sky.","The planet has more than one moon. This isn't Earth. It never was."]},
- {id:"wasteland",g:"place",l:"The wasteland",d:["Everything outside the sphere. Was normal until the Order drained its life force to survive, before the sphere went up.","Souls of people who die out here dissolve and crystallize into the amber in the dead roots. The hunters survive on their own dead.","Healed at the end by the catkins."]},
- {id:"symbol",g:"place",l:"Builders' symbol",d:["\"Bound Sphere\": circle, ground line, willow above, roots below, two bands tied across the trunk.","Full on the tree (always there, the builders' seal). Half on the body's palm, half on the host's.","The reunion is both of them pressing their palms to it together."]},
- {id:"thaumis",g:"place",l:"Thaumis (the puzzle box)",d:["A tool close to a tesseract. Shows branches of this world only; never the future, never what to do.","It can do time stuff too (the 4th dimension is time): time loops. A loop never shows the future, it just gives you more time. Whoever loops ages inside it; the world doesn't.","Looping has side effects and mutations, because human bodies aren't made to keep looping. What the effects are is undecided.","Proposed: the builders used the loops to work out the lock; Willow used them too; Olivia could too.","Made by the Order as an authoring tool to look at a world's drafts. The builders stole it and made it work with their blood too, but couldn't remove the Order's access. The Order thinks it was destroyed and forgot it ever existed.","Came to Willow through Connor. Watching other Willows fail, she found the missing one: a Willow who fooled herself. That's where the plan came from.","Atlas was the builder who used the loops. That's how the builders worked out how to lock the Order to the tree. The mutations the loops did to his body killed him.","At the very edge of a fold there's sometimes something else, and the box won't turn that way.","Proposed: it ends up with the relic keeper, and moves slightly when Olivia touches it."]},
- {id:"catkins",g:"place",l:"Catkins",d:["Freed souls that become guiding angels, like Genshin's seelies. Old name: \"seeds of life.\"","The souls are used up, not drained: they can't answer to who they were anymore, but they still inspire life. A catkin can carry the power to bring life, called essence (replaces \"world book\").","Bring the wasteland back to life. They aren't the people coming back: someone sees one drift past and can't tell whose it is."]},
- {id:"fairytale",g:"place",l:"The fairytale",d:["Tall folk tied to the roots by the clever folk; stay in the willow's shade; willow-down like warm snow; \"and so we are safe.\"","A distorted memory of the builders. The willow-down remembers something that hasn't happened yet.","Told to the body in Chapter 1 and again, centuries later, in the epilogue."]},
- // themes
- {id:"t_self",g:"theme",l:"Self-deception",d:["To devise the plan she had to deceive herself. Only a sincere lie gets past the Order."]},
- {id:"t_belief",g:"theme",l:"Belief",d:["What the Order eats and how it sees. The faithful who won't leave the tree die because of it."]},
- {id:"t_inbetween",g:"theme",l:"The in-between",d:["The seam linking all your stories. Felt, never explained. The souls hint at it."]},
- // events (timeline order)
- {id:"e1",g:"event",t:0,l:"Builders anchor the Order",d:["The builders trick the Order into a permanent anchor. The rewrite cycles stop. The Order starts draining the planet; the builders put the sphere up to fence it in, and the Order turns the inside into its farm."]},
- {id:"e2",g:"event",t:1,l:"Brainwashing → paranoia",d:["The builders make people stay without knowing why. Over millennia it turns into paranoia, and the Order feeds it."]},
- {id:"e3",g:"event",t:2,l:"Willow chosen",d:["Hundreds of years ago. Practical immortality. She deceives humanity for centuries."]},
- {id:"e4",g:"event",t:3,l:"The war",d:["Officials plot with hunters to get out. The general betrays the hunters.","The Order wants the war for the deaths: 50,000+ dead or gone weakens the lock."]},
- {id:"e5",g:"event",t:4,l:"The split",d:["Willow \"dies\" in the war and splits unnoticed among the flood of souls. The Order thinks she's dead and rushes."]},
- {id:"e6",g:"event",t:5,l:"General killed",d:["The hunters catch him outside and let six-year-old Jake shoot him, to show the kid hunter life. The spirit jumps into Jake."]},
- {id:"e7",g:"event",t:6,l:"Baby found in ash",d:["The old man finds the body at the edge of a burned field."]},
- {id:"e8",g:"event",t:7,l:"Chapter 1",d:["The fairytale night: Simon tells Olivia (about six) the tale; she says \"it's not real.\" Being rewritten; the first draft (beetle in the jar, etc.) isn't canon."]},
- {id:"e9",g:"event",t:8,l:"Old man dies",d:["When she is 14."]},
- {id:"e10",g:"event",t:9,l:"Made maiden",d:["At 14, right after the old man dies. The souls talk to her, so the Order quietly picks her as its next shepherd and waits for her to come of age."]},
- {id:"e11",g:"event",t:10,l:"Hunter sneaks in",d:["Pulled toward the city as the tree grows unstable."]},
- {id:"e12",g:"event",t:11,l:"Reunion at the tree",d:["Both palms on the seal. The divine piece remembers. Sacrifice and trap close at once."]},
- {id:"e13",g:"event",t:12,l:"Sphere shrinks",d:["Both palms on the seal give Willow the builders' full control of the sphere. She rewrites it from \"keep the Order in\" to \"contain the blast\" and squeezes it around the tree and the Order.","Squeezed that small it can't hold the souls, so they burst free as catkins; the land inside goes from spring to autumn. She holds it shut so the Order can't abort."]},
- {id:"e14",g:"event",t:13,l:"The blast",d:["The Order fuels it with stolen life force plus its own power. Black hole inside, sphere burns, the Order dies. People die: the faithful, hunters, officials, innocents."]},
- {id:"e15",g:"event",t:14,l:"Epilogue",d:["Centuries later the tale is told to the hunter's descendant, with real catkins drifting past."]},
- // problems
- {id:"p20",g:"place",l:"The 20-year clock",d:["Why the climax waits until the body is about 20. Three things stack up:","• The war's flood of souls takes about 20 years to settle into usable power.","• Willow's divine piece clogs the tree from inside without knowing it, slowing the surge further. The Order blames the war souls.","• The Order's law needs a new human shepherd, an adult. When the girl is made maiden at 14 and the souls talk to her, the Order picks her and waits for her to come of age.","The Order has no idea who she is. It's waiting for Willow's own body without knowing it, and the clocks line up at 20."]},
- {id:"p_meet",g:"problem",top:true,l:"The love story",d:["Pinned. The body and the hunter fall for each other. Since both are pieces of Willow, it's practically self love. When it starts is undecided.","Age gap mostly solved: he was about 6 when he killed the general, so about 26 when she is 20."]},
- {id:"p_fate",g:"problem",l:"Olivia after the blast",d:["Locked: her memories of Jake go into Jake, and everything else she loses becomes catkins.","Jake can't hold them all. They fade from him, so he has to choose which ones to keep. The ones he can't keep leak out of him as catkins.","Some land where Olivia lives. She grows them without knowing what they are, so she ends up tending her own past. A loop: what Jake loses goes back to her.","How the tree does this is never explained. No \"if she remembers, she dies\" rule.","Why she's spared: Jake pays part of the price. Carrying her memories and slowly losing them is his cost.","Before uniting, Willow tells the body that she's her gift. Willow only ever needed her to open the sigil, but she's still a piece of Willow, so the blast would take her by default. Willow chooses to let her go, and Jake's burden covers the cost.","Still open: whether Jake stays quiet or tries to win her back as a stranger, and when the romance starts."]},
- {id:"p_loops",g:"problem",l:"Thaumis loop side effects",d:["Looping has side effects and mutations, but what they look like is undecided.","Does Willow's immortality stop them? (Mutations aren't sickness.) Do they carry into Olivia's body, which was born new? And who uses Thaumis later on?"]},
- {id:"p_face",g:"problem",l:"Willow's face",d:["Olivia is Willow's body, so by 20 she'd look like the woman who was the public divine for centuries.","Why doesn't anyone notice: the people, the protectors, or Leviathan, who watches the maiden every day? Burned records don't cover statues or the Order's own eyes.","Locked: by tradition the maiden is never shown with a face. Statues and pictures are veiled or faceless, so every maiden can be \"Willow\", and nobody alive has seen the real face."]},
- {id:"p_speech",g:"problem",l:"What else the speech reveals",d:["Besides the lie being sincere, what else does Willow reveal to the Order before they die?"]},
- {id:"p_builders",g:"problem",l:"What happened to the builders?",d:["What became of the builders themselves after they anchored the Order?"]},
- {id:"p_power",g:"problem",l:"The Order's own power in the blast",d:["What exactly is the Order's own power that goes into the blast, on top of the stolen life force?"]},
- {id:"p_sick",g:"problem",l:"Does Olivia never get sick?",d:["Does Olivia have Willow's practical immortality?"]},
- {id:"p_firstmeet",g:"problem",l:"First meeting vs reunion",d:["How is Olivia and Jake's first meeting different from the reunion at the tree?"]},
- {id:"p_treesurvive",g:"problem",l:"Does the tree survive?",d:["Is the tree destroyed in the blast, or does it survive?"]},
- {id:"p_cast",g:"problem",l:"Side cast to build",d:["Miriam (the smuggler), the archiver, Jake's companion (details), and Mimi's open details: what she said to her brother, when she's killed."]},
- {id:"p_unnamed",g:"problem",l:"Unnamed characters",d:["Mimi's brother, Willow's lover, the hunter's descendant, Jake's companion, the archiver's daughter."]},
- {id:"p_names",g:"problem",l:"Names",d:["A replacement for \"cataclysm.\" The builders stay \"the builders,\" and \"divine\" stays too (locked)."]},
+ {"id":"willow","g":"character","l":"Willow","d":["Willow is a human the Order made \"divine\" hundreds of years ago. It gave her practical immortality, so sickness can't kill her but she can still be killed, and it made her stronger than a normal person. Both were the Order's gifts, which is why Olivia doesn't have them.","For centuries she deceived humanity for the Order. Her faith was never in the Order itself, only in the deal: serve them, and the people she loves stay safe. Then the Order left her lover and her friends to die (Jane and Rosie were two of them), and that broke the deal.","She turned against it, but she couldn't stop it head on. So she split herself in three, and the whole story is those three pieces finding their way back.","What nobody knows, not even her, is that she's a builder by blood. The Order knows her bloodline, but it can't see what that blood lets her do."]},
+ {"id":"nyx","g":"character","l":"Nyx (Willow's mom)","d":["Nyx is Willow's mom. She was just a normal person with no powers, and she died giving birth to Willow and her twin, Sylvia."]},
+ {"id":"connor","g":"character","l":"Connor (Willow's dad)","d":["Connor is Willow's dad. After Nyx died he raised the twins alone. He knew about the builder blood but never told his kids, and he passed Thaumis down to Willow without ever saying what it was.","The Order murdered him, together with Sylvia."]},
+ {"id":"sylvia","g":"character","l":"Sylvia (Willow's twin)","d":["Sylvia is Willow's twin sister. The Order murdered her together with their dad, Connor.","Belphegor saved Willow, and only Willow. The Order thinks Willow doesn't know it killed her family, so it can't tell her wrath apart from plain anger at the killers."]},
+ {"id":"body","g":"character","l":"Olivia (the body)","d":["Olivia is Willow's body, her human piece. Simon found her as a baby in the ash after the war and raised her. Readers think she's Willow, and that's the point.","She hears the tree like people talking in another room, and she becomes its maiden. Every maiden is named Willow by tradition, so Willow is her barely used second name.","Willow's past leaks into her as nightmares from the divine piece. She thinks she's going crazy, so she starts checking things. She never knowingly plots, which is exactly why the Order only ever reads a scared girl.","The left half of the builders' symbol is on her palm, so she holds the where: the seal. As maiden she protects the very thing she has to destroy. Her one real choice in the whole plan is trusting Jake at that seal.","She's the only one who calls Belphegor \"he\". Everyone else calls the Order \"it\"."]},
+ {"id":"hunter","g":"character","l":"Jake (the hunter)","d":["Jake is a wasteland hunter. Hunters took him in as a little kid and raised him. At about 6 he shot the general, so the spirit jumped into him and has lived in him ever since. He's about 26 at the end.","He sneaks into the dome hating the tree and the maiden. He's partly right, he just blames the wrong people. He was never brainwashed, so he sees the cage clearly.","The right half of the symbol is on his palm. He thinks it's a scar and keeps his hands wrapped. At the end Willow's soul, helped by Belphegor, protects him, so he survives and has a family."]},
+ {"id":"general","g":"character","l":"Carlos (the general)","d":["Carlos is kind of a higher outer official: he deals with the outside (the edge, the trade, the hunters) but lives inside. He started the war with the officials and the hunters, then betrayed the hunters.","He was the spirit's first host, so it lived through every horror he did. That's also why he had the host's half of the symbol before Jake. It moves with the spirit.","When he went outside, the hunters caught him and six-year-old Jake fired the killing shot. We only tell it through what the spirit saw and felt."]},
+ {"id":"oldman","g":"character","l":"Simon (the old man)","d":["Simon lost his sons and nephews in the war, and four beds are still made up for them. He found the baby in the ash and raised her.","He's the one who tells her the fairytale. He also tells her the line that drives her whole life: when something sounds nice and makes you feel safe, that's when you go and check it, even if it's me.","He dies when she's 14."]},
+ {"id":"shygirl","g":"character","l":"Mimi (the shy girl)","d":["Mimi's real name is Marianne. Mimi is the nickname her brother gave her. She's the daughter of a protector and has one of the most beautiful voices anyone has heard, but she went silent because she thinks her words killed her brother. Really it was his own stupidity.","The first time she speaks is when the protectors plan to cut the maiden off from the tree. She takes the maiden's side, against her own father's.","She gets better over the story, and then paranoid people who think she's against them kill her. It's the death readers will feel most."]},
+ {"id":"descendant","g":"character","l":"Hunter's descendant","d":["The kid in the epilogue is Jake's great-great-great-grandson.","Much earlier, in a throwaway moment, a soul at the tree says his name. Nobody gets it."]},
+ {"id":"officials","g":"character","l":"Inner officials","d":["The protectors run things inside, and the government is called Palantir, after the real company, on purpose. They're evil in real life, so they're evil in the story.","They change every so many years, so it looks like a democracy. It isn't. They're called protectors because the Order protects them, and people don't know that.","They confiscate and burn written records, because paper is the one thing memory editing can't touch.","After millennia of paranoia, some high officials plot to get out of the sphere with help from outside. They think it hides a free world. They plan to cut the maiden off from the tree, thinking she and the tree are the heart of the cage, and their last plot during the chaos backfires."]},
+ {"id":"smuggler","g":"character","l":"Miriam (the smuggler)","d":["Miriam moves between inside and outside, and she's the channel between the officials and the hunters. She's the one who gets Jake into the dome, and she gets her own point-of-view chapters."]},
+ {"id":"companion","g":"character","l":"Jake's companion","d":["One of the hunters who took Jake in as a little kid and raised him. Not blood family, but the one who keeps him human. Losing or leaving them could be what sends Jake into the dome."]},
+ {"id":"keeper","g":"character","l":"The archiver (relic keeper)","d":["The archiver is an old archivist and a good friend of Simon's, and he secretly collects smuggled builder relics.","Olivia first tells him about her nightmares when she's 6, and he helps her read them and her palm.","He has a little girl who's Olivia's friend. She dies before Olivia turns 14.","Written records survive memory editing, which is why the protectors burn them. He hides what's left, and that's how the fairytale survived."]},
+ {"id":"father","g":"character","l":"Talos (Mimi's father)","d":["Talos is Mimi's dad and a protector. He leads the plan to cut the maiden off from the tree, without knowing the Order wants her. The Order lets his plot happen because disorder feeds it.","His point of view shows the politics inside, and the paranoia that ends up killing his own daughter."]},
+ {"id":"eldest","g":"force","l":"Azazel (the Eldest)","d":["Azazel is pride, and it speaks for the council. It's the oldest and proudest of them, so being chained under a tree is the greatest insult of its existence."]},
+ {"id":"watcher","g":"force","l":"Leviathan (the Watcher)","d":["Leviathan is envy, envy of human freedom. It reads belief and watches the maiden, so it's the presence Olivia feels most in her mind. Patient, quiet, and the scariest of them."]},
+ {"id":"harvester","g":"force","l":"Beelzebub (the Harvester)","d":["Beelzebub is gluttony. It runs the feeding: souls, belief, the war dead settling into power. Cold, practical, and the most openly cruel."]},
+ {"id":"gardener","g":"force","l":"Naamah (the Gardener)","d":["Naamah is lust and lushness, and the name means \"pleasant\". It keeps the inside in endless spring with stolen life force. It's vain and loves the sphere like a pretty cage."]},
+ {"id":"doubter","g":"force","l":"Belphegor (the Doubter)","d":["Belphegor is acedia, being tired in the soul. It's the youngest of the council, or the one who remembers the stars best, and it's curious about humans. It's the one Olivia almost reaches. Like the rest of the Order it's called \"it\", and only Olivia calls him \"he\".","Willow was the first to help it with its plans, when others only used it for personal gain. Olivia is the first to really listen since Willow. They talk about the stars, it senses something odd about her, and it keeps quiet.","Long ago it saved Willow, and only Willow, when the Order killed her family. It never talked to her, and the other four don't know it went against them.","At the end it understands and stays silent instead of warning the others, and it dies with them by choice. Before that it lends its power to Willow's soul to shield Jake, since Olivia has no powers. Jake's descendants reaching space is its longing for the stars coming true."]},
+ {"id":"divine","g":"piece","l":"Divine piece","d":["The divine piece is the part of Willow that merged into the tree. It doesn't know why she split.","When the body and the spirit reunite at the tree, it understands and gets her memories back."]},
+ {"id":"spirit","g":"piece","l":"The spirit","d":["The spirit possesses hosts without them knowing, and it jumps to whoever kills its host.","The general came first, then Jake. Living in Jake keeps it outside the sphere, out of the Order's reach.","Part of Jake's anger may be Willow's old doubt leaking through. Protecting him is its last act."]},
+ {"id":"order","g":"force","l":"The Order","d":["The Order is a council of five tall folk, each with its own face, chained beneath the tree with their hands bound into the roots. It speaks to the maiden as a presence in her mind, and only the maiden and the protectors know it exists.","They came from outside this world. First they were authors who rewrote the world in cycles, then prisoners of their own law, and now harvesters of belief and souls.","Its power runs on belief. Inside the sphere, where millions believe, it's practically a god. Outside, where nobody does, it's powerless. It reads belief but can't be lied to directly, and it can't see what nobody believes.","It knows Willow is from the builders' bloodline and picked her for it, but it can't see what that blood lets her do.","The cataclysm is its jailbreak: rewriting the world's laws would also erase the law that anchors it."]},
+ {"id":"builders","g":"force","l":"The builders","d":["The builders were an ancient human civilization that tricked the Order into being permanently anchored. The name stays: the builders.","They built the sphere to fence the Order in, as part of their lock. Then they went into the tree's shared memory through the spiritlines and deleted the memory of the free outside, leaving only an instinctive fear of the edge.","One of them, Atlas, used Thaumis's time loops, and that's how they worked out how to lock the Order to the tree.","Their ruins and relics still lie out in the wasteland."]},
+ {"id":"hunters","g":"force","l":"Hunters & dwellers","d":["The hunters and dwellers are the descendants of the people shut outside when the sphere went up.","They live off the wasteland: dead taproots with old amber and water, builder relics, and a black market with the officials."]},
+ {"id":"tree","g":"place","l":"The tree","d":["The tree is a planet-wide willow, and the city sits around it. It's really a soul graveyard, and the Order uses the souls as power.","The Order is anchored to it, and the full builders' symbol sits on its trunk.","The souls inside can see outside of time, and they hint at the in-between."]},
+ {"id":"sphere","g":"place","l":"The sphere","d":["The builders built the sphere around the tree to fence the Order in. Now it can only feed on what's inside, and slowly, which bought the builders time. They never finished a solution, and Willow ends up being it.","So the Order turned the cage into a farm, kept in permanent spring with stolen life force. The sphere is about the size of France, Spain and Portugal together, on a big planet, and it holds the souls in too.","Nothing gets through the top except light, so nobody reaches space. The edge can be crossed, but it's taboo, policed, and wrapped in curse stories.","It's part of the builders' lock, and it takes 50,000+ people leaving or dying to even start destabilizing it.","Look up and you see a fake sky: the last real night, on repeat. It moves like a live sky, but it's always the same night. Its moons match the real ones, so their phases never change, and nobody finds that strange.","There's no sun in it. Real light passes through the veil, but you never see where it comes from."]},
+ {"id":"mountains","g":"place","l":"The Mountains of the Moons","d":["Far from the city, still inside the sphere, are the Mountains of the Moons. Back before the sphere, when the sky was real, people used them for astrology.","Now people come to leave offerings, take in the view, and stargaze, without knowing the sky above them is fake. Nothing forbids anyone from going there. The offerings are what make it sacred.","And the name fits, because this planet has more than one moon. This isn't Earth. It never was."]},
+ {"id":"wasteland","g":"place","l":"The wasteland","d":["The wasteland is everything outside the sphere. It was normal land until the Order drained its life force to survive, before the sphere went up.","When someone dies out here there's no tree to pull them in, so their soul dissolves and crystallizes into the amber in the dead roots. The hunters survive on their own dead.","At the end, the catkins heal it."]},
+ {"id":"symbol","g":"place","l":"Builders' symbol","d":["The builders' symbol is called \"Bound Sphere\": a circle, a ground line, a willow above, roots below, and two bands tied across the trunk.","The full one sits on the tree, where it's always been, as the builders' seal. Half is on Olivia's palm and half on the host's.","The reunion is the two of them pressing their palms to it together."]},
+ {"id":"thaumis","g":"place","l":"Thaumis (the puzzle box)","d":["Thaumis is the puzzle box, a tool close to a tesseract. It shows branches of this world only. Never the future, and never what to do.","The Order made it as an authoring tool, to look at a world's drafts. The builders stole it and made it work with their blood too, but couldn't take the Order's access out. The Order thinks it was destroyed and forgot it ever existed.","It can do time stuff too, because the 4th dimension is time. A loop never shows the future, it just gives you more time. Whoever loops ages inside it; the world doesn't.","Looping has side effects and mutations, because human bodies aren't made to keep looping. Atlas, the builder who used the loops to work out the lock, was killed by the mutations they did to his body. What the effects look like is still undecided.","It came to Willow through Connor. Watching other Willows fail, she found the one that was missing: a Willow who fooled herself. That's where the plan came from.","At the very edge of a fold there's sometimes something else, and the box won't turn that way."]},
+ {"id":"catkins","g":"place","l":"Catkins","d":["When the souls go free they become catkins, guiding angels like Genshin's seelies. Their old name was \"seeds of life\".","The souls are used up, not drained. They can't answer to who they were anymore, but they still inspire life, and a catkin can carry the power to bring it, called essence (it replaces \"world book\").","They bring the wasteland back to life. They aren't the people coming back: someone sees one drift past and can't tell whose it is."]},
+ {"id":"fairytale","g":"place","l":"The fairytale","d":["The fairytale has tall folk tied to the roots by the clever folk, staying in the willow's shade, and willow-down like warm snow. It ends on \"and so we are safe.\"","It's a distorted memory of the builders, and the willow-down remembers something that hasn't happened yet.","Simon tells it to Olivia in Chapter 1, and someone tells it again, centuries later, in the epilogue."]},
+ {"id":"t_self","g":"theme","l":"Self-deception","d":["To come up with the plan, Willow had to deceive herself, because only a sincere lie gets past the Order."]},
+ {"id":"t_belief","g":"theme","l":"Belief","d":["Belief is what the Order eats and how it sees. It's also what kills the faithful who won't leave the tree."]},
+ {"id":"t_inbetween","g":"theme","l":"The in-between","d":["The seam linking all your stories. It's felt, never explained, and the souls hint at it."]},
+ {"id":"e1","g":"event","t":0,"l":"Builders anchor the Order","d":["The builders trick the Order into a permanent anchor, and the rewrite cycles stop. The Order starts draining the planet, so the builders put the sphere up to fence it in, and the Order turns the inside into its farm."]},
+ {"id":"e2","g":"event","t":1,"l":"Brainwashing → paranoia","d":["The builders make people stay without knowing why. Over millennia that turns into paranoia, and the Order feeds it."]},
+ {"id":"e3","g":"event","t":2,"l":"Willow chosen","d":["Hundreds of years ago Willow is chosen and given practical immortality. She spends centuries deceiving humanity."]},
+ {"id":"e4","g":"event","t":3,"l":"The war","d":["The officials plot with the hunters to get out, and the general ends up betraying the hunters.","The Order wants the war too, for the deaths, because 50,000+ dead or gone weakens the lock."]},
+ {"id":"e5","g":"event","t":4,"l":"The split","d":["Willow \"dies\" in the war and splits unnoticed among the flood of souls. The Order thinks she's dead and rushes."]},
+ {"id":"e6","g":"event","t":5,"l":"General killed","d":["The hunters catch Carlos outside and let six-year-old Jake shoot him, to show the kid hunter life. The spirit jumps into Jake."]},
+ {"id":"e7","g":"event","t":6,"l":"Baby found in ash","d":["Simon finds the body as a baby at the edge of a burned field."]},
+ {"id":"e8","g":"event","t":7,"l":"Chapter 1","d":["The fairytale night. Simon tells Olivia, about six, the tale, and she says \"it's not real.\" The chapter is being rewritten, so the first draft (the beetle in the jar and all that) isn't canon."]},
+ {"id":"e9","g":"event","t":8,"l":"Old man dies","d":["Simon dies when she's 14."]},
+ {"id":"e10","g":"event","t":9,"l":"Made maiden","d":["Right after Simon dies, at 14, she's made maiden. The souls talk to her, so the Order quietly picks her as its next shepherd and waits for her to come of age."]},
+ {"id":"e11","g":"event","t":10,"l":"Hunter sneaks in","d":["Jake sneaks in, pulled toward the city as the tree grows unstable."]},
+ {"id":"e12","g":"event","t":11,"l":"Reunion at the tree","d":["Both palms go on the seal and the divine piece remembers. The sacrifice and the trap close at the same moment."]},
+ {"id":"e13","g":"event","t":12,"l":"Sphere shrinks","d":["Both palms on the seal give Willow the builders' full control of the sphere. She rewrites its rule from \"keep the Order in\" to \"contain the blast\" and squeezes it around the tree and the Order.","Squeezed that small, it can't hold the souls, so they burst free as catkins and the land inside goes from spring to autumn. She holds it shut so the Order can't abort."]},
+ {"id":"e14","g":"event","t":13,"l":"The blast","d":["The Order fuels the blast with stolen life force plus its own power. A black hole forms inside, the sphere burns, and the Order dies. People die too: the faithful, hunters, officials, innocents."]},
+ {"id":"e15","g":"event","t":14,"l":"Epilogue","d":["Centuries later the tale is told to Jake's descendant, with real catkins drifting past."]},
+ {"id":"p20","g":"place","l":"The 20-year clock","d":["This is why the climax waits until Olivia is about 20. Three things stack up:","• The war's flood of souls takes about 20 years to settle into usable power.","• Willow's divine piece clogs the tree from inside without knowing it, slowing the surge even more. The Order blames the war souls.","• The Order's law needs a new human shepherd, and it has to be an adult. When she's made maiden at 14 and the souls talk to her, the Order picks her and waits for her to grow up.","The Order has no idea who she is. It's waiting for Willow's own body without knowing it, and all three clocks line up at 20."]},
+ {"id":"p_meet","g":"problem","top":true,"l":"The love story","d":["Pinned. Olivia and Jake fall for each other, and since both are pieces of Willow, it's practically self love. When it starts is still undecided.","The age gap is mostly solved: he was about 6 when he killed the general, so he's about 26 when she's 20."]},
+ {"id":"p_fate","g":"problem","l":"Olivia after the blast","d":["This one's mostly solved. Olivia's memories of Jake go into Jake, and everything else she loses becomes catkins.","Jake can't hold them all. They fade, so he has to choose which to keep, and the ones he can't keep leak out of him as catkins. Some land where Olivia lives and she grows them without knowing what they are, so she ends up tending her own past. What Jake loses finds its way back to her.","How the tree does this is never explained, and there's no \"if she remembers, she dies\" rule.","Why she's spared at all: before uniting, Willow tells the body she's her gift. Willow only ever needed her to open the sigil, but she's still a piece of Willow, so the blast would take her by default. Willow chooses to let her go, and Jake pays part of the price by carrying her memories and slowly losing them.","!Whether Jake stays quiet or tries to win her back as a stranger, and when the romance starts."]},
+ {"id":"p_loops","g":"problem","l":"Thaumis loop side effects","d":["Looping has side effects and mutations, but what they actually look like is undecided.","Does Willow's immortality stop them, since mutations aren't sickness? Do they carry into Olivia's body, which was born new? And who uses Thaumis later on?"]},
+ {"id":"p_face","g":"problem","l":"Willow's face","d":["Olivia is Willow's body, so by 20 she'd look like the woman who was the public divine for centuries. So why doesn't anyone notice? Not the people, not the protectors, not even Leviathan, who watches the maiden every day. Burning records doesn't explain statues, or the Order's own eyes.","Part of it is answered: by tradition the maiden is never shown with a face. Statues and pictures are veiled or faceless, so every maiden can be \"Willow\", and nobody alive has seen the real face."]},
+ {"id":"p_speech","g":"problem","l":"What else the speech reveals","d":["Besides the lie being sincere, what else does Willow reveal to the Order before they die?"]},
+ {"id":"p_builders","g":"problem","l":"What happened to the builders?","d":["What became of the builders themselves after they anchored the Order?"]},
+ {"id":"p_power","g":"problem","l":"The Order's own power in the blast","d":["On top of the stolen life force, what exactly is the Order's own power that goes into the blast?"]},
+ {"id":"p_sick","g":"problem","l":"Does Olivia never get sick?","d":["Does Olivia have Willow's practical immortality, or not?"]},
+ {"id":"p_firstmeet","g":"problem","l":"First meeting vs reunion","d":["How is Olivia and Jake's first meeting different from the reunion at the tree?"]},
+ {"id":"p_treesurvive","g":"problem","l":"Does the tree survive?","d":["Is the tree destroyed in the blast, or does it survive?"]},
+ {"id":"p_cast","g":"problem","l":"Side cast to build","d":["Still to build out: Miriam (the smuggler), the archiver, Jake's companion, and Mimi's open details (what she said to her brother, and when she's killed)."]},
+ {"id":"p_unnamed","g":"problem","l":"Unnamed characters","d":["Still need names: Mimi's brother, Willow's lover, Jake's descendant, Jake's companion, and the archiver's daughter."]},
+ {"id":"p_names","g":"problem","l":"Names","d":["We still need a replacement for \"cataclysm\". The builders stay \"the builders\", and \"divine\" stays too."]}
 ];
 
+// Links. [from, to, short label for the Web, line on the "from" card, line on the "to" card]. @ = the other one's name.
 const E = [
- ["mountains","sphere","inside"],
- ["smuggler","officials","works for"],["smuggler","hunters","trades with"],["smuggler","hunter","smuggles in"],["companion","hunter","keeps human"],["keeper","body","helps"],["keeper","builders","collects relics of"],["keeper","fairytale","kept alive"],["father","shygirl","father of"],["father","officials","leads"],["father","body","plots against"],["eldest","order","speaks for"],["watcher","order","part of"],["harvester","order","part of"],["gardener","order","part of"],["doubter","order","part of"],["watcher","body","watches"],["doubter","body","almost reached by"],["doubter","hunter","helps shield"],["harvester","tree","feeds from"],["gardener","sphere","keeps in spring"],["willow","divine","splits into"],["willow","spirit","splits into"],["willow","body","splits into"],
- ["willow","builders","secretly one of"],["willow","order","served for centuries"],
- ["nyx","willow","mother of"],["connor","willow","father of"],["sylvia","willow","twin of"],["order","connor","murdered"],["order","sylvia","murdered"],["doubter","willow","saved as a child"],
- ["connor","thaumis","passed down"],["thaumis","willow","showed branches to"],["order","thaumis","made, then forgot"],["builders","thaumis","stole"],["thaumis","t_inbetween","won't turn toward"],
- ["builders","thaumis","looped to find the lock (Atlas)"],["body","thaumis","could loop too (proposed)"],
- ["order","tree","anchored to"],["builders","order","trapped"],["order","sphere","farms"],["builders","sphere","built"],
- ["order","wasteland","drained"],["hunters","wasteland","live in"],["officials","hunters","plot with"],
- ["general","officials","one of"],["general","hunters","betrays"],["hunter","general","kills"],["hunter","hunters","one of"],
- ["spirit","general","1st host"],["spirit","hunter","2nd host"],["body","oldman","raised by"],["oldman","fairytale","tells"],
- ["fairytale","builders","distorted memory of"],["fairytale","catkins","willow-down foreshadows"],["body","tree","maiden of"],
- ["body","symbol","left half on palm"],["hunter","symbol","right half on palm"],["tree","symbol","full seal on trunk"],["builders","symbol","their seal"],
- ["divine","tree","merged into"],["tree","catkins","souls freed as"],["catkins","wasteland","heal"],
- ["shygirl","body","close to"],["hunter","descendant","ancestor of"],["descendant","fairytale","hears it"],["hunter","tree","hates"],
- ["order","t_belief","reads / feeds on"],["willow","t_self","deceives herself"],["tree","t_inbetween","souls hint at"],["builders","hunters","relics found by"],
- // timeline links
- ["e1","e2","then"],["e2","e3","then"],["e3","e4","then"],["e4","e5","then"],["e5","e6","then"],["e6","e7","then"],["e7","e8","then"],["e8","e9","then"],["e9","e10","then"],["e10","e11","then"],["e11","e12","then"],["e12","e13","then"],["e13","e14","then"],["e14","e15","then"],
- ["e1","builders","done by"],["e2","builders","done by"],["e3","willow","happens to"],["e4","officials","started by"],["e4","general","led by"],["e5","willow","happens to"],["e6","general","happens to"],["e6","hunter","done by"],["e7","oldman","done by"],["e8","fairytale","tells"],["e9","oldman","happens to"],["e10","body","happens to"],["e11","hunter","done by"],["e12","symbol","uses"],["e13","catkins","frees"],["e13","sphere","shrinks"],["e14","order","destroys"],["shygirl","officials","defies"],["e15","descendant","features"],
- // problems
- ["p20","e5","starts at"],["p20","e10","picks her here"],["order","p20","waits on"],["p20","divine","slowed by"],
-
- ["p_meet","body","about"],["p_meet","hunter","about"],["p_fate","body","about"],["p_fate","hunter","about"],["p_fate","e14","about"],["p_fate","catkins","about"],["p_loops","thaumis","about"],["p_loops","willow","about"],["p_loops","body","about"],["p_speech","willow","about"],["p_speech","order","about"],["p_face","body","about"],["p_face","willow","about"],["p_face","watcher","about"],["p_face","thaumis","about"],["p_names","builders","about"],["p_builders","builders","about"],["p_power","order","about"],["p_power","e14","about"],["p_sick","body","about"],["p_firstmeet","body","about"],["p_firstmeet","hunter","about"],["p_treesurvive","tree","about"],["p_treesurvive","e14","about"],["p_cast","smuggler","about"],["p_cast","keeper","about"],["p_cast","companion","about"],["p_cast","shygirl","about"],["p_unnamed","companion","about"],["p_unnamed","keeper","about"],["p_unnamed","descendant","about"],
+ ["mountains","sphere","inside","Sits inside @, far from the city","@ are inside it, far from the city"],
+ ["smuggler","officials","works for","Works for @","@ works for them"],
+ ["smuggler","hunters","trades with","Trades with @","@ trades with them"],
+ ["smuggler","hunter","smuggles in","Gets @ into the dome","@ gets him into the dome"],
+ ["companion","hunter","keeps human","Keeps @ human","@ keeps him human"],
+ ["keeper","body","helps","Helps @ read her nightmares and her palm","@ helps her read her nightmares and her palm"],
+ ["keeper","builders","collects relics of","Secretly collects relics of @","@ secretly collects their relics"],
+ ["keeper","fairytale","kept alive","Kept @ alive by hiding the records","@ kept it alive by hiding the records"],
+ ["father","shygirl","father of","@ is his daughter","@ is her dad"],
+ ["father","officials","leads","Leads the plot among @","@ leads their plot against the maiden"],
+ ["father","body","plots against","Plots to cut @ off from the tree","@ plots to cut her off from the tree"],
+ ["eldest","order","speaks for","Speaks for @","@ speaks for it"],
+ ["watcher","order","part of","Part of @","@ is part of it"],
+ ["harvester","order","part of","Part of @","@ is part of it"],
+ ["gardener","order","part of","Part of @","@ is part of it"],
+ ["doubter","order","part of","Part of @","@ is part of it"],
+ ["watcher","body","watches","Watches @ every day","@ watches her every day"],
+ ["doubter","body","almost reached by","@ almost reaches it","Almost reaches @"],
+ ["doubter","hunter","helps shield","Helps shield @ at the end","@ helps shield him at the end"],
+ ["harvester","tree","feeds from","Feeds from @","@ feeds from it"],
+ ["gardener","sphere","keeps in spring","Keeps @ in endless spring","@ keeps it in endless spring"],
+ ["willow","divine","splits into","Splits into @","One of the three pieces of @"],
+ ["willow","spirit","splits into","Splits into @","One of the three pieces of @"],
+ ["willow","body","splits into","Splits into @","One of the three pieces of @"],
+ ["willow","builders","secretly one of","Secretly one of @, by blood","@ is one of them by blood, without knowing it"],
+ ["willow","order","served for centuries","Served @ for centuries","@ served it for centuries"],
+ ["nyx","willow","mother of","Mom of @","@ is her mom"],
+ ["connor","willow","father of","Dad of @","@ is her dad"],
+ ["sylvia","willow","twin of","Twin sister of @","@ is her twin sister"],
+ ["order","connor","murdered","Murdered @","Murdered by @"],
+ ["order","sylvia","murdered","Murdered @","Murdered by @"],
+ ["doubter","willow","saved as a child","Saved @ as a child","@ saved her as a child"],
+ ["connor","thaumis","passed down","Passed @ down to Willow","@ passed it down to Willow"],
+ ["thaumis","willow","showed branches to","Showed @ other branches","@ showed her other branches"],
+ ["order","thaumis","made, then forgot","Made @, then forgot it","Made by @, then forgotten"],
+ ["builders","thaumis","stole","Stole @","Stolen by @"],
+ ["thaumis","t_inbetween","won't turn toward","Won't turn toward @","@ won't turn toward it"],
+ ["builders","thaumis","looped to find the lock (Atlas)","Used the loops in @ to find the lock (Atlas)","@ used its loops to find the lock (Atlas)"],
+ ["order","tree","anchored to","Anchored to @","@ is anchored to it"],
+ ["builders","order","trapped","Trapped @","Trapped by @"],
+ ["order","sphere","farms","Farms @","@ farms it"],
+ ["builders","sphere","built","Built @","Built by @"],
+ ["order","wasteland","drained","Drained @","Drained by @"],
+ ["hunters","wasteland","live in","Live in @","@ live here"],
+ ["officials","hunters","plot with","Plot with @","@ plot with them"],
+ ["general","officials","one of","One of @","@ is one of them"],
+ ["general","hunters","betrays","Betrays @","@ betrays them"],
+ ["hunter","general","kills","Kills @","@ kills him"],
+ ["hunter","hunters","one of","One of @","@ is one of them"],
+ ["spirit","general","1st host","First lived in @","@ lived in him first"],
+ ["spirit","hunter","2nd host","Then lived in @","@ lives in him now"],
+ ["body","oldman","raised by","Raised by @","Raised @"],
+ ["oldman","fairytale","tells","Tells @","@ tells it"],
+ ["fairytale","builders","distorted memory of","A distorted memory of @","@ is a distorted memory of them"],
+ ["fairytale","catkins","willow-down foreshadows","Its willow-down hints at @","@'s willow-down hints at them"],
+ ["body","tree","maiden of","Maiden of @","@ is its maiden"],
+ ["body","symbol","left half on palm","Has the left half of @ on her palm","@ has the left half on her palm"],
+ ["hunter","symbol","right half on palm","Has the right half of @ on his palm","@ has the right half on his palm"],
+ ["tree","symbol","full seal on trunk","Has all of @ on its trunk","The full one is on @'s trunk"],
+ ["builders","symbol","their seal","@ is their seal","@ made it as their seal"],
+ ["divine","tree","merged into","Merged into @","@ is merged into it"],
+ ["tree","catkins","souls freed as","Its souls go free as @","Freed from @"],
+ ["catkins","wasteland","heal","Heal @","@ heal it"],
+ ["shygirl","body","close to","Close to @","@ is close to her"],
+ ["hunter","descendant","ancestor of","Ancestor of @","@ is his ancestor"],
+ ["descendant","fairytale","hears it","Hears @ in the epilogue","@ hears it in the epilogue"],
+ ["hunter","tree","hates","Hates @","@ hates it"],
+ ["order","t_belief","reads / feeds on","Reads and feeds on @","@ reads it and feeds on it"],
+ ["willow","t_self","deceives herself","Theme: @","@ had to deceive herself"],
+ ["tree","t_inbetween","souls hint at","Its souls hint at @","The souls in @ hint at it"],
+ ["builders","hunters","relics found by","@ find their relics","Find the relics of @"],
+ ["e1","e2","then"],
+ ["e2","e3","then"],
+ ["e3","e4","then"],
+ ["e4","e5","then"],
+ ["e5","e6","then"],
+ ["e6","e7","then"],
+ ["e7","e8","then"],
+ ["e8","e9","then"],
+ ["e9","e10","then"],
+ ["e10","e11","then"],
+ ["e11","e12","then"],
+ ["e12","e13","then"],
+ ["e13","e14","then"],
+ ["e14","e15","then"],
+ ["e1","builders","done by","Done by @"],
+ ["e2","builders","done by","Done by @"],
+ ["e3","willow","happens to","Happens to @"],
+ ["e4","officials","started by","Started by @"],
+ ["e4","general","led by","Led by @"],
+ ["e5","willow","happens to","Happens to @"],
+ ["e6","general","happens to","Happens to @"],
+ ["e6","hunter","done by","Done by @"],
+ ["e7","oldman","done by","Done by @"],
+ ["e8","fairytale","tells","@ is told here"],
+ ["e9","oldman","happens to","Happens to @"],
+ ["e10","body","happens to","Happens to @"],
+ ["e11","hunter","done by","Done by @"],
+ ["e12","symbol","uses","Uses @"],
+ ["e13","catkins","frees","Sets the souls free as @"],
+ ["e13","sphere","shrinks","Shrinks @"],
+ ["e14","order","destroys","Destroys @"],
+ ["shygirl","officials","defies","Defies @","@ defies them"],
+ ["e15","descendant","features","Features @"],
+ ["p20","e5","starts at","Starts ticking at @","@ starts ticking here"],
+ ["p20","e10","picks her here","The Order picks her at @","@: the Order picks her here"],
+ ["order","p20","waits on","Waits on @","@ is what it's waiting on"],
+ ["p20","divine","slowed by","Slowed down by @","Slows down @"],
+ ["p_meet","body","about"],
+ ["p_meet","hunter","about"],
+ ["p_fate","body","about"],
+ ["p_fate","hunter","about"],
+ ["p_fate","e14","about"],
+ ["p_fate","catkins","about"],
+ ["p_loops","thaumis","about"],
+ ["p_loops","willow","about"],
+ ["p_loops","body","about"],
+ ["p_speech","willow","about"],
+ ["p_speech","order","about"],
+ ["p_face","body","about"],
+ ["p_face","willow","about"],
+ ["p_face","watcher","about"],
+ ["p_face","thaumis","about"],
+ ["p_names","builders","about"],
+ ["p_builders","builders","about"],
+ ["p_power","order","about"],
+ ["p_power","e14","about"],
+ ["p_sick","body","about"],
+ ["p_firstmeet","body","about"],
+ ["p_firstmeet","hunter","about"],
+ ["p_treesurvive","tree","about"],
+ ["p_treesurvive","e14","about"],
+ ["p_cast","smuggler","about"],
+ ["p_cast","keeper","about"],
+ ["p_cast","companion","about"],
+ ["p_cast","shygirl","about"],
+ ["p_unnamed","companion","about"],
+ ["p_unnamed","keeper","about"],
+ ["p_unnamed","descendant","about"]
 ];
+// Short names used inside the link sentences.
+const SN = {"body":"Olivia","hunter":"Jake","general":"Carlos","oldman":"Simon","shygirl":"Mimi","descendant":"Jake's descendant","officials":"the officials","smuggler":"Miriam","keeper":"the archiver","father":"Talos","eldest":"Azazel","watcher":"Leviathan","harvester":"Beelzebub","gardener":"Naamah","doubter":"Belphegor","nyx":"Nyx","connor":"Connor","sylvia":"Sylvia","divine":"the divine piece","hunters":"the hunters","symbol":"the builders' symbol","thaumis":"Thaumis","catkins":"the catkins","t_self":"self-deception","t_belief":"belief","p20":"the 20-year clock"};
 
 // ---------- Chapters (the scaffold) ----------
-// s: "L" locked, "P" proposed, "O" open. kind: "ch" chapter, "gap" stretch we still fill together.
+// Locked only on this copy.
 const SECTIONS = [
-  {id:"age6", l:"Age 6", note:"The fairytale night and the archiver's visit."},
-  {id:"gap1", l:"Age 6 to 14", note:"No skips. Filled together, chapter by chapter."},
-  {id:"age14", l:"Age 14", note:"Simon dies, Nightmare I finishes, she's made maiden."},
-  {id:"jake", l:"Jake's thread", note:"Runs alongside hers. Where it starts is still open."},
-  {id:"gap2", l:"Age 14 to 20", note:"The long middle. Filled together, chapter by chapter."},
-  {id:"end", l:"The end, about 20", note:"From the seal to the moment Willow is gone."},
-  {id:"epi", l:"Epilogue", note:"Centuries later."}
+  {"id":"age6","l":"Age 6","note":"The fairytale night and the archiver's visit."},
+  {"id":"gap1","l":"Age 6 to 14","note":"No skips. We fill it together, chapter by chapter."},
+  {"id":"age14","l":"Age 14","note":"Simon dies, Nightmare I finishes, and she's made maiden."},
+  {"id":"jake","l":"Jake's thread","note":"Runs alongside hers. Where it starts is still open."},
+  {"id":"gap2","l":"Age 14 to 20","note":"The long middle. We fill it together, chapter by chapter."},
+  {"id":"end","l":"The end, about 20","note":"From the seal to the moment Willow is gone."},
+  {"id":"epi","l":"Epilogue","note":"Centuries later."}
 ];
 const CH = [
- {sec:"age6", kind:"ch", num:"Chapter 1", t:"And So the Weeping Begins", pov:"Olivia", povS:"P", age:"6",
-  beats:[
-   ["L","Opens on the fairytale, told by Simon to a small child. The tale has real roots and never names Willow."],
-   ["L","When it ends the child asks something, then says it's just a fairytale and it's fake."],
-   ["L","Readers should think the girl is Willow. She's Olivia, and the night is set in the future with no hint of that."],
-   ["L","She falls asleep, which leads straight into Nightmare I."],
-   ["L","Being redone. The first draft isn't canon for tone or wording."],
-  ],
-  clues:[
-   ["L","Willow-down drifting \"like warm snow\" in the tale is the catkins of the ending."],
-   ["L","The tall folk kneeling with their hands in the roots is the Order, exactly where it is now."],
-   ["L","Simon names her Olivia, another tree name, without knowing what she is."]
-  ],
-  links:["fairytale","oldman","body","tree","catkins"]},
- {sec:"age6", kind:"ch", num:"Nightmare I, part 1", t:"Nightmare I", tS:"P", pov:"Olivia (dreaming)", age:"6",
-  beats:[
-   ["L","Gets its own chapter, right after she falls asleep."],
-   ["L","Cut short: Simon wakes her up to comfort her."],
-   ["L","Every nightmare is one of Willow's memories leaking from the divine piece. She thinks she's going crazy, and readers slowly work out they're memories."],
-   ["L","Every nightmare gets its own chapter, numbered."],
-  ],
-  clues:[["L","Presented as a child's bad dream, so nothing in it reads as a memory yet."]],
-  links:["divine","willow","oldman","body"]},
- {sec:"age6", kind:"ch", num:"Chapter 2", t:"Title to come", pov:"Olivia", povS:"P", age:"6",
-  beats:[
-   ["L","Still 6. The archiver, a good friend of Simon's, visits and talks with them."],
-   ["L","She tells him about the nightmares."],
-   ["L","He has a little girl, and she's Olivia's good friend."],
-  ],
-  clues:[],
-  links:["keeper","body","oldman"]},
- {sec:"gap1", kind:"gap", num:"Gap", t:"Growing up with Simon",
-  beats:[
-   ["L","No skipping. Ages 6 to 14 get their own full chapters before she's made maiden."],
-   ["L","The archiver's little girl dies somewhere in this stretch."],
-   ["L","Simon's line has to land at some point: when something sounds nice and makes you feel safe, that's exactly when you go and check it. Even if it's me. (Draft wording.)"],
-   ["L","She hears the tree like lots of people talking in another room, and souls start talking to her."],
-   ["L","More nightmares, each its own chapter."],
-  ],
-  clues:[],
-  links:["oldman","keeper","tree","body"]},
- {sec:"age14", kind:"ch", num:"Chapter", t:"Simon dies", tS:"O", pov:"Olivia", povS:"P", age:"14",
-  beats:[
-   ["L","Simon dies when she's 14."],
-  ],
-  clues:[],
-  links:["oldman","body","e9"]},
- {sec:"age14", kind:"ch", num:"Nightmare I, part 2", t:"Nightmare I", tS:"P", pov:"Olivia (dreaming)", age:"14",
-  beats:[
-   ["L","After Simon dies she takes a nap alone, and the second half of Nightmare I finally comes."],
-   ["L","The first time he woke her and comforted her. This time nobody does."],
-   ["L","It's the day before she's made maiden, so she walks into the title already shaken and nobody knows why."]
-  ],
-  clues:[["L","The same dream picking up eight years later, exactly where it stopped. Dreams don't do that, memories do."]],
-  links:["divine","willow","body"]},
- {sec:"age14", kind:"ch", num:"Chapter", t:"Made maiden", tS:"O", pov:"Olivia", povS:"P", age:"14",
-  beats:[
-   ["L","The next day she's made maiden. Every maiden is named Willow, so that becomes her barely-used second name."],
-   ["L","The souls talk to her, so the Order sees her and decides to wait for her to grow up. It has no idea who she is."],
-   ["L","The Order speaks to her as presences in her mind, each with its own face. Leviathan is the one she feels most."],
-   ["L","Only the maiden and the protectors know the Order exists."],
-  ],
-  clues:[],
-  links:["body","order","watcher","tree","p20","e10"]},
- {sec:"jake", kind:"gap", num:"Thread", t:"Jake, from the general to the dome",
-  beats:[
-   ["L","Taken in as a little kid by hunters (not family). At about 6 they let him shoot Carlos to show him hunter life."],
-   ["L","That scene isn't written. We only say Carlos got absolutely fucked, from the spirit's eyes and what it felt."],
-   ["L","The spirit goes into Jake. His half of the symbol appears, and he thinks it's a scar from that day."],
-   ["L","Willow's old doubt leaks into him his whole life. He hates the tree and the maiden, and he's kinda right, he just blames the wrong people."],
-   ["L","He keeps his hands wrapped because of the wasteland. He might have seen the full symbol on relics and never connected it."],
-   ["L","As the arrival gets close he gets pulled toward the city. Miriam gets him into the dome."],
-  ],
-  clues:[["L","The \"scar\" on his palm."]],
-  links:["hunter","general","spirit","companion","smuggler","symbol","e6","e11"]},
- {sec:"gap2", kind:"gap", num:"Gap", t:"The maiden years",
-  beats:[
-   ["L","Leviathan watches her every day. She never knowingly plots, she just checks stuff, because of Simon's line."],
-   ["L","She digs into the nightmares and her palm with the archiver, sure she's going crazy. The Order reads a scared girl, not a threat."],
-   ["L","Star talks with Belphegor. She's the first human to really listen since Willow, so he senses something odd and keeps quiet."],
-   ["L","Talos leads the plan to cut the maiden off from the tree. The Order knows and lets it happen."],
-   ["L","Mimi first appears when Olivia is 17."],
-   ["L","Mimi sides with the maiden against them, and that's when she speaks. She gets better, then she's killed by paranoid people."],
-   ["L","The tree gets unstable and the souls get louder as the arrival nears."],
-   ["L","At one unimportant moment Jake asks the maiden or the tree something, and a soul says the name of one of his descendants."],
-   ["L","The officials' last plot backfires."],
-   ["L","Point-of-view chapters for Talos (the politics inside) and Miriam (the edge, the curse stories, the taboo)."],
-  ],
-  clues:[
-   ["L","The soul saying a name nobody knows yet. It pays off in the epilogue."],
-   ["L","Belphegor noticing something odd and saying nothing."]
-  ],
-  links:["watcher","doubter","keeper","shygirl","father","officials","smuggler","hunter","thaumis","descendant","p_meet","p_firstmeet","p_face"]},
- {sec:"end", kind:"ch", num:"Chapter", t:"She's her gift", tS:"O", pov:"Olivia", povS:"P", age:"about 20",
-  beats:[
-   ["L","Before uniting, Willow tells the body she's her gift."],
-   ["L","Willow only ever needed the body to open the sigil. It's still a piece of her, so the blast would take it by default. She chooses to let Olivia go."],
-  ],
-  clues:[],
-  links:["willow","body","p_fate"]},
- {sec:"end", kind:"ch", num:"Chapter", t:"Palms on the seal", tS:"O", pov:"Olivia", povS:"P", age:"about 20",
-  beats:[
-   ["L","Her only real choice in the whole plan is trusting Jake at the seal. By then it's too late for Leviathan."],
-   ["L","Both palms on the tree's seal. The divine piece understands and gets her memories back."],
-   ["L","Willow gets the builders' full control of the sphere and changes its rule from \"keep the Order in\" to \"contain the blast\"."],
-   ["L","The Order has pulled itself into one spot, the heart of the trunk behind the seal, to go boom. That's the moment she shrinks the sphere."],
-   ["L","The sphere is too small to hold the souls, so they go free."]
-  ],
-  clues:[],
-  links:["body","hunter","symbol","divine","sphere","order","e12","e13"]},
- {sec:"end", kind:"ch", num:"Several chapters", t:"The grand speech", pov:"Olivia, Willow's voice in her mouth", povS:"P", age:"about 20",
-  beats:[
-   ["L","Cut into pieces across the last chapters. After each part we cut outside to a side character helping people, then back."],
-   ["L","Opening to all of them: her reason (they left her lover and friends to die), the condemnation, and the three ideas (belief can't be taken, safety made of fear isn't safety, they were authors and became jailers)."],
-   ["L","\"Safety, when it's sworn to you by the one who holds the leash, is not safety at all.\""],
-   ["L","A line to each of them, then the cold line to the whole council: \"Kneel a little longer...\""],
-   ["L","Belphegor stays silent until the end. Last line, to him only: \"Don't be afraid. I'll hold your hand all the way down.\""],
-   ["L","Everyone in the Order dies."],
-  ],
-  clues:[],
-  links:["willow","order","eldest","watcher","harvester","gardener","doubter","p_speech","nyx","connor","sylvia"]},
- {sec:"end", kind:"ch", num:"Chapter", t:"The blast", tS:"O", pov:"Open", povS:"O", age:"about 20",
-  beats:[
-   ["L","Willow holds the sphere shut so the Order can't abort, and pays with her whole existence. This is where the story ends."],
-   ["L","The souls are used up and become catkins. They can't answer to who they were anymore."],
-   ["L","Jake survives. Willow's soul saves him, and Belphegor helps."],
-   ["L","Olivia's body is spared. Her memories of Jake go into Jake, the rest become catkins. Carrying them and slowly losing them is his cost."],
-   ["L","The black hole forms inside the sphere, the sphere burns, and humans can finally reach space."],
-  ],
-  clues:[],
-  links:["e14","catkins","hunter","body","doubter","sphere","p_fate","p_treesurvive","p_power"]},
- {sec:"epi", kind:"ch", num:"Epilogue", t:"And So We Are Safe", pov:"Open", povS:"O", age:"centuries later",
-  beats:[
-   ["L","Someone tells the same fairytale, changed a bit, to a kid. Real catkins drift past the window. Nobody remembers whose they are."],
-   ["L","The kid is Jake's grand grand grand son, and his name is the one the soul said."],
-  ],
-  clues:[["L","\"And so we are safe\" lands for real this time."]],
-  links:["descendant","fairytale","catkins","e15"]}
+ {"sec":"age6","kind":"ch","num":"Chapter 1","t":"And So the Weeping Begins","pov":"Olivia","povS":"P","age":"6","beats":[["L","It opens on the fairytale. Simon tells it to a small child, and the tale has real roots but never names Willow."],["L","When it ends, the child asks something, then decides it's just a fairytale and it's fake."],["L","Readers should think the girl is Willow. She's really Olivia, and the night is set in the future with no hint of that."],["L","Then she falls asleep, which leads straight into Nightmare I."],["L","This chapter is being redone, so the first draft isn't canon for tone or wording."]],"clues":[["L","The willow-down drifting \"like warm snow\" in the tale is really the catkins from the ending."],["L","The tall folk kneeling with their hands in the roots are the Order, exactly where it is now."],["L","Simon names her Olivia, another tree name, without knowing what she is."]],"links":["fairytale","oldman","body","tree","catkins"]},
+ {"sec":"age6","kind":"ch","num":"Nightmare I, part 1","t":"Nightmare I","tS":"P","pov":"Olivia (dreaming)","age":"6","beats":[["L","Nightmare I gets its own chapter, right after she falls asleep, and it's cut short when Simon wakes her up to comfort her."],["L","Every nightmare is one of Willow's memories leaking out of the divine piece. Olivia thinks she's going crazy, and readers slowly work out they're memories."],["L","That's why every nightmare gets its own numbered chapter."]],"clues":[["L","It's dressed up as a child's bad dream, so nothing in it reads as a memory yet."]],"links":["divine","willow","oldman","body"]},
+ {"sec":"age6","kind":"ch","num":"Chapter 2","t":"Title to come","pov":"Olivia","povS":"P","age":"6","beats":[["L","She's still 6 when the archiver, a good friend of Simon's, comes to talk with them. That's when she tells him about the nightmares."],["L","He has a little girl, and she's Olivia's good friend."]],"clues":[],"links":["keeper","body","oldman"]},
+ {"sec":"gap1","kind":"gap","num":"Gap","t":"Growing up with Simon","beats":[["L","No skipping: ages 6 to 14 each get their own full chapters before she's made maiden."],["L","Somewhere in here the archiver's little girl dies."],["L","Simon's line has to land at some point: when something sounds nice and makes you feel safe, that's exactly when you go and check it. Even if it's me. (Draft wording.)"],["L","She starts hearing the tree like lots of people talking in another room, and souls start talking to her. More nightmares come too, each with its own chapter."]],"clues":[],"links":["oldman","keeper","tree","body"]},
+ {"sec":"age14","kind":"ch","num":"Chapter","t":"Simon dies","tS":"O","pov":"Olivia","povS":"P","age":"14","beats":[["L","Simon dies when she's 14."]],"clues":[],"links":["oldman","body","e9"]},
+ {"sec":"age14","kind":"ch","num":"Nightmare I, part 2","t":"Nightmare I","tS":"P","pov":"Olivia (dreaming)","age":"14","beats":[["L","After Simon dies she takes a nap alone, and the second half of Nightmare I finally comes."],["L","The first time, he woke her and comforted her. This time nobody does."],["L","It's the day before she's made maiden, so she walks into the title already shaken, and nobody knows why."]],"clues":[["L","The same dream picks up eight years later, exactly where it stopped. Dreams don't do that, memories do."]],"links":["divine","willow","body"]},
+ {"sec":"age14","kind":"ch","num":"Chapter","t":"Made maiden","tS":"O","pov":"Olivia","povS":"P","age":"14","beats":[["L","The next day she's made maiden. Every maiden is named Willow, so that becomes her barely used second name."],["L","The souls talk to her, so the Order notices her and decides to wait for her to grow up. It has no idea who she is."],["L","From now on the Order speaks to her as presences in her mind, each with its own face, and Leviathan is the one she feels most. Only the maiden and the protectors know the Order exists."]],"clues":[],"links":["body","order","watcher","tree","p20","e10"]},
+ {"sec":"jake","kind":"gap","num":"Thread","t":"Jake, from the general to the dome","beats":[["L","Hunters (not family) took him in as a little kid, and at about 6 they let him shoot Carlos to show him hunter life."],["L","We don't write that scene. We only say Carlos got absolutely fucked, from the spirit's eyes and what it felt."],["L","Then the spirit goes into Jake and his half of the symbol appears. He thinks it's a scar from that day."],["L","Willow's old doubt leaks into him his whole life. He hates the tree and the maiden, and he's kinda right, he just blames the wrong people."],["L","He keeps his hands wrapped because of the wasteland. He might have seen the full symbol on relics and never connected it."],["L","As the arrival gets close he gets pulled toward the city, and Miriam gets him into the dome."]],"clues":[["L","The \"scar\" on his palm."]],"links":["hunter","general","spirit","companion","smuggler","symbol","e6","e11"]},
+ {"sec":"gap2","kind":"gap","num":"Gap","t":"The maiden years","beats":[["L","Leviathan watches her every day, but she never knowingly plots. She just checks stuff, because of Simon's line."],["L","She digs into the nightmares and her palm with the archiver, sure she's going crazy, so the Order reads a scared girl, not a threat."],["L","She has star talks with Belphegor. She's the first human to really listen since Willow, so he senses something odd about her and keeps quiet."],["L","Meanwhile Talos leads the plan to cut the maiden off from the tree. The Order knows, and lets it happen."],["L","Mimi first appears when Olivia is 17. She sides with the maiden against them, and that's when she finally speaks. She gets better, then paranoid people kill her."],["L","As the arrival nears, the tree gets unstable and the souls get louder."],["L","At one unimportant moment Jake asks the maiden or the tree something, and a soul says the name of one of his descendants."],["L","In the end the officials' last plot backfires."],["L","Talos gets point-of-view chapters for the politics inside, and Miriam gets them for the edge, the curse stories and the taboo."]],"clues":[["L","The soul saying a name nobody knows yet. It pays off in the epilogue."],["L","Belphegor noticing something odd and saying nothing."]],"links":["watcher","doubter","keeper","shygirl","father","officials","smuggler","hunter","thaumis","descendant","p_meet","p_firstmeet","p_face"]},
+ {"sec":"end","kind":"ch","num":"Chapter","t":"She's her gift","tS":"O","pov":"Olivia","povS":"P","age":"about 20","beats":[["L","Before they unite, Willow tells the body she's her gift."],["L","Willow only ever needed the body to open the sigil. But it's still a piece of her, so the blast would take it by default, and she chooses to let Olivia go."]],"clues":[],"links":["willow","body","p_fate"]},
+ {"sec":"end","kind":"ch","num":"Chapter","t":"Palms on the seal","tS":"O","pov":"Olivia","povS":"P","age":"about 20","beats":[["L","Her only real choice in the whole plan is trusting Jake at the seal, and by then it's too late for Leviathan."],["L","Both palms go on the tree's seal, and the divine piece understands and gets her memories back."],["L","That gives Willow the builders' full control of the sphere, and she changes its rule from \"keep the Order in\" to \"contain the blast\"."],["L","The Order has pulled itself into one spot, the heart of the trunk behind the seal, to go boom. That's the moment she shrinks the sphere."],["L","Squeezed that small, the sphere can't hold the souls anymore, so they go free."]],"clues":[],"links":["body","hunter","symbol","divine","sphere","order","e12","e13"]},
+ {"sec":"end","kind":"ch","num":"Several chapters","t":"The grand speech","pov":"Olivia, Willow's voice in her mouth","povS":"P","age":"about 20","beats":[["L","The speech is cut into pieces across the last chapters. After each part we cut outside to a side character helping people, then come back."],["L","She opens to all of them with her reason (they left her lover and friends to die), the condemnation, and the three ideas: belief can't be taken, safety made of fear isn't safety, and they were authors who became jailers."],["L","\"Safety, when it's sworn to you by the one who holds the leash, is not safety at all.\""],["L","Then a line to each of them, and the cold line to the whole council: \"Kneel a little longer...\""],["L","Belphegor stays silent until the end. Her last line is to him only: \"Don't be afraid. I'll hold your hand all the way down.\""],["L","Everyone in the Order dies."]],"clues":[],"links":["willow","order","eldest","watcher","harvester","gardener","doubter","p_speech","nyx","connor","sylvia"]},
+ {"sec":"end","kind":"ch","num":"Chapter","t":"The blast","tS":"O","pov":"Open","povS":"O","age":"about 20","beats":[["L","Willow holds the sphere shut so the Order can't abort, and she pays with her whole existence. This is where the story ends."],["L","The souls are used up and become catkins. They can't answer to who they were anymore."],["L","Jake survives, because Willow's soul saves him and Belphegor helps."],["L","Olivia's body is spared. Her memories of Jake go into Jake and the rest become catkins, and carrying them, and slowly losing them, is his cost."],["L","The black hole forms inside the sphere, the sphere burns, and humans can finally reach space."]],"clues":[],"links":["e14","catkins","hunter","body","doubter","sphere","p_fate","p_treesurvive","p_power"]},
+ {"sec":"epi","kind":"ch","num":"Epilogue","t":"And So We Are Safe","pov":"Open","povS":"O","age":"centuries later","beats":[["L","Someone tells the same fairytale, changed a bit, to a kid, while real catkins drift past the window. Nobody remembers whose they are."],["L","The kid is Jake's grand grand grand son, and his name is the one the soul said."]],"clues":[["L","\"And so we are safe\" finally lands for real."]],"links":["descendant","fairytale","catkins","e15"]}
 ];
-
-
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SNAME = {L:"Locked", P:"Proposed", O:"Open"};
+// A link as a plain sentence, with the other one's name in bold.
+const nmOf = (n, start) => { const s = SN[n.id] || n.l.replace(/\s*\(.*\)$/, ""); return start ? s.charAt(0).toUpperCase() + s.slice(1) : s.replace(/^The /, "the "); };
+const relHtml = (x, me) => {
+  let tpl = x.out ? x.a : x.b;
+  if (!tpl) {
+    if (x.label === "about") tpl = x.out ? "About @" : "Open problem: @";
+    else if (x.label === "then") tpl = x.out ? "Next: @" : "Before this: @";
+    else if (!x.out && x.other.g === "event") tpl = "Timeline: @";
+    else tpl = x.out ? x.label + " @" : "@ " + x.label + " this";
+  }
+  const i = tpl.indexOf("@");
+  const t = esc(tpl.slice(0, i)) + `<b class="tg">${esc(nmOf(x.other, i === 0))}</b>` + esc(tpl.slice(i + 1));
+  return i === 0 ? t : t.charAt(0).toUpperCase() + t.slice(1);
+};
+// Card text: "?" = proposed, "!" = open, everything else is locked.
+const lineHtml = t => t.startsWith("•") ? `<li>${esc(t.slice(1).trim())}</li>`
+  : (t[0] === "?" || t[0] === "!") ? `<p class="tagged"><span class="st ${t[0] === "?" ? "P" : "O"}">${t[0] === "?" ? "Proposed" : "Open"}</span> ${esc(t.slice(1))}</p>`
+  : `<p>${esc(t)}</p>`;
+const descHtml = n => n.d.filter(t => !(LOCKED_ONLY && t[0] === "?")).map(lineHtml).join("").replace(/(<li>.*?<\/li>)+/s, m => `<ul>${m}</ul>`);
 
 // willow-down
 (() => {
@@ -580,7 +593,7 @@ setTop(); addEventListener("resize", setTop);
 const W = 1400, H = 940;
 const nodes = N.map(n => ({...n}));
 const byId = new Map(nodes.map(n => [n.id, n]));
-const links = E.map(([s,t,l]) => ({source:s, target:t, label:l, tl: byId.get(s).g==="event" && byId.get(t).g==="event"}));
+const links = E.map(([s,t,l,a,b]) => ({source:s, target:t, label:l, a, b, tl: byId.get(s).g==="event" && byId.get(t).g==="event"}));
 const nEvents = nodes.filter(n => n.g === "event").length;
 const R = n => n.g==="problem" ? 10 : n.g==="character" ? 12 : n.g==="event" ? 7 : n.g==="piece" ? 11 : 9;
 const tx = n => 80 + n.t * ((W - 160) / (nEvents - 1));
@@ -588,7 +601,7 @@ const ty = n => n.g==="event" ? H - 90 + (n.t % 2 ? 34 : 0) : n.g==="problem" ? 
 
 function neighbors(id){
   return links.filter(l => l.source.id === id || l.target.id === id)
-    .map(l => ({other: l.source.id === id ? l.target : l.source, label: l.label, out: l.source.id === id}));
+    .map(l => ({other: l.source.id === id ? l.target : l.source, label: l.label, a: l.a, b: l.b, out: l.source.id === id}));
 }
 let sim = null, fit = () => {};
 if (window.d3) {
@@ -657,8 +670,7 @@ function select(id){
   edge.classed("hl", l => l.source.id === id || l.target.id === id)
       .classed("dim", l => !(l.source.id === id || l.target.id === id));
   elabel.classed("hl", l => l.source.id === id || l.target.id === id);
-  const paras = n.d.map(t => t.startsWith("•") ? `<li>${esc(t.slice(1).trim())}</li>` : `<p>${esc(t)}</p>`).join("")
-    .replace(/(<li>.*?<\/li>)+/s, m => `<ul>${m}</ul>`);
+  const paras = descHtml(n);
   const order = ["character","piece","force","place","theme","event","problem"];
   nb.sort((a,b) => order.indexOf(a.other.g) - order.indexOf(b.other.g) || (a.other.t ?? 0) - (b.other.t ?? 0));
   const det = document.getElementById("detail");
@@ -667,7 +679,7 @@ function select(id){
     <h2>${esc(n.l)}</h2>
     <div class="desc">${paras}</div>
     <h3>Connected to</h3>
-    <ul class="links">${nb.map(x => `<li><button type="button" data-id="${x.other.id}" style="--c:var(--c-${x.other.g})"><span class="dot"></span><span class="nm">${esc(x.other.l)}</span><span class="rel">${x.out ? "" : "← "}${esc(x.label)}</span></button></li>`).join("")}</ul>`;
+    <ul class="links">${nb.map(x => `<li><button type="button" data-id="${x.other.id}" style="--c:var(--c-${x.other.g})"><span class="dot"></span><span class="nm">${relHtml(x, n)}</span></button></li>`).join("")}</ul>`;
   det.classList.remove("swap"); void det.offsetWidth; det.classList.add("swap");
 }
 document.getElementById("detail").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) select(b.dataset.id); });
@@ -718,8 +730,6 @@ const LANES = ["problem","character","piece","force","place","theme","event"];
 const laneOrder = ["character","piece","force","place","theme","event","problem"];
 const lanesEl = document.getElementById("lanes");
 const firstSentence = s => { const m = s.match(/^.*?[.!?](\s|$)/); return m ? m[0].trim() : s; };
-const descHtml = n => n.d.map(t => t.startsWith("•") ? `<li>${esc(t.slice(1).trim())}</li>` : `<p>${esc(t)}</p>`).join("")
-  .replace(/(<li>.*?<\/li>)+/s, m => `<ul>${m}</ul>`);
 const laneTitle = g => g === "event" ? "Timeline" : GROUPS[g].name;
 lanesEl.innerHTML = LANES.map(g => {
   const items = nodes.filter(n => n.g === g).sort((a,b) => (a.t ?? 0) - (b.t ?? 0) || (b.top ? 1 : 0) - (a.top ? 1 : 0));
@@ -728,15 +738,13 @@ lanesEl.innerHTML = LANES.map(g => {
     <div class="grid">${items.map(n => {
       const nb = neighbors(n.id).sort((a,b) => laneOrder.indexOf(a.other.g) - laneOrder.indexOf(b.other.g) || (a.other.t ?? 0) - (b.other.t ?? 0));
       return `<article class="block" id="b-${n.id}" data-id="${n.id}" tabindex="0" style="--c:var(--c-${n.g})">
-        <div class="tp"><span class="dot"></span><span class="k">${g === "event" ? "Step " + (n.t + 1) : GROUPS[g].name.replace(/s$/,"")}</span><span class="n">${n.top ? "top priority" : nb.length + " links"}</span></div>
+        <div class="tp"><span class="dot"></span><span class="k">${g === "event" ? "Step " + (n.t + 1) : GROUPS[g].name.replace(/s$/,"")}</span><span class="n">${n.top ? "top priority" : nb.length + (nb.length === 1 ? " link" : " links")}</span></div>
         <h3>${esc(n.l)}</h3>
         <p class="sum">${esc(firstSentence(n.d[0]))}</p>
         <div class="full">${descHtml(n)}</div>
         <div class="more">Tap to read more</div>
         <div class="conn-h">Connects to</div>
-        <ul class="conns">${nb.map(x => `<li><button type="button" data-go="${x.other.id}" style="--c:var(--c-${x.other.g})"><span class="dot"></span><span>${x.out
-            ? `<span class="rel">${esc(x.label)}</span> <span class="tg">${esc(x.other.l)}</span>`
-            : `<span class="tg">${esc(x.other.l)}</span> <span class="rel">${esc(x.label)} this</span>`}</span></button></li>`).join("")}</ul>
+        <ul class="conns">${nb.map(x => `<li><button type="button" data-go="${x.other.id}" style="--c:var(--c-${x.other.g})"><span class="dot"></span><span class="rel">${relHtml(x, n)}</span></button></li>`).join("")}</ul>
       </article>`;
     }).join("")}</div>
   </section>`;
@@ -811,10 +819,12 @@ document.getElementById("tally").innerHTML = LOCKED_ONLY
 document.getElementById("chJump").innerHTML = SECTIONS.map(s => `<a href="#sec-${s.id}">${esc(s.l)}</a>`).join("");
 document.getElementById("chJump").addEventListener("click", jumpTo);
 
-const beatList = arr => LOCKED_ONLY ? `<ul class="beats plain">${arr.map(([s,t]) => `<li>${esc(t)}</li>`).join("")}</ul>`
-  : `<ul class="beats">${arr.map(([s,t]) => `<li><span class="st ${s}">${SNAME[s]}</span><span>${esc(t)}</span></li>`).join("")}</ul>`;
+const flow = arr => `<div class="flow">${arr.map(([s,t]) => `<p>${esc(t)}</p>`).join("")}</div>`;
+const beatList = arr => `<ul class="beats">${arr.map(([s,t]) => `<li><span class="st ${s}">${SNAME[s]}</span><span>${esc(t)}</span></li>`).join("")}</ul>`;
 function card(c){
   const beats = keep(c.beats), clues = keep(c.clues);
+  const bL = beats.filter(b => b[0] === "L"), bX = beats.filter(b => b[0] !== "L");
+  const cL = clues.filter(b => b[0] === "L"), cX = clues.filter(b => b[0] !== "L");
   const title = c.tS && !shown[c.tS] ? "Title to come" : c.t;
   const pov = c.pov && (!c.povS || shown[c.povS]) ? `<span>Point of view: <b>${esc(c.pov)}</b>${c.povS && c.povS !== "L" && !LOCKED_ONLY ? ` (${SNAME[c.povS].toLowerCase()})` : ""}</span>` : "";
   const age = c.age ? `<span>When: <b>${esc(/^\d/.test(c.age) ? "age " + c.age : c.age)}</b></span>` : "";
@@ -824,8 +834,9 @@ function card(c){
     <div class="num">${esc(c.kind === "gap" ? (c.num === "Thread" ? "Thread to fill" : "Stretch to fill") : c.num)}</div>
     <h3>${esc(title)}${c.tS && shown[c.tS] && c.tS !== "L" && !LOCKED_ONLY ? ` <span class="st ${c.tS}">${c.tS === "O" ? "Working title" : "Proposed name"}</span>` : ""}</h3>
     ${pov || age ? `<div class="meta">${age}${pov}</div>` : ""}
-    ${beats.length ? (c.kind === "gap" ? `<div class="sub-h">What happens in here</div>` : "") + beatList(beats) : `<p class="sum" style="margin:0;color:var(--muted)">Nothing locked here yet.</p>`}
-    ${clues.length ? `<div class="sub-h">Clues planted</div>${beatList(clues)}` : ""}
+    ${bL.length ? (c.kind === "gap" ? `<div class="sub-h">What happens in here</div>` : "") + flow(bL) : `<p class="sum" style="margin:0;color:var(--muted)">Nothing locked here yet.</p>`}
+    ${bX.length ? `<div class="sub-h">Still deciding</div>${beatList(bX)}` : ""}
+    ${clues.length ? `<div class="sub-h">Clues hidden in here</div>${cL.length ? flow(cL) : ""}${cX.length ? beatList(cX) : ""}` : ""}
     ${links ? `<div class="sub-h">Touches</div><div class="touch">${links}</div>` : ""}
   </article>`;
 }
@@ -850,52 +861,45 @@ spine.addEventListener("click", e => {
 // ---------- Updates ----------
 const UPDATES = [
   {date:"2026-12-12", items:[
-    "The map is now always in dark mode, on phones too, same as on PC. Before, it followed your phone's light/dark setting."
+    "The whole map got rewritten so it reads like a story instead of a list of rules. Cards and chapters now flow and say how things fit together, the links read like real sentences (\"Nyx is her mom\"), and you won't see \"Locked:\" everywhere anymore. Anything still undecided gets a small tag instead. Nothing in the story changed, only the wording.",
+    "It's also always in dark mode now, on phones too, same as on PC."
   ]},
   {date:"2026-12-11", items:[
-    "New place, locked: the Mountains of the Moons. Inside the sphere, far from the city. Sacred but not forbidden, anyone can visit. Today it's offerings, sightseeing and (ironically) stargazing at the fake sky. Before the sphere they were used for astrology.",
-    "Locked: the planet has more than one moon. This isn't Earth. It never was.",
-    "Locked: the sphere shows a fake sky, the last real night on repeat. The moons match the real ones, so their phases never change inside.",
-    "Locked: there's no sun in the fake sky. Real light comes through the veil, the one thing that gets through the top, but you never see a source.",
-    "Locked: nobody notices Olivia has Willow's face because the maiden is never shown with a face. Statues and pictures are veiled or faceless.",
-    "Locked: the government is called Palantir.",
-    "Locked: we keep the word \"divine\"."
+    "Big day for the sky. The sphere hides a fake sky: the last real night playing on repeat, with no sun in it, so the moons never change phase. Light is the one thing that gets through the top, but you never see where it comes from.",
+    "That's also why the Mountains of the Moons matter. Before the sphere, people used them for astrology, and now they leave offerings and stargaze at a fake sky. Anyone can go, and the offerings are what make it sacred. And yes, more than one moon: this isn't Earth. It never was.",
+    "It also explains Willow's face. The maiden is never shown with a face, so nobody alive knows the real one, and nobody notices Olivia has it.",
+    "Plus: the government is called Palantir, and \"divine\" stays."
   ]},
   {date:"2026-12-10", items:[
-    "New Friends tab: post your art and ideas for the story, and every chapter now has a Comments button.",
-    "Locked: Carlos is kind of a higher outer official (he deals with the outside but lives inside), and he had the host's half of the symbol before Jake (it moves with the spirit).",
-    "Locked: Atlas died from the mutations the loops did to his body.",
-    "New Writing tab. It's empty for now and will hold the finished story, with buttons for drafts and notes.",
-    "The full Story Bible is now readable in the Writing tab. It's a work in progress and changes all the time.",
-    "The Brief got merged into the Story Bible, so there's one canon doc now, with a quick summary at the top."
+    "Carlos got clearer. He's kind of a higher outer official, dealing with the outside but living inside, and he had the host's half of the symbol before Jake, because it moves with the spirit.",
+    "We also know how Atlas died: the mutations the loops did to his body killed him.",
+    "New Friends tab, where friends can post art and ideas for the story, and every chapter now has a Comments button.",
+    "On the page, there's a new Writing tab, empty for now, that will hold the finished story with buttons for drafts and notes. The full Story Bible lives there too. The Brief got merged into it, so there's one canon doc now, with a quick summary at the top. It changes all the time."
   ]},
   {date:"2026-12-09", items:[
-    "Locked: Atlas was the builder who used Thaumis's time loops. That's how the builders worked out how to lock the Order to the tree.",
-    "Locked: Mimi first appears when Olivia is 17.",
-    "Locked: no skipping. Ages 6 to 14 get their own full chapters before Olivia is made maiden.",
-    "New Chapters tab: the story laid out from Chapter 1 to the epilogue. Each card shows what's decided in that chapter, and dashed cards are the stretches still to be filled in.",
-    "Locked chapter plan: Nightmare I gets its own chapter and is cut in half. Simon wakes her at 6, and the rest comes in a nap at 14, after he dies and the day before she's made maiden. Chapter 2 is still at 6, when the archiver visits.",
+    "Atlas was the builder who used Thaumis's time loops, and that's how the builders worked out how to lock the Order to the tree.",
+    "The chapter plan took shape. No skipping, so ages 6 to 14 get full chapters before she's made maiden. Nightmare I gets its own chapter and is cut in half: Simon wakes her at 6, and the rest comes in a nap at 14, after he dies and the day before she's made maiden. Chapter 2 is still at 6, when the archiver visits. And Mimi first shows up when Olivia is 17.",
     "The relic keeper is now called the archiver.",
-    "New look: tabs at the bottom on phones, search in every view, and jump links to each part."
+    "On the page, the new Chapters tab lays the story out from Chapter 1 to the epilogue, with dashed cards for the stretches still to fill. Tabs moved to the bottom on phones, and every view got search and jump links."
   ]},
   {date:"2026-12-08", items:[
-    "Locked: Willow's mom is named Nyx (was Hope). She's powerless, just a normal person."
+    "Willow's mom got her name: Nyx (she used to be Hope). She's powerless, just a normal person."
   ]},
   {date:"2026-12-07", items:[
-    "Locked: Olivia after the blast. Her memories of Jake go into Jake, the rest become catkins. The ones Jake can't keep leak out as catkins, and some end up growing where she lives. Replaces the old A/B/C options.",
-    "Locked: why the body is spared. Willow tells her she's her gift and lets her go, and Jake carrying (and slowly losing) her memories pays the cost."
+    "We worked out what happens to Olivia after the blast. Her memories of Jake go into Jake, and the rest become catkins. Jake can't keep them all, so the ones he loses leak out as catkins too, and some end up growing where she lives. That replaced the old A/B/C options.",
+    "And why her body is spared at all: Willow tells her she's her gift and lets her go, and Jake carrying her memories, and slowly losing them, pays the cost."
   ]},
   {date:"2026-12-06", items:[
-    "Thaumis can now loop time: a loop gives you more time, never the future. You age inside it, the world doesn't, and looping causes side effects and mutations (what they look like is still undecided).",
-    "New open problems: loop side effects, what happens to Olivia after the blast, and what else Willow reveals in the speech.",
-    "Names locked: Thaumis (the puzzle box), Talos (Mimi's dad), Marianne (Mimi's real name), Miriam (the smuggler), Rosie (one of Willow's old friends).",
-    "The map got a bit livelier, and it's now online for friends."
+    "Thaumis can loop time now. A loop gives you more time, never the future. You age inside it while the world doesn't, and it causes side effects and mutations, though what they look like is still undecided.",
+    "That opened a few new problems: the loop side effects, what happens to Olivia after the blast, and what else Willow reveals in the speech.",
+    "A bunch of names got locked: Thaumis (the puzzle box), Talos (Mimi's dad), Marianne (Mimi's real name), Miriam (the smuggler) and Rosie (one of Willow's old friends).",
+    "And the map got a bit livelier, and went online for friends."
   ]}
 ];
 (() => {
   const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
   document.getElementById("updList").innerHTML = UPDATES.map(u =>
-    `<li><time datetime="${u.date}">${fmt(u.date)}</time><ul>${u.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></li>`).join("");
+    `<li><time datetime="${u.date}">${fmt(u.date)}</time><div class="updp">${u.items.map(t => `<p>${esc(t)}</p>`).join("")}</div></li>`).join("");
   let seen = null; try { seen = localStorage.getItem("wt-seen"); } catch(e) {}
   if (seen !== UPDATES[0].date) document.getElementById("pip").hidden = false;
 })();
