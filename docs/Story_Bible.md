@@ -2,7 +2,7 @@ Beneath the Willow Tree: Story Bible
 
 *Built from me eating some jerky and seeing this masterpiece of a drawing of focalor*
 
-Current state of the story as of December 12, 2026. This is the one canon doc (the old Project Brief got merged in here).
+Current state of the story as of December 20, 2026. This is the one canon doc (the old Project Brief got merged in here).
 
 Legend: **Locked** = I decided it. **Proposed** = floated, not confirmed. **Open** = still to solve.
 
@@ -13,6 +13,8 @@ Legend: **Locked** = I decided it. **Proposed** = floated, not confirmed. **Open
 - **Willow:** A human the Order made "divine" hundreds of years ago. The Order left her lover and friends to die, so she turned on it. She couldn't stop it head on, so she split herself in three: the divine piece (in the tree), the spirit (ends up in Jake), and the body (Olivia).
 
 - **The world:** A planet-wide willow full of the souls of the dead, fenced in by the builders' sphere. Outside is wasteland. The planet has more than one moon. This isn't Earth. It never was. The Order is chained beneath the tree and feeds on belief.
+
+- **The projects:** Palantir runs Project Skyeyes (the fake sky, then spying on non-believers). Project Firebird is the rebellion of stargazers who know the sky is fake. Project Moongazer is the big one: the builders' unfinished real solution, and Firebird's endgame.
 
 - **The plan:** Olivia and Jake press their palms on the seal. Willow gets control of the sphere, shrinks it around the Order, and holds it shut while they blow themselves up. Everyone in the Order dies, Willow is gone, the souls become catkins, and the wasteland comes back to life.
 
@@ -125,7 +127,7 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 - The tree has a protection sphere around it. It's also the reason humans can't get to space.
 
-- The builders made the sphere, to fence the Order in after it started draining the planet. Now it can only feed on what's inside, and only slowly. That slow feeding bought the builders time to find a real solution. They never finished it. Willow ends up being it.
+- The builders made the sphere, to fence the Order in after it started draining the planet. Now it can only feed on what's inside, and only slowly. That slow feeding bought the builders time to find a real solution. They never finished it. Willow ends up being it. That unfinished solution is Project Moongazer (**Locked Dec 20**, see Project Moongazer).
 
 - The Order turned the cage into a farm. It sees the sphere like a farmer sees his house on the land he works.
 
@@ -145,6 +147,8 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 - **Locked (Dec 11):** There's no sun in the fake sky. Real light passes through the veil, but you never see where it comes from.
 
+- **Locked (Dec 20):** On rare nights a faint halo shows around the fake moons. It's real moonlight leaking through the veil, the one crack in the lie. Firebird uses it as their proof.
+
 ## The Mountains of the Moons
 
 - **Locked (Dec 11):** Inside the sphere, far from the city.
@@ -156,6 +160,10 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 - **Locked:** Today people go there for offerings, sightseeing and tourism, and (ironically) stargazing at the fake sky.
 
 - The planet has more than one moon. This isn't Earth. It never was.
+
+- **Locked (Dec 20):** Under the mountains there's an old builder ruin, an observatory. It's Firebird's secret hideout. Tourists on top, rebels underneath.
+
+- **Locked (Dec 20):** The entrance is hidden in plain sight. The main shrine is built around a big faceless maiden statue, believers leave their offerings at her feet, and Firebird's door is in her base.
 
 ## Outside the sphere
 
@@ -176,6 +184,52 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 - They are the protectors not cuz they protect the tree but cuz they are protected by the Order. But people don't know that.
 
 - They confiscate written records and burn em. That's what they do.
+
+## Time (the calendar)
+
+- **Locked (Dec 14):** The fake sky replays one night and the moons never change, so nothing up there counts days, months or years. So Palantir runs the calendar. Bell towers ring the hours, and an official office counts the days.
+
+- **Locked (Dec 15):** Whoever keeps the count can quietly bend it, and Palantir does. Cuz everyone believes the count, the bent count becomes true.
+
+- **Locked (Dec 15):** "With enough believers, lies become reality." Willow, Olivia and Mimi all say this line.
+
+- **Locked (Dec 15):** The archiver believes nothing, so he keeps the real dates on paper. His paper dates don't match the official count. Hidden clue.
+
+- **Open:** What exactly Palantir bends the count for.
+
+## Project Skyeyes
+
+- **Locked (Dec 20):** A Palantir project. It started as the office that runs the fake sky.
+
+- **Locked (Dec 20):** Then it turned into surveillance: watchers hidden among the stars, and hunting the "blank spots", the non-believers the Order can't read.
+
+- **Locked (Dec 20):** Skyeyes slang: agents call catching a Firebird member "plucking a feather". Firebird's leader is the trophy they all want.
+
+- **Locked (Dec 20):** The phoenix problem: every time Skyeyes crushes a Firebird cell, Firebird rises again somewhere else. It drives Palantir mad.
+
+## Project Firebird
+
+- **Locked (Dec 20):** It began as an old stargazer circle at the Mountains of the Moons. They noticed the moons never change phase, so they know the sky is fake. "Firebird" is their name for the sun nobody ever sees.
+
+- **Locked (Dec 20):** It grew into an open rebellion.
+
+- **Locked (Dec 20):** They're non-believers, so they're blank spots, so Skyeyes hunts them. Built-in conflict.
+
+- **Locked (Dec 20):** They found the star watchers by spotting a star that moves wrong.
+
+- **Locked (Dec 20):** They use smuggled builder tech. Their hideout is the old builder observatory under the Mountains, with the door in the faceless maiden statue (see The Mountains of the Moons).
+
+- **Proposed:** The tech comes in through the wasteland black market, with the archiver as a quiet link. Simple builder tech works without builder blood, but Thaumis-level stuff needs it.
+
+## Project Moongazer
+
+- **Locked (Dec 20):** THE main important project.
+
+- **Locked (Dec 20):** It's the builders' unfinished "real solution" (see The sphere), run from the observatory under the Mountains. And it's Firebird's endgame: they found pieces of it and read it as a way to show everyone the real sky.
+
+- **Locked (Dec 20):** The halo around the fake moons (see The sphere) is Firebird's proof.
+
+- **Proposed:** Willow's ending (the sphere shrunk around the tree and the Order) takes the fake sky away for everyone, so she quietly finishes Moongazer.
 
 ## The builders
 
@@ -258,6 +312,8 @@ A tool close to a tesseract.
 - Only the maiden and the protectors know they exist. Everyone else just worships the tree and its maiden.
 
 - Their power runs on belief. Inside the sphere millions believe, so they're practically gods there. Outside, a few hunters who hate them give them nothing, so their power stops at the edge.
+
+- **Locked (Dec 12):** Power stops where belief stops. Someone who doesn't believe in the tree is a blank spot to them, they can't read him. The archiver is one.
 
 - The cataclysm is their jailbreak. Rewriting the world's laws would also erase the law that anchors them. That's why a harvester would destroy its own farm.
 
@@ -407,6 +463,14 @@ We need deaths, it wouldn't really impact it otherwise. All of these:
 
 - **Locked (Dec 12):** The archiver's little girl dies when Olivia is 7. Simon says his "go and check it" line when she's about 11, so it's still fresh when she becomes maiden. **Proposed:** Nightmare II around 7, Nightmare III after the girl dies, Simon gets sick around 13.
 
+- **Locked (Dec 12):** The archiver's girl dies cuz the two girls wander too close to the edge. The adults blame the curse. **Proposed:** afterwards Olivia hears her friend among the souls.
+
+- **Locked (Dec 12):** Chapter 2: the archiver is kind and calm to 6 year old Olivia's face, then quietly writes her nightmares down, cuz paper can't be edited. The note waits for her years later.
+
+- **Locked (Dec 12):** Simon's kind lie is about where she came from. He told her her parents loved her and left her somewhere safe. Really he found her alone in the ash. At 11 she finds out, he owns it, and that's when he gives her the "go and check it" line.
+
+- **Locked (Dec 12):** Simon gets sick around 13 and dies in his sleep at 14. At 6 he woke her up, at 14 he doesn't wake up. That same day she naps alone and Nightmare I picks back up. In his last year she checks everything about his illness with the archiver, and learns checking finds the truth but doesn't always save anyone.
+
 - The full chapter skeleton (what's Locked, Proposed and Open in every chapter, plus the gaps we still fill together) is on the Map page, in the Chapters tab.
 
 - Willow's past leaks into Olivia as nightmares from the divine piece. She thinks she's going crazy, and the readers slowly figure out they're memories.
@@ -461,7 +525,7 @@ Fill these in as we go. ? means not decided yet.
 
 - **Olivia (the body).** Olive tree, so Simon gives Willow's lost piece another tree name without knowing. Found as a baby in the ash, practically has no parents. She hears the tree like lots of people talking in a different room. Souls can talk to her (hmmm I wonder why). They can't really say where they are now, they only hint at the in-between, even though that universe has absolutely no idea what that is. Something Simon said to her makes her be active, do experiments and shit (his line, see Simon). Made maiden at 14. A maiden does whatever maidens do. It's tradition that every maiden is named Willow, so her second name is Willow (barely used). Left half of the symbol on her palm.
 
-- **Jake (the hunter).** Taken in by hunters when he was lil (not family). Shot the general at around 6, so the spirit's been in him since. Around 26 at the end. Sneaks into the dome. He hates the tree and the maiden and blah blah blah and thinks they are at fault. He's kinda right tho. The tree IS a soul graveyard and a farm. He just blames the wrong people. He was never brainwashed, so he sees the cage clearer than anyone inside. Survives.
+- **Jake (the hunter).** Taken in by hunters when he was lil (not family). Shot the general at around 6, so the spirit's been in him since. Around 26 at the end. Sneaks into the dome. He hates the tree and the maiden and blah blah blah and thinks they are at fault. He's kinda right tho. The tree IS a soul graveyard and a farm. He just blames the wrong people. He was never brainwashed, so he sees the cage clearer than anyone inside. Survives. How he enters the story is still **Open** (see Open questions).
 
 ## Willow's family
 
@@ -479,7 +543,7 @@ Fill these in as we go. ? means not decided yet.
 
 ## Side cast
 
-- **Simon (the old man).** Found Olivia as a baby in the ash and raised her. Tells her the fairytale. He had a lot of kids and nephews who got decimated in the war. Four beds still made up. His line (draft): when something sounds nice and makes you feel safe, that's exactly when you go and check it. Even if it's me. He says it when she's about 11 (Locked Dec 12). Dies when she's 14.
+- **Simon (the old man).** Found Olivia as a baby in the ash and raised her. Tells her the fairytale. He had a lot of kids and nephews who got decimated in the war. Four beds still made up. His line (draft): when something sounds nice and makes you feel safe, that's exactly when you go and check it. Even if it's me. He says it when she's about 11 (Locked Dec 12), right after she finds out his kind lie: he told her her parents loved her and left her somewhere safe, but really he found her alone in the ash. Gets sick around 13 and dies in his sleep when she's 14 (Locked Dec 12).
 
 - **Mimi (the shy girl).** Real name Marianne. Mimi is the nickname her brother gave her. Daughter of a protector (her dad, see below). She said something to her brother (dead) that made her think she killed him, but in reality it was his plain stupidity and type shit. That turned into extreme shyness, she won't let anyone hear her voice. And to make it more ironic, she has one of the most beautiful voices anyone ever heard. She sides with the maiden against the "government" when they want to cut the maiden off from the tree. That's when she speaks. She first appears when Olivia is 17 (Locked Dec 9). She gets better, and then she's killed by paranoid people and people who thought she was against them. She dies close to when Olivia is 20, when Olivia's mature enough to understand how bad it is (Locked Dec 12). ? What exactly she said to her brother.
 
@@ -491,7 +555,7 @@ Fill these in as we go. ? means not decided yet.
 
 - **Jake's companion.** One of the hunters who took Jake in when he was lil. Keeps him human, but is also the one who let a 6 year old shoot someone. Losing them, or leaving them behind, could be what sends Jake into the dome. Name: ?
 
-- **The relic keeper (the archiver).** Old archivist who secretly keeps builder relics and written records the protectors didn't burn. Helps Olivia make sense of her nightmares and her palm. Good friend of Simon's. He has a little girl who's Olivia's good friend and dies when Olivia is 7 (Locked Dec 12). ? Her name, and how the archiver reacts when Olivia first tells him about the nightmares.
+- **The relic keeper (the archiver).** Old archivist who secretly keeps builder relics and written records the protectors didn't burn. Helps Olivia make sense of her nightmares and her palm. Good friend of Simon's. He has a little girl who's Olivia's good friend and dies when Olivia is 7, after the two girls wander too close to the edge (Locked Dec 12). He's kind to Olivia's face and quietly writes her nightmares down on paper (Locked Dec 12). He doesn't believe in the tree, so the Order can't read him, he's a blank spot (Locked Dec 12). He keeps the real dates on paper (Locked Dec 15). ? His girl's name.
 
 - **Willow's lover and friends.** The people Willow loved centuries ago. Left to die by the Order. Shown in Olivia's nightmares. Jane and Rosie are two of the friends. The lover: ?
 
@@ -535,7 +599,11 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 
 - Old name options for the builders (not using them): Lawwrights, Oathbuilders, First Builders, Withies, Knotwrights, Bindwrights, Firsthands.
 
-- Willow's face: one true likeness of her face survives, hidden in the Mountains of the Moons.
+- Willow's face: one true likeness of her face survives, hidden in the Mountains of the Moons. Maybe inside the faceless maiden statue, or down in Firebird's hideout (Dec 20).
+
+- Olivia hears the archiver's girl among the souls after she dies.
+
+- Jake hates the tree, so the Order can't see him in the dome either.
 
 - Willow's face: the Order doesn't notice cuz it kneels in the dark under the roots and reads belief, not faces.
 
@@ -564,6 +632,10 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 - What happens to Olivia after the blast? **Locked (Dec 7):** her memories of Jake go into Jake, and everything else she loses becomes catkins. Jake can't hold them all. They fade from him, so he has to choose which ones to keep, and the ones he can't keep leak out of him as catkins. Some land where Olivia lives and she grows them without knowing what they are, so she ends up tending her own past. A loop: what Jake loses goes back to her. How the tree does this is never explained. No "if she remembers, she dies" rule. **Locked:** why the body is spared: Jake pays part of the price. Carrying her memories and slowly losing them is his cost. **Locked:** before uniting, Willow tells the body that she's her gift. Willow only ever needed the body to open the sigil, but it's still a piece of her, so the blast would take it by default. Willow chooses to let her go, and Jake's burden covers the cost. **Proposed:** Willow's motive is giving Olivia the normal life Willow never had, kindness to herself (self love). Shown, never said out loud. **Open:** whether Jake stays quiet or tries to win her back as a stranger, and when the romance starts.
 
 - What else does Willow reveal in the speech, besides the lie being sincere?
+
+- How does Jake enter the story? **Open (Dec 14).** Three pitches kept to relook later: (1) his thread runs alongside Olivia's from age 12, a Jake chapter every few of hers, showing the wasteland, the amber and the hunters (Claude's pick); (2) he shows up as an adult once she's maiden, and his childhood comes back as memories; (3) one short early chapter around Carlos's death from the spirit's eyes, then quiet until he's grown.
+
+- What does Palantir bend the count for?
 
 - Thaumis loops: what are the side effects and mutations actually like? Do they carry into Olivia? (Willow: mentally yes, Locked Dec 12.) And who uses Thaumis later on?
 
