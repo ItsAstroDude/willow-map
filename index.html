@@ -996,7 +996,7 @@ show(location.hash.slice(1));
 <script>
 {
   // a quiet little thing
-  const NEED = 13, GAP = 1800;
+  const NEED = 13, GAP = 1800, LOCK = 2600, LIFE = 14000;
   let taps = 0, last = 0, open = false;
   const wordAt = (x, y) => {
     let node = null, off = 0;
@@ -1014,13 +1014,6 @@ show(location.hash.slice(1));
     const s = t ? (t.textContent || "").trim() : "";
     return s.length <= 40 && /moongazer/i.test(s);
   };
-  const MOONS = [
-    {c1:"#f4f1e6", c2:"#b9b4a3", glow:"rgba(235,232,214,.35)", n:"pale"},
-    {c1:"#ffd9b8", c2:"#c27a4f", glow:"rgba(255,170,120,.32)", n:"ember"},
-    {c1:"#dfe8ff", c2:"#7f93c9", glow:"rgba(160,185,255,.35)", n:"blue"},
-    {c1:"#e9f5e9", c2:"#8fb49a", glow:"rgba(170,220,185,.3)", n:"green"},
-    {c1:"#f0dcff", c2:"#9c7bbd", glow:"rgba(210,170,255,.3)", n:"violet"}
-  ];
   const LINES = [
     "You looked up at the right moment.",
     "Same phase as always. Almost.",
@@ -1030,50 +1023,123 @@ show(location.hash.slice(1));
     "Not every star moves the way it should.",
     "Tonight is the same night as last night. Isn't it?",
     "The light came from somewhere. It always does.",
-    "A thin ring of light, gone before anyone else saw."
+    "The clouds are real. Probably."
   ];
+  const TINTS = [[236,232,220],[244,214,190],[214,224,246],[226,238,226],[236,222,246]];
+  const R = (a, b) => a + Math.random() * (b - a);
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const css = document.createElement("style");
   css.textContent = `
-  #mgz{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#0d1424 0%,#05070c 70%);opacity:0;transition:opacity .9s ease;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  #mgz{position:fixed;inset:0;z-index:9999;background:#03050a;opacity:0;transition:opacity 1.2s ease;overflow:hidden;touch-action:none;-webkit-tap-highlight-color:transparent}
   #mgz.on{opacity:1}
-  #mgz i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.2;animation:mgzTw 3s ease-in-out infinite alternate}
-  #mgz .mw{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:24px;text-align:center}
-  #mgz .sky{position:relative;width:min(70vw,320px);height:min(70vw,320px);transform:translateY(40px);opacity:0;transition:transform 2.4s cubic-bezier(.2,.7,.2,1),opacity 2s ease}
-  #mgz.on .sky{transform:none;opacity:1}
-  #mgz .m{position:absolute;border-radius:50%}
-  #mgz .halo{position:absolute;inset:-18%;border-radius:50%;border:2px solid rgba(255,255,255,.18);box-shadow:0 0 40px rgba(255,255,255,.12),inset 0 0 40px rgba(255,255,255,.08);animation:mgzHalo 5s ease-in-out infinite}
-  #mgz p{margin:0;max-width:30ch;color:#dfe3ea;font:italic 18px/1.5 Georgia,"Times New Roman",serif;opacity:0;transform:translateY(6px);transition:opacity 1.4s ease 1.6s,transform 1.4s ease 1.6s}
-  #mgz.on p{opacity:.9;transform:none}
-  @keyframes mgzTw{to{opacity:.9}}
-  @keyframes mgzHalo{50%{opacity:.35;transform:scale(1.04)}}
-  @media (prefers-reduced-motion: reduce){#mgz,#mgz .sky,#mgz p{transition:opacity .3s}#mgz .sky{transform:none}#mgz i,#mgz .halo{animation:none}}`;
+  #mgz canvas{position:absolute;inset:0;width:100%;height:100%}
+  #mgz p{position:absolute;left:0;right:0;bottom:14%;margin:0 auto;padding:0 28px;max-width:32ch;text-align:center;color:#e6e9ef;font:italic 19px/1.55 Georgia,"Times New Roman",serif;letter-spacing:.01em;text-shadow:0 0 18px rgba(0,0,0,.9);opacity:0;transform:translateY(8px);transition:opacity 1.6s ease,transform 1.6s ease}
+  #mgz p.on{opacity:.92;transform:none}
+  #mgz small{position:absolute;left:0;right:0;bottom:calc(6% + env(safe-area-inset-bottom));text-align:center;color:#8d95a3;font:13px/1 system-ui,sans-serif;opacity:0;transition:opacity 1s ease}
+  #mgz small.on{opacity:.6}`;
   document.head.appendChild(css);
+
+  // one moon, drawn once
+  const makeMoon = (r, tint, phase, dpr) => {
+    const s = Math.ceil(r * 2 * dpr) + 4, c = document.createElement("canvas"); c.width = c.height = s;
+    const g = c.getContext("2d"), cx = s / 2, rr = r * dpr;
+    g.save(); g.beginPath(); g.arc(cx, cx, rr, 0, 7); g.clip();
+    const [tr, tg, tb] = tint;
+    let gr = g.createRadialGradient(cx - rr * .3, cx - rr * .3, rr * .1, cx, cx, rr);
+    gr.addColorStop(0, `rgb(${tr},${tg},${tb})`); gr.addColorStop(1, `rgb(${tr * .72|0},${tg * .72|0},${tb * .74|0})`);
+    g.fillStyle = gr; g.fillRect(0, 0, s, s);
+    // seas
+    g.filter = `blur(${Math.max(2, rr * .06)}px)`;
+    for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(60,62,72,${R(.12,.28)})`; g.beginPath(); g.ellipse(cx + R(-.6,.6) * rr, cx + R(-.6,.6) * rr, R(.12,.32) * rr, R(.1,.26) * rr, R(0,3), 0, 7); g.fill(); }
+    g.filter = "none";
+    // craters
+    for (let i = 0; i < 26; i++) {
+      const x = cx + R(-.95,.95) * rr, y = cx + R(-.95,.95) * rr, cr = R(.012,.07) * rr;
+      g.fillStyle = "rgba(40,40,50,.09)"; g.beginPath(); g.arc(x, y, cr, 0, 7); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.09)"; g.lineWidth = Math.max(.6, cr * .25); g.beginPath(); g.arc(x - cr * .15, y - cr * .15, cr, 3.4, 5.6); g.stroke();
+    }
+    // grain
+    const img = g.getImageData(0, 0, s, s), d = img.data;
+    for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 14; d[i] += n; d[i+1] += n; d[i+2] += n; }
+    g.putImageData(img, 0, 0);
+    // limb darkening
+    gr = g.createRadialGradient(cx, cx, rr * .55, cx, cx, rr);
+    gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,10,.35)");
+    g.fillStyle = gr; g.fillRect(0, 0, s, s);
+    // phase shadow (soft terminator)
+    if (phase) {
+      g.globalCompositeOperation = "destination-out"; g.filter = `blur(${rr * .07}px)`; g.fillStyle = "rgba(0,0,0,.9)";
+      g.beginPath(); g.arc(cx + phase * rr, cx - phase * rr * .12, rr * 1.04, 0, 7); g.fill(); g.filter = "none"; g.globalCompositeOperation = "source-over";
+    }
+    g.restore();
+    return c;
+  };
+  const makeCloud = (w, h, dpr) => {
+    const c = document.createElement("canvas"); c.width = w * dpr; c.height = h * dpr;
+    const g = c.getContext("2d"); g.filter = `blur(${h * dpr * .18}px)`;
+    for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(150,160,185,${R(.05,.13)})`; g.beginPath(); g.ellipse(R(.2,.8) * c.width, R(.4,.6) * c.height, R(.12,.3) * c.width, R(.12,.22) * c.height, 0, 0, 7); g.fill(); }
+    return c;
+  };
+
   const encounter = () => {
     if (open) return; open = true;
+    const born = Date.now();
     const el = document.createElement("div"); el.id = "mgz"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Moon");
-    let stars = ""; for (let k = 0; k < 70; k++) stars += `<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(0.5+Math.random()*1.3).toFixed(2)})"></i>`;
-    const count = Math.random() < .55 ? 1 : Math.random() < .7 ? 2 : 3;
-    const rare = Math.random() < 1 / 13;
-    let moons = "";
-    for (let k = 0; k < count; k++) {
-      const m = k === 0 ? pick(MOONS) : pick(MOONS);
-      const size = k === 0 ? 62 : 14 + Math.random() * 14;
-      const left = k === 0 ? 19 : 8 + Math.random() * 74, top = k === 0 ? 19 : 4 + Math.random() * 20;
-      const phase = (Math.random() * 60 - 30).toFixed(0);
-      moons += `<div class="m" style="width:${size}%;height:${size}%;left:${left}%;top:${top}%;background:radial-gradient(circle at ${50 + +phase}% 40%,${m.c1} 0%,${m.c2} 62%,rgba(0,0,0,.85) 100%);box-shadow:0 0 ${k ? 20 : 70}px ${m.glow}">${k === 0 && rare ? '<div class="halo"></div>' : ""}</div>`;
-    }
-    const line = rare ? "There. A halo. Real light, leaking through." : pick(LINES);
-    el.innerHTML = `${stars}<div class="mw"><div class="sky">${moons}</div><p></p></div>`;
-    el.querySelector("p").textContent = line;
+    el.innerHTML = `<canvas></canvas><p></p><small>tap to close</small>`;
     document.body.appendChild(el);
+    const cv = el.querySelector("canvas"), ctx = cv.getContext("2d"), txt = el.querySelector("p"), hint = el.querySelector("small");
+    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    let W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const rare = Math.random() < 1 / 13;
+    const big = Math.min(W, H) * R(.2, .26);
+    const moons = [{r: big, x: W * R(.38,.62), y: H * .36, tint: pick(TINTS), phase: Math.random() < .35 ? 0 : R(.35,1.3) * (Math.random() < .5 ? -1 : 1), main: true}];
+    const extra = Math.random() < .5 ? 0 : Math.random() < .7 ? 1 : 2;
+    for (let i = 0; i < extra; i++) moons.push({r: big * R(.16,.32), x: W * (i ? R(.72,.9) : R(.1,.28)), y: H * R(.1,.22), tint: pick(TINTS), phase: R(.35,.9) * (Math.random() < .5 ? -1 : 1)});
+    moons.forEach(m => m.img = makeMoon(m.r, m.tint, m.phase, dpr));
+    const stars = Array.from({length: 140}, () => ({x: Math.random() * W, y: Math.random() * H * .8, s: R(.3,1.3), t: R(0,6), v: R(.6,1.8)}));
+    const clouds = Array.from({length: 6}, (_, i) => { const w = W * R(.7,1.3), h = H * R(.06,.12); return {img: makeCloud(w, h, dpr), w, h, x: R(-w, W), y: moons[0].y + R(-.9,1.6) * big, v: R(4,11) * (i % 2 ? 1 : .7)}; });
+    const t0 = performance.now(); let raf = 0;
+    const frame = now => {
+      const t = (now - t0) / 1000;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const sky = ctx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#02040a"); sky.addColorStop(.6, "#070b16"); sky.addColorStop(1, "#0b1020");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      for (const s of stars) { const a = .35 + .45 * Math.sin(s.t + t * s.v); ctx.fillStyle = `rgba(255,255,255,${rm ? .6 : a})`; ctx.fillRect(s.x, s.y, s.s, s.s); }
+      const rise = rm ? 0 : Math.max(0, 1 - t / 3.2) ** 3 * H * .18;
+      for (const m of moons) {
+        const y = m.y + (m.main ? rise : rise * .4);
+        const gl = ctx.createRadialGradient(m.x, y, m.r * .9, m.x, y, m.r * (m.main ? 3.4 : 2.2));
+        const [a, b, c] = m.tint; gl.addColorStop(0, `rgba(${a},${b},${c},${m.main ? .22 : .12})`); gl.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gl; ctx.fillRect(m.x - m.r * 4, y - m.r * 4, m.r * 8, m.r * 8);
+        ctx.drawImage(m.img, m.x - m.img.width / dpr / 2, y - m.img.height / dpr / 2, m.img.width / dpr, m.img.height / dpr);
+        if (m.main && rare) {
+          const hr = m.r * 2.6, k = .5 + .5 * Math.sin(t * .8);
+          ctx.lineWidth = m.r * .16;
+          ctx.strokeStyle = `rgba(255,190,160,${.05 + .04 * k})`; ctx.beginPath(); ctx.arc(m.x, y, hr - m.r * .1, 0, 7); ctx.stroke();
+          ctx.strokeStyle = `rgba(190,215,255,${.07 + .05 * k})`; ctx.beginPath(); ctx.arc(m.x, y, hr + m.r * .06, 0, 7); ctx.stroke();
+        }
+      }
+      for (const c of clouds) {
+        if (!rm) { c.x += c.v / 60; if (c.x > W) c.x = -c.w; }
+        const near = Math.max(0, 1 - Math.abs(c.y - moons[0].y) / (big * 2.5));
+        ctx.globalAlpha = .55 + .45 * near; ctx.drawImage(c.img, c.x, c.y - c.h / 2, c.w, c.h); ctx.globalAlpha = 1;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("on")));
+    txt.textContent = rare ? "There. A halo. Real light, leaking through." : pick(LINES);
+    setTimeout(() => txt.classList.add("on"), 2200);
+    setTimeout(() => hint.classList.add("on"), LOCK);
     let gone = false;
-    const close = () => { if (gone) return; gone = true; el.classList.remove("on"); setTimeout(() => { el.remove(); open = false; }, 900); document.removeEventListener("keydown", key); };
+    const close = () => { if (gone) return; gone = true; el.classList.remove("on"); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); open = false; }, 1200); document.removeEventListener("keydown", key); };
     const key = e => { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", key);
-    el.addEventListener("click", close);
-    setTimeout(close, 9000);
+    // extra taps right after the 13th shouldn't knock it away
+    el.addEventListener("click", () => { if (Date.now() - born > LOCK) close(); });
+    setTimeout(close, LIFE);
   };
   document.addEventListener("click", e => {
     if (open || !hit(e)) return;
