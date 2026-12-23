@@ -2,7 +2,7 @@ Beneath the Willow Tree: Story Bible
 
 *Built from me eating some jerky and seeing this masterpiece of a drawing of focalor*
 
-Current state of the story as of December 20, 2026. This is the one canon doc (the old Project Brief got merged in here).
+Current state of the story as of December 23, 2026. This is the one canon doc (the old Project Brief got merged in here).
 
 Legend: **Locked** = I decided it. **Proposed** = floated, not confirmed. **Open** = still to solve.
 
@@ -12,13 +12,17 @@ Legend: **Locked** = I decided it. **Proposed** = floated, not confirmed. **Open
 
 - **Willow:** A human the Order made "divine" hundreds of years ago. The Order left her lover and friends to die, so she turned on it. She couldn't stop it head on, so she split herself in three: the divine piece (in the tree), the spirit (ends up in Jake), and the body (Olivia).
 
-- **The world:** A planet-wide willow full of the souls of the dead, fenced in by the builders' sphere. Outside is wasteland. The planet has more than one moon. This isn't Earth. It never was. The Order is chained beneath the tree and feeds on belief.
+- **The world:** A planet-wide willow full of the souls of the dead, fenced in by the builders' sphere. Outside is wasteland. The planet is Theia and it has three moons. This isn't Earth. It never was. The Order is chained beneath the tree and feeds on belief.
 
-- **The projects:** Palantir runs Project Skyeyes (the fake sky, then spying on non-believers). Project Firebird is the rebellion of stargazers who know the sky is fake. Project Moongazer is the big one: the builders' unfinished real solution, and Firebird's endgame.
+- **The projects:** Palantir runs Project Skyeyes (the fake sky, then spying on non-believers). Project Firebird is the rebellion of stargazers who know the sky is fake. Project Moongazer is the big one: the builders' unfinished plan to stop the collision, and Firebird's endgame. People heard it was about stopping the Order.
+
+- **The bigger danger:** Theia and the other Earth were going to collide. The builders saw it first and couldn't stop it. The Order offered to help, but as a deal.
 
 - **The plan:** Olivia and Jake press their palms on the seal. Willow gets control of the sphere, shrinks it around the Order, and holds it shut while they blow themselves up. Everyone in the Order dies, Willow is gone, the souls become catkins, and the wasteland comes back to life.
 
 - **After:** Jake survives. Olivia's body is spared, her memories of Jake go into Jake, and the rest become catkins.
+
+- **The moon:** After the Order dies, Olivia fuses Thaumis with one of Theia's moons. That moon goes to the other Earth. It becomes our Moon. When this happens is still open (a spinoff, or an extension of this book).
 
 - **How it's told:** Opens on the fairytale when Olivia is 6. Her nightmares are Willow's memories. Maiden at 14, the end around 20, epilogue centuries later.
 
@@ -105,6 +109,32 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 # 4. The world
 
+## Theia and the other Earth
+
+- **Locked (Dec 23):** The planet is called Theia. In real science, Theia is the planet that hit Earth and made the Moon. Here it never hit.
+
+- **Locked (Dec 23):** Theia has three moons. The other Earth has none.
+
+- **Locked (Dec 23):** Before the Order came, the builders saw the other planet and the coming collision. They tried to prevent it and couldn't. They never finished the work. That work is Project Moongazer.
+
+- **Locked (Dec 23):** The Order did not cause the danger. It wasn't the first to see it either.
+
+## The deal
+
+- **Locked (Dec 23):** The Order could have just helped. It offered a deal instead. It stabilizes Theia, and in exchange it uses the tree.
+
+- **Locked (Dec 23):** The Canopy asked for time to think. A few corrupt members secretly said yes. (The Canopy is the builders' council. Not the Order's council.)
+
+- **Locked (Dec 23):** The people only heard the version the story has told so far.
+
+- **Locked (Dec 23):** The Order was already rewriting the world from outside. "Came" means the first time it showed itself and spoke to people. The deal is what let it anchor to the tree, and the builders used that anchor to trap it. The real harvesting starts after the trap.
+
+- **Proposed:** The Order holds Theia through the roots of the tree, even while it's trapped, cuz the tree is planet-wide.
+
+- **Proposed:** The Order had Thaumis the whole time and never said it could help. The builders stole it after the deal was done.
+
+- **Proposed:** The builders hid the truth partly out of shame, cuz their own people accepted the deal.
+
 ## The tree
 
 - A willow tree in the middle of the city. It's actually a soul graveyard.
@@ -127,7 +157,7 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 - The tree has a protection sphere around it. It's also the reason humans can't get to space.
 
-- The builders made the sphere, to fence the Order in after it started draining the planet. Now it can only feed on what's inside, and only slowly. That slow feeding bought the builders time to find a real solution. They never finished it. Willow ends up being it. That unfinished solution is Project Moongazer (**Locked Dec 20**, see Project Moongazer).
+- The builders made the sphere, to fence the Order in after it started draining the planet. Now it can only feed on what's inside, and only slowly. That slow feeding bought the builders time to find a real solution. They never finished it. Willow ends up being it. (Moongazer was their other unfinished work, the one about the collision. See Project Moongazer.)
 
 - The Order turned the cage into a farm. It sees the sphere like a farmer sees his house on the land he works.
 
@@ -149,6 +179,8 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 - **Locked (Dec 20):** On rare nights a faint halo shows around the fake moons. It's real moonlight leaking through the veil, the one crack in the lie. Firebird uses it as their proof.
 
+- **Locked (Dec 23):** The other Earth is NOT in the fake sky. Skyeyes erased it, cuz people who watch the sky would start wondering, and wondering is no good.
+
 ## The Mountains of the Moons
 
 - **Locked (Dec 11):** Inside the sphere, far from the city.
@@ -159,7 +191,7 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 - **Locked:** Today people go there for offerings, sightseeing and tourism, and (ironically) stargazing at the fake sky.
 
-- The planet has more than one moon. This isn't Earth. It never was.
+- The planet is Theia and it has three moons. This isn't Earth. It never was.
 
 - **Locked (Dec 20):** Under the mountains there's an old builder ruin, an observatory. It's Firebird's secret hideout. Tourists on top, rebels underneath.
 
@@ -225,11 +257,13 @@ A Focalors-esque story, told from the beginning to the moment she sacrifices her
 
 - **Locked (Dec 20):** THE main important project.
 
-- **Locked (Dec 20):** It's the builders' unfinished "real solution" (see The sphere), run from the observatory under the Mountains. And it's Firebird's endgame: they found pieces of it and read it as a way to show everyone the real sky.
+- **Locked (Dec 23):** It's the moon plan. People heard it was about stopping the Order. Stopping the collision was the actual one.
+
+- **Locked (Dec 20):** It's run from the observatory under the Mountains, and the builders never finished it. And it's Firebird's endgame: they found pieces of it and read it as a way to show everyone the real sky.
+
+- **Locked (Dec 23):** The sphere and the lock were a separate job. Willow finishes the lock. Olivia finishes Moongazer (see The moon).
 
 - **Locked (Dec 20):** The halo around the fake moons (see The sphere) is Firebird's proof.
-
-- **Proposed:** Willow's ending (the sphere shrunk around the tree and the Order) takes the fake sky away for everyone, so she quietly finishes Moongazer.
 
 ## The builders
 
@@ -265,9 +299,13 @@ A tool close to a tesseract.
 
 - **Locked (Dec 12):** Willow used the loops too. They got to her mentally, not her body. At first she tried saving her family, then she used them to find a way to win.
 
-- **Proposed:** Olivia could use them too.
+- **Locked (Dec 23):** Olivia has builder blood. She's Willow's body, so ofc she does. So Thaumis works for her.
 
-- **Open:** Who uses Thaumis later in the story ("they will use Thaumis"): Olivia and Jake, or someone else? (Jake has no builder blood, so it won't work for him alone.)
+- **Proposed:** Olivia could use the loops too.
+
+- **Open:** Who uses Thaumis later in the story ("they will use Thaumis"): Olivia and Jake, or someone else? (Jake has no builder blood, so it won't work for him alone.) For the moon it's Olivia and the future scientists (**Locked Dec 23**). Anything before that is still open.
+
+- **Open:** How Thaumis survives the blast.
 
 - **Open:** Do the mutations carry over into Olivia's body, since it was born new? (Willow's own body held up, the loops got to her mentally.)
 
@@ -431,6 +469,30 @@ What Willow says to the Order in the moments before they all die. It comes after
 
 - **Idea, not locked:** Belphegor lends its power to shield Jake at the end, so "I'll hold your hand" could end up literally true.
 
+## The moon
+
+- **Locked (Dec 23):** With the Order gone, Theia slowly starts slipping again. Willow knew. She wins knowing it starts the countdown, and trusts the people after her to finish it.
+
+- **Locked (Dec 23):** After the Order dies, people find old builder papers. They learn about the other Earth and the truth.
+
+- **Locked (Dec 23):** Future scientists finish the builders' work using Thaumis.
+
+- **Locked (Dec 23):** Thaumis gets fused with one of the three moons. That moon is given to the other Earth to stabilize it. It becomes our Moon.
+
+- **Locked (Dec 23):** Olivia does the fusing, cuz she's the only one who can. She goes to the moon, stays on it, and travels with it to the other Earth.
+
+- **Locked (Dec 23):** She gets her normal life first (the Dec 7 stuff stays), then she chooses to leave it. Willow never got to choose. Olivia does.
+
+- **Locked (Dec 23):** People call her The Last Maiden, cuz every maiden is named Willow and she's the final one. She is NOT a god. It's only a title.
+
+- **Locked (Dec 23):** The fusion has a cost, but not her death.
+
+- **Proposed:** Sending the moon away also nudges Theia the other way, so one act helps both planets.
+
+- **Proposed:** Real-world nods. Our Moon steadies Earth's tilt. Its rocks match Earth's. It "rang like a bell" when Apollo 12's lander hit it (Thaumis inside).
+
+- **Open:** When it happens. Either its own spinoff or an extension of this book. I'm still deciding.
+
 ## The deaths
 
 We need deaths, it wouldn't really impact it otherwise. All of these:
@@ -489,7 +551,11 @@ We need deaths, it wouldn't really impact it otherwise. All of these:
 
 - The tree was always there. Humanity is free and the outside is normal.
 
-- The Order rewrites the world in cycles. To check the tree, it anchors itself to it.
+- The Order rewrites the world in cycles, from outside.
+
+- The builders see the other planet and the coming collision. They can't stop it.
+
+- The Order shows itself for the first time and offers the deal. A few corrupt members of the Canopy secretly say yes. That lets it anchor itself to the tree.
 
 - The builders fool it into a permanent anchor. The cycles stop.
 
@@ -513,7 +579,9 @@ We need deaths, it wouldn't really impact it otherwise. All of these:
 
 - Palms on the seal. The sphere shrinks, the souls go free, boom. The Order dies. Willow is gone.
 
-- The catkins bring the wasteland back. Jake survives.
+- The catkins bring the wasteland back. Jake survives. Theia slowly starts slipping again.
+
+- People find the builder papers and learn the truth. Olivia fuses Thaumis with one of the moons and leaves with it. It becomes our Moon. (**Open:** when this happens, so its place here isn't final.)
 
 - Centuries later: the epilogue.
 
@@ -523,7 +591,7 @@ Fill these in as we go. ? means not decided yet.
 
 ## Main
 
-- **Olivia (the body).** Olive tree, so Simon gives Willow's lost piece another tree name without knowing. Found as a baby in the ash, practically has no parents. She hears the tree like lots of people talking in a different room. Souls can talk to her (hmmm I wonder why). They can't really say where they are now, they only hint at the in-between, even though that universe has absolutely no idea what that is. Something Simon said to her makes her be active, do experiments and shit (his line, see Simon). Made maiden at 14. A maiden does whatever maidens do. It's tradition that every maiden is named Willow, so her second name is Willow (barely used). Left half of the symbol on her palm.
+- **Olivia (the body).** Olive tree, so Simon gives Willow's lost piece another tree name without knowing. Found as a baby in the ash, practically has no parents. She hears the tree like lots of people talking in a different room. Souls can talk to her (hmmm I wonder why). They can't really say where they are now, they only hint at the in-between, even though that universe has absolutely no idea what that is. Something Simon said to her makes her be active, do experiments and shit (his line, see Simon). Made maiden at 14. A maiden does whatever maidens do. It's tradition that every maiden is named Willow, so her second name is Willow (barely used). Left half of the symbol on her palm. Has builder blood, cuz she's Willow's body (Locked Dec 23). Later people call her The Last Maiden (Locked Dec 23, see The moon).
 
 - **Jake (the hunter).** Taken in by hunters when he was lil (not family). Shot the general at around 6, so the spirit's been in him since. Around 26 at the end. Sneaks into the dome. He hates the tree and the maiden and blah blah blah and thinks they are at fault. He's kinda right tho. The tree IS a soul graveyard and a farm. He just blames the wrong people. He was never brainwashed, so he sees the cage clearer than anyone inside. Survives. How he enters the story is still **Open** (see Open questions).
 
@@ -636,6 +704,20 @@ It survived cuz paper survives the memory editing, and the relic keeper hid what
 - How does Jake enter the story? **Open (Dec 14).** Three pitches kept to relook later: (1) his thread runs alongside Olivia's from age 12, a Jake chapter every few of hers, showing the wasteland, the amber and the hunters (Claude's pick); (2) he shows up as an adult once she's maiden, and his childhood comes back as memories; (3) one short early chapter around Carlos's death from the spirit's eyes, then quiet until he's grown.
 
 - What does Palantir bend the count for?
+
+- When does the moon part happen? A spinoff, or an extension of this book.
+
+- The moon: what happens with Jake when Olivia leaves? Does he know, and does he still carry her memories?
+
+- The moon: what does the fusion cost her? Do loop side effects play a part?
+
+- The moon: how long after the Order's death is it, and how is she still alive if it's far in the future?
+
+- The moon: how long is the deadline, and who notices it first?
+
+- The moon: what happens to Theia with two moons left?
+
+- The moon: does she ever reach people on the other Earth, or is she alone up there?
 
 - Thaumis loops: what are the side effects and mutations actually like? Do they carry into Olivia? (Willow: mentally yes, Locked Dec 12.) And who uses Thaumis later on?
 
